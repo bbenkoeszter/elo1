@@ -1,0 +1,4 @@
+# Csak az onallo index.html keruljon fel GitHubra (PDF-ek es egyeb fajlok kimaradnak)
+*
+!index.html
+!.gitignore

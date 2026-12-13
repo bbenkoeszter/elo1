@@ -1,0 +1,3560 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Az Élővilág Sokfélesége I. — Növényi Kladogramok, Újítások &amp; Idősík</title>
+  <style>
+:root {
+  --bg: #f5f3ed;
+  --surface: #ffffff;
+  --surface-soft: #faf9f5;
+  --surface-alt: #ece9df;
+  --border: #dcd6c8;
+  --border-strong: #c2b9a5;
+  --ink: #18221e;
+  --ink-muted: #4b5a53;
+  --ink-subtle: #6f7d76;
+
+  --accent: #1b6b4a;
+  --accent-soft: #e3f2eb;
+  --accent-strong: #124e35;
+
+  --inno: #b63b24;
+  --inno-bg: #fdf0ed;
+  --inno-border: #efc0b6;
+
+  --para: #a86109;
+  --para-bg: #fef5e4;
+  --para-border: #ecc88a;
+
+  --c-algae: #0d9488;
+  --c-plant: #15803d;
+  --c-gymno: #9a5b13;
+  --c-angio: #be185d;
+  --c-extinct: #64748b;
+
+  --shadow-sm: 0 1px 3px rgba(24, 34, 30, 0.06);
+  --shadow-md: 0 8px 24px rgba(24, 34, 30, 0.09);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #111614;
+  --surface: #18201c;
+  --surface-soft: #1d2622;
+  --surface-alt: #232d28;
+  --border: #2c3a33;
+  --border-strong: #3e5147;
+  --ink: #ecf1ee;
+  --ink-muted: #b0c0b8;
+  --ink-subtle: #82968c;
+
+  --accent: #3fb984;
+  --accent-soft: #163728;
+  --accent-strong: #6fd9a9;
+
+  --inno: #ff8a73;
+  --inno-bg: #3b1c16;
+  --inno-border: #7a3426;
+
+  --para: #f5b642;
+  --para-bg: #35250c;
+  --para-border: #785418;
+
+  --c-algae: #2dd4bf;
+  --c-plant: #4ade80;
+  --c-gymno: #fbbf24;
+  --c-angio: #f472b6;
+  --c-extinct: #94a3b8;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sticky Top Navigation */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-wrap {
+  position: relative;
+  width: 310px;
+  max-width: 40vw;
+}
+
+.search-input {
+  width: 100%;
+  padding: 7px 14px 7px 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-subtle);
+  pointer-events: none;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 90;
+}
+
+.search-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 13px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.search-item:last-child { border-bottom: none; }
+.search-item:hover { background: var(--accent-soft); }
+
+.nav-strip {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.topic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topic-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.topic-pill:hover { color: var(--ink); border-color: var(--border-strong); }
+
+.topic-pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.section-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.section-jump a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.section-jump a:hover { text-decoration: underline; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover { background: var(--surface-alt); border-color: var(--accent); }
+.btn.active { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent); }
+
+[data-theme="light"] .icon-dark { display: none; }
+[data-theme="dark"] .icon-light { display: none; }
+
+/* Main Vertical Page Container */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  scroll-margin-top: calc(var(--nav-h, 162px) + 12px);
+}
+
+.sec-head {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sec-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.sec-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sec-sub {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.sec-body {
+  padding: 18px 20px;
+}
+
+/* Cladogram Section (Full Width + Optional Pinning) */
+.cladogram-section.pinned {
+  position: sticky;
+  top: var(--nav-h, 162px);
+  z-index: 45;
+  box-shadow: var(--shadow-md);
+}
+
+.cladogram-section.pinned .svg-wrap {
+  height: 310px;
+}
+
+.tree-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.variant-group {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  gap: 2px;
+}
+
+.variant-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.variant-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.svg-wrap {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.svg-wrap:active { cursor: grabbing; }
+
+.cladogram-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+.svg-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.legend-dot { display: inline-flex; align-items: center; gap: 6px; }
+.swatch-line { width: 18px; height: 2.5px; background: var(--ink-muted); display: inline-block; }
+.swatch-line.dashed { background: repeating-linear-gradient(90deg, var(--ink-muted) 0 4px, transparent 4px 7px); }
+.swatch-pill { width: 12px; height: 8px; border-radius: 4px; background: var(--inno-bg); border: 1.5px solid var(--inno); display: inline-block; }
+.swatch-para { width: 12px; height: 8px; border-radius: 3px; background: var(--para-bg); border: 1.5px dashed var(--para); display: inline-block; }
+
+.svg-tooltip {
+  position: absolute;
+  max-width: 320px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  font-size: 12.5px;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* SVG Styles */
+.branch-path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.15s, opacity 0.15s;
+}
+
+.branch-path.extinct { stroke-dasharray: 6 5; }
+.branch-path.active-path { stroke-width: 3.6; }
+.branch-path.dimmed { opacity: 0.28; }
+
+.inno-badge { cursor: pointer; }
+.inno-pill-bg { fill: var(--inno-bg); stroke: var(--inno-border); stroke-width: 1.3; }
+.inno-pill-text { font-size: 11px; font-weight: 700; fill: var(--inno); pointer-events: none; }
+
+.internal-pill { cursor: pointer; }
+.internal-pill-bg { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.3; }
+.internal-pill.selected .internal-pill-bg { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.2; }
+.internal-pill-text { font-size: 11.5px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+
+.leaf-card { cursor: pointer; }
+.leaf-card-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.leaf-card:hover .leaf-card-bg { stroke: var(--accent); }
+.leaf-card.selected .leaf-card-bg { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.3; }
+.leaf-title { font-size: 13px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.leaf-sub { font-size: 11px; fill: var(--ink-muted); pointer-events: none; }
+
+/* Inspector Grid (Wide 2-column inside vertical page) */
+.insp-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+}
+
+.rel-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.rel-box-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-subtle);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.rel-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.badge-time { font-family: var(--font-mono); background: var(--surface-soft); border-color: var(--border-strong); }
+.badge-para { background: var(--para-bg); border-color: var(--para-border); color: var(--para); }
+.badge-extinct { background: var(--surface-alt); border-color: var(--border-strong); color: var(--ink-muted); }
+
+.block-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--ink-subtle);
+  margin-bottom: 6px;
+}
+
+.pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.pill.inno { background: var(--inno-bg); border-color: var(--inno-border); color: var(--inno); font-weight: 600; }
+.pill.genus { font-style: italic; font-weight: 600; }
+
+/* Spacious Wide Timeline Table-Cards */
+.seg-filter {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  gap: 3px;
+}
+
+.seg-opt {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg-opt.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+.tl-list {
+  position: relative;
+  padding-left: 24px;
+  border-left: 3px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 185px 1.2fr 1.3fr;
+  gap: 16px;
+  align-items: start;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.tl-row:hover { border-color: var(--accent); background: var(--surface); }
+.tl-row.active { border-color: var(--accent); background: var(--accent-soft); }
+
+.tl-row::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 18px;
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+}
+
+.tl-time { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-strong); }
+.tl-era { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+/* Progression Horizontal Stepper Grids */
+.tracks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.sub-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  background: var(--surface-soft);
+}
+
+.sub-panel h4 { margin: 0 0 4px; font-size: 15px; }
+
+.ladder { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.ladder-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.ladder-step:hover { border-color: var(--accent); }
+.ladder-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.sym-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.sym-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.sym-box:hover { border-color: var(--accent); }
+
+.trap-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.trap-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--surface-soft);
+}
+.trap-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.trap-old { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--inno-bg); border: 1px solid var(--inno-border); font-size: 13px; }
+.trap-new { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font-size: 13px; }
+
+/* Tables & Quiz */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  background: var(--surface);
+}
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th, .data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.data-table th { background: var(--surface-alt); font-weight: 700; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table td:last-child, .data-table th:last-child { border-right: none; }
+.data-table td:first-child { font-weight: 700; white-space: nowrap; }
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.quiz-box {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--surface-soft);
+}
+
+.quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  margin-top: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.ok { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); font-weight: 700; }
+.quiz-opt.bad { background: var(--inno-bg); border-color: var(--inno); color: var(--inno); }
+
+.hidden { display: none !important; }
+
+@media (max-width: 960px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 14px 8px;
+  }
+  .topbar-right { width: 100%; }
+  .search-wrap { width: 100%; max-width: none; flex: 1; }
+  .nav-strip { padding: 0 14px 8px; }
+  .topic-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    width: 100%;
+  }
+  .topic-pill { flex-shrink: 0; }
+  .insp-grid, .tl-row, .tracks-grid, .sym-grid, .trap-cols, .quiz-grid {
+    grid-template-columns: 1fr;
+  }
+  .rel-diagram { grid-template-columns: 1fr; }
+  .svg-wrap { height: 460px; }
+  .cladogram-section.pinned { position: static; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 21h7V9h6" />
+            <path d="M11 15h12" />
+            <path d="M17 6h6" />
+            <path d="M17 12h6" />
+            <path d="M17 6v6" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Az Élővilág Sokfélesége I. — Növények (ElovSokf 1–13)</h1>
+          <p class="brand-sub">Kladogramok, fejlődési lépcsők, evolúciós újítások és idősík fajnevek nélkül</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="M13 13l4 4" stroke-linecap="round" />
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Keresés kládra, génuszra, újításra..." autocomplete="off" />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+
+        <button type="button" id="theme-toggle" class="btn" title="Világos / sötét téma">
+          <span class="icon-light">☀ Világos</span>
+          <span class="icon-dark">☾ Sötét</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-strip">
+      <nav id="topic-bar" class="topic-bar" aria-label="Növénytani témakörök"></nav>
+      <div class="section-jump" aria-label="Ugrás szekcióra">
+        <a href="#sec-cladogram">Kladogram</a>
+        <a href="#sec-inspector">Részletek</a>
+        <a href="#sec-timeline">Idősík</a>
+        <a href="#sec-relations">Fejlődés &amp; Kapcsolatok</a>
+        <a href="#sec-tables">Táblázatok &amp; Kvíz</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 1. SZÉLES, ÁTLÁTHATÓ KLADOGRAM (OPCIONÁLISAN RÖGZÍTHETŐ FELÜL) -->
+    <section id="sec-cladogram" class="card-section cladogram-section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">1. Interaktív kladogram</div>
+          <h2 id="tree-title" class="sec-title">Kladogram</h2>
+          <p id="tree-desc" class="sec-sub"></p>
+        </div>
+
+        <div class="tree-actions">
+          <div id="variant-wrap" class="variant-group hidden"></div>
+          <button type="button" id="toggle-pin" class="btn" title="Kladogram rögzítése görgetés közben">📌 Rögzítés felül</button>
+          <button type="button" id="toggle-ticks" class="btn active">Újítások az ágon</button>
+          <button type="button" id="toggle-paraphyly" class="btn active">⚠ Parafiletikus</button>
+          <button type="button" id="zoom-out" class="btn" title="Kicsinyítés">−</button>
+          <button type="button" id="zoom-fit" class="btn" title="Teljes nézet">Teljes</button>
+          <button type="button" id="zoom-in" class="btn" title="Nagyítás">+</button>
+        </div>
+      </div>
+
+      <div id="svg-wrap" class="svg-wrap">
+        <svg id="cladogram-svg" class="cladogram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="svg-tooltip" class="svg-tooltip hidden"></div>
+
+        <div class="svg-legend">
+          <span class="legend-dot"><span class="swatch-line"></span> Recens ág</span>
+          <span class="legend-dot"><span class="swatch-line dashed"></span> † Fosszilis / kihalt</span>
+          <span class="legend-dot"><span class="swatch-pill"></span> Újítás (kattintható)</span>
+          <span class="legend-dot"><span class="swatch-para"></span> ⚠ Parafiletikus fokozat</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KIVÁLASZTOTT KLÁD / GÉNUSZCSOPORT RÉSZLETEI -->
+    <section id="sec-inspector" class="card-section">
+      <div id="inspector"></div>
+    </section>
+
+    <!-- 3. FÖLDTÖRTÉNETI IDŐSÍK -->
+    <section id="sec-timeline" class="card-section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">3. Földtörténeti idősík</div>
+          <h2 class="sec-title">Melyik kládnál és génusznál mikor jöttek be az újítások?</h2>
+          <p class="sec-sub">Kattints bármelyik sorra, és a fenti kladogram azonnal megmutatja és kiemeli a hozzá tartozó ágat.</p>
+        </div>
+        <div class="seg-filter">
+          <button type="button" class="seg-opt active" data-tl-scope="tree">Ehhez a témakörhöz</button>
+          <button type="button" class="seg-opt" data-tl-scope="all">Teljes növényi idősík (1,5 Ga → 0 Ma)</button>
+        </div>
+      </div>
+      <div id="timeline-body" class="sec-body"></div>
+    </section>
+
+    <!-- 4. FEJLŐDÉSI LÉPCSŐK, SZIMBIÓZISOK ÉS TÉVHITEK -->
+    <section id="sec-relations" class="card-section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">4. Kapcsolatok és fejlődési sorok</div>
+          <h2 class="sec-title">Fejlődési lépcsők, szimbiózisok és parafiletikus csapdák</h2>
+          <p class="sec-sub">A kladogramokon túl így kapcsolódnak egymáshoz az anatómiai, szaporodásbiológiai és rendszertani változások.</p>
+        </div>
+      </div>
+      <div id="relations-body" class="sec-body"></div>
+    </section>
+
+    <!-- 5. ÖSSZEHASONLÍTÓ TÁBLÁZATOK & KVÍZ -->
+    <section id="sec-tables" class="card-section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">5. Összegzés &amp; gyakorlás</div>
+          <h2 class="sec-title">Összehasonlító táblázatok és vizsgakvíz</h2>
+          <p class="sec-sub">Átlátható mátrixok a fő növénycsoportokról és az Eudicot főkládokról.</p>
+        </div>
+      </div>
+      <div id="tables-body" class="sec-body"></div>
+    </section>
+  </main>
+
+  <script>
+// Adatbázis: Az Élővilág Sokfélesége I. — Növény- és Rendszerfejlődés (ElovSokf1.pdf – ElovSokf13.pdf)
+// Kizárólag a 13 növénytani/kladisztikai PDF alapján, fajnevek nélkül (kládok, törzsek, osztályok, rendek, családok és kulcsgénuszok).
+
+window.ATLAS_DATA = {
+  TREES: [
+    {
+      id: "master_plants",
+      shortTitle: "1. Nagy kép (Archaeplastida)",
+      title: "Az Archaeplastida és a Növényvilág Nagy Kladogramja",
+      subtitle: "A plasztisztól a kloroplasztiszon, embrión, szállítórendszeren és magon át a termésig és a valódi kétszikűekig.",
+      pdfRef: "ElovSokf1–3.pdf",
+      paraphylyGroups: [
+        { id: "p-alg", label: "„Algák” (parafiletikus)", nodeIds: ["glaucophyta", "rhodophyta", "chlorophyta", "charophytes_grade"] },
+        { id: "p-bry", label: "„Mohák” (klasszikus fán parafiletikus)", nodeIds: ["bryophytes_summary"] },
+        { id: "p-pte", label: "„Harasztok” (parafiletikus)", nodeIds: ["lyco_sum", "monilo_sum"] },
+        { id: "p-dic", label: "„Kétszikűek” (parafiletikus)", nodeIds: ["anita_sum", "magnoliids_sum", "eudicots_sum"] }
+      ],
+      roots: {
+        default: {
+          id: "arch_master",
+          name: "Archaeplastida",
+          hun: "Elsődleges plasztiszos növényi vonal",
+          group: "plant",
+          timeMa: 1500,
+          timeLabel: "1,45–1,6 Ga",
+          era: "Mezoproterozoikum",
+          tick: "1° plasztisz",
+          innovations: ["Elsődleges plasztisz (2 membrán, cianobaktériumból)"],
+          synapomorphies: [
+            "Egyszeri elsődleges endoszimbiózis révén kialakult kloroplasztisz-ős.",
+            "Három nagy ág: Glaucophyta, vörösmoszatok (Rhodophyta) és a zöld növények (Viridiplantae)."
+          ],
+          genera: ["Cyanophora", "Bangiomorpha"],
+          children: [
+            {
+              id: "glaucophyta",
+              name: "Glaucophyta",
+              hun: "Ősi édesvízi „kékeszöld” algák (~15 faj)",
+              group: "algae",
+              tick: "Mureines plasztisz!",
+              innovations: ["Plasztisz körül megmaradt murein sejtfal"],
+              synapomorphies: ["Fikobilinek + kl-a; citoplazmatikus keményítő; 2 ostor."],
+              genera: ["Cyanophora", "Glaucocystis"]
+            },
+            {
+              id: "rhodophyta",
+              name: "Rhodophyta",
+              hun: "Vörösmoszatok (~6500 faj)",
+              group: "algae",
+              timeMa: 1200,
+              timeLabel: "1,2–1,05 Ga (Bangiomorpha)",
+              era: "Mezo–Neoproterozoikum",
+              tick: "Nincs ostor; fikoeritrin",
+              innovations: ["Ostor és centriólum hiánya", "Trifázisos életciklus", "Florideakeményítő"],
+              synapomorphies: [
+                "Cyanidiales → Rhodellophyceae → Bangiales → Florideophycidae.",
+                "A 1,05 Ga korú Bangiomorpha az ivari elkülönülés legrégebbi fosszilis bizonyítéka."
+              ],
+              genera: ["Bangiomorpha", "Porphyra"]
+            },
+            {
+              id: "viridiplantae_master",
+              name: "Viridiplantae",
+              hun: "Zöld növények",
+              group: "plant",
+              timeMa: 1000,
+              timeLabel: "~1,0 Ga",
+              era: "Neoproterozoikum",
+              tick: "Kloroplasztisz (kl-a+b)",
+              innovations: ["Klorofill a + b", "Kötegelt tilakoidok", "Keményítő a plasztiszban"],
+              synapomorphies: ["Fikobilinek elvesztése; kettéválik Chlorophyta és Streptophyta ágakra."],
+              genera: [],
+              children: [
+                {
+                  id: "chlorophyta",
+                  name: "Chlorophyta",
+                  hun: "Valódi zöldalgák",
+                  group: "algae",
+                  tick: "Fikoplaszt + csúcsi ostor",
+                  innovations: ["Fikoplaszt (mitózis)", "Fe/Mn-SOD"],
+                  synapomorphies: ["Túlnyomórészt tengeri és édesvízi zöldalgák (Ulvophyceae, Chlorophyceae, Trebouxiophyceae)."],
+                  genera: ["Chlamydomonas", "Volvox", "Ulva", "Cladophora"]
+                },
+                {
+                  id: "streptophyta_master",
+                  name: "Streptophyta",
+                  hun: "Szárazföldi növények és édesvízi rokonaik",
+                  group: "plant",
+                  timeMa: 500,
+                  timeLabel: "Kambrium–Ordovícium",
+                  era: "Paleozoikum",
+                  tick: "Fragmoplaszt + Zn-SOD",
+                  innovations: ["Fragmoplaszt (sejtosztódás)", "Zn-SOD", "Sporopollenines zigospóra"],
+                  synapomorphies: ["Mindegyik élő alga-rokon édesvízi (Mesostigma → Charophyceae → Zygnematophyceae → Coleochaete)."],
+                  genera: ["Mesostigma", "Chara", "Zygnema", "Coleochaete"],
+                  children: [
+                    {
+                      id: "charophytes_grade",
+                      name: "„Charophyta” fokozat",
+                      hun: "Mesostigma, Chara, Zygnematophyceae, Coleochaete",
+                      group: "algae",
+                      tick: "Pszeudoparenchima",
+                      innovations: ["Anyanövényen maradó zigóta (Coleochaete)", "Ligninszerű anyagok (Chara)"],
+                      synapomorphies: ["Parafiletikus fokozat: a Coleochaete és a Zygnematophyceae áll legközelebb az Embryophyta-hoz."],
+                      genera: ["Chara", "Coleochaete", "Spirogyra", "Mesostigma"]
+                    },
+                    {
+                      id: "embryophyta_master",
+                      name: "Embryophyta",
+                      hun: "Szárazföldi (embriós) növények",
+                      group: "plant",
+                      timeMa: 470,
+                      timeLabel: "~470–450 Ma (LEMCA)",
+                      era: "Ordovícium",
+                      tick: "Embrió + kutikula",
+                      innovations: ["Embrió az anyanövényen", "Diplohaplonta ciklus", "Sporopollenines tetrádspóra", "Mikorrhiza (Glomeromycota)"],
+                      synapomorphies: ["Az ordovíciumi tetrád spórák (~450 Ma) és a sziluri ózonpajzs + mikorrhiza nyitotta meg a szárazföldet."],
+                      genera: ["Physcomitrium"],
+                      children: [
+                        {
+                          id: "bryophytes_summary",
+                          name: "Mohák (Monosporangiophyta)",
+                          hun: "Marchantiophyta, Bryophyta, Anthocerotophyta",
+                          group: "plant",
+                          timeMa: 450,
+                          timeLabel: "Ordovícium–Szilur",
+                          era: "Ordovícium",
+                          tick: "Gametofiton-dominancia",
+                          innovations: ["Egyetlen elágazás nélküli sporofiton", "Sztómák (lombos- és becősmoháknál)"],
+                          synapomorphies: ["Részletesen a 3. kladogramon (parafiletikus grade vs. Li 2020 monofiletikus Setaphyta)."],
+                          genera: ["Marchantia", "Sphagnum", "Polytrichum", "Anthoceros"]
+                        },
+                        {
+                          id: "tracheophyta_master",
+                          name: "Tracheophyta",
+                          hun: "Hajtásos (edényes) növények",
+                          group: "plant",
+                          timeMa: 415,
+                          timeLabel: "Szilur–Alsó devon (432–415 Ma)",
+                          era: "Szilur–Devon",
+                          tick: "Szállítószövet-rendszer",
+                          innovations: ["Elágazó sporofiton", "Sejtfalvastagodásos xylem/floem", "Sporofiton-dominancia"],
+                          synapomorphies: ["Két ősi ág: mikrofillumos Lycopodiophyta és makrofillumos Euphyllophyta."],
+                          genera: ["Cooksonia", "Aglaophyton", "Rhynia"],
+                          children: [
+                            {
+                              id: "lyco_sum",
+                              name: "Lycopodiophyta",
+                              hun: "Korpafűfélék (~1338 faj)",
+                              group: "plant",
+                              timeMa: 405,
+                              timeLabel: "Alsó devon – Karbon",
+                              era: "Devon–Karbon",
+                              tick: "Mikrofillum",
+                              innovations: ["Mikrofillum (enációból, levélrés nélkül)", "Vese alakú adaxiális sporangium"],
+                              synapomorphies: ["Lycopodiales (izospóra), Selaginellales és Isoetales (heterospóra, ligula), †Lepidodendrales."],
+                              genera: ["Lycopodium", "Selaginella", "Isoetes", "Lepidodendron"]
+                            },
+                            {
+                              id: "euphyllo_master",
+                              name: "Euphyllophyta",
+                              hun: "Valódi levelűek",
+                              group: "plant",
+                              timeMa: 400,
+                              timeLabel: "Devon (~400 Ma)",
+                              era: "Devon",
+                              tick: "Makrofillum",
+                              innovations: ["Makrofillum (planáció + térkitöltés)", "Sugaras sporangium", "Sokostoros spermium"],
+                              synapomorphies: ["Kettéválik a harasztok (Monilophyta) és a magvas növények (Spermatophyta) ágára."],
+                              genera: ["Psilophyton"],
+                              children: [
+                                {
+                                  id: "monilo_sum",
+                                  name: "Monilophyta (Harasztok s.s.)",
+                                  hun: "Zsurlók & Páfrányok",
+                                  group: "plant",
+                                  timeMa: 385,
+                                  timeLabel: "Devon – Kréta radiáció",
+                                  era: "Devon–Mezozoikum",
+                                  tick: "Szifono- / diktiosztéle",
+                                  innovations: ["Eusporangium → Leptosporangium", "Örvös szár (Equisetum)"],
+                                  synapomorphies: ["Equisetophyta + (Psilotaceae + Ophioglossales) valamint Marattiales + Leptosporangiatae."],
+                                  genera: ["Equisetum", "Psilotum", "Ophioglossum", "Marattia", "Polypodium"]
+                                },
+                                {
+                                  id: "spermatophyta_master",
+                                  name: "Spermatophyta",
+                                  hun: "Magvas növények",
+                                  group: "gymno",
+                                  timeMa: 370,
+                                  timeLabel: "~370 Ma (Felső devon)",
+                                  era: "Devon",
+                                  tick: "Mag & kambium",
+                                  innovations: ["Bifaciális kambium (Lignophyta)", "Integumentumos magkezdemény → Mag"],
+                                  synapomorphies: ["A másodlagos vastagodás (Progymnospermae) megelőzte a mag kialakulását!"],
+                                  genera: ["Archaeopteris", "Elkinsia"],
+                                  children: [
+                                    {
+                                      id: "gymno_sum",
+                                      name: "Acrogymnospermae (Nyitvatermők)",
+                                      hun: "Cikászok, Ginkgo, Fenyők & Gnetophyta",
+                                      group: "gymno",
+                                      timeMa: 315,
+                                      timeLabel: "Karbon (~315 Ma)",
+                                      era: "Karbon",
+                                      tick: "Szabad magkezdemény",
+                                      innovations: ["Zoidogámia → Szifonogámia", "Tobozvirágzat"],
+                                      synapomorphies: ["A Gnetophyta molekulárisan a Pinaceae testvére („gnepine” klád)!"],
+                                      genera: ["Cycas", "Ginkgo", "Pinus", "Cupressus", "Welwitschia"]
+                                    },
+                                    {
+                                      id: "angio_sum",
+                                      name: "Angiospermae (Zárvatermők)",
+                                      hun: "~310–400 ezer faj",
+                                      group: "angio",
+                                      timeMa: 140,
+                                      timeLabel: "~140 Ma (korona)",
+                                      era: "Kréta",
+                                      tick: "Termés, virág & 3n",
+                                      innovations: ["Zárt magház (termés)", "Kettős megtermékenyítés (3n)", "Virág, trachea, rostacső"],
+                                      synapomorphies: ["„ANITA” (Amborella, Nymphaeales, Austrobaileyales) → Magnoliidae → Monocots + Eudicots."],
+                                      genera: ["Amborella", "Nymphaea", "Magnolia", "Lilium", "Quercus"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      id: "green_land",
+      shortTitle: "2. Zöldalgák & Szárazföld",
+      title: "Viridiplantae: Chlorophyta vs. Streptophyta és a Szárazföldre lépés",
+      subtitle: "Sejtosztódási újítások (fikoplaszt vs. fragmoplaszt), az édesvízi elődök (Leliaert et al. 2012) és az életfázis-váltakozás eredete.",
+      pdfRef: "ElovSokf3.pdf",
+      paraphylyGroups: [
+        { id: "p-prasi", label: "„Prasinophytes” (parafiletikus)", nodeIds: ["prasinophytes"] },
+        { id: "p-charo2", label: "„Charophyta” (parafiletikus az Embryophyta nélkül)", nodeIds: ["meso_chlo", "charophyceae", "zygnema", "coleochaete"] }
+      ],
+      roots: {
+        default: {
+          id: "agf_root",
+          name: "Ősi zöld ostorosok (AGF → Viridiplantae)",
+          hun: "Chlorophyta + Streptophyta szétválása",
+          group: "plant",
+          timeMa: 1000,
+          timeLabel: "~1,0 Ga",
+          era: "Neoproterozoikum",
+          tick: "Kl-a+b & cellulóz fal",
+          innovations: ["Klorofill a+b", "Keményítő a kloroplasztiszban", "Cellulóz sejtfal"],
+          synapomorphies: [
+            "Leliaert et al. (2012) kladogram: az ős zöld ostorosoktól (AGF) két nagy klád válik el — Chlorophyta (fikoplaszt) és Streptophyta (fragmoplaszt)."
+          ],
+          genera: [],
+          children: [
+            {
+              id: "chlorophyta_det",
+              name: "Chlorophyta (Fikoplaszt klád)",
+              hun: "Valódi zöldmoszatok",
+              group: "algae",
+              tick: "Fikoplaszt + Fe/Mn-SOD",
+              innovations: ["Fikoplaszt (új falra párhuzamos MT)", "Csúcsi ostor (≥4 vékony köteg)", "Fe- vagy Mn-SOD"],
+              synapomorphies: ["Haplonta, izomorf haplodiplonta (Ulva árapály) vagy diplonta (Codium) életciklus."],
+              genera: ["Chlamydomonas", "Volvox", "Ulva"],
+              children: [
+                {
+                  id: "prasinophytes",
+                  name: "Bazális „Prasinophytes” (parafiletikus)",
+                  hun: "Palmophyllales → Mamiellophyceae → Chlorodendrophyceae",
+                  group: "algae",
+                  tick: "Ősi pikkelyes ostorosok",
+                  innovations: ["Pikkelyes ostor és sejtfelszín"],
+                  synapomorphies: ["Több egymás után leágazó korai tengeri/édesvízi vonal."],
+                  genera: ["Pyramimonas", "Micromonas"]
+                },
+                {
+                  id: "core_chloro",
+                  name: "Core Chlorophytes",
+                  hun: "(Trebouxiophyceae, (Chlorophyceae, Ulvophyceae))",
+                  group: "algae",
+                  tick: "Többsejtűség & cönóbium",
+                  innovations: ["Pszeudoparenchimás/fonalas/lemezes test", "Zuzmó-fotobionta (Trebouxia)"],
+                  synapomorphies: [
+                    "Chlorophyceae: Volvocales (Chlamydomonas, Volvox), Scenedesmus, Fritschiella (modellalga!).",
+                    "Ulvophyceae: Ulva (izomorf haplodiplonta), Cladophora, Acetabularia, Codium (diplonta)."
+                  ],
+                  genera: ["Trebouxia", "Chlorella", "Chlamydomonas", "Volvox", "Fritschiella", "Ulva", "Acetabularia", "Codium"]
+                }
+              ]
+            },
+            {
+              id: "streptophyta_det",
+              name: "Streptophyta (Fragmoplaszt klád)",
+              hun: "Édesvízi zöldalgák → Embriós növények",
+              group: "plant",
+              timeMa: 500,
+              timeLabel: "Kambrium–Ordovícium",
+              era: "Paleozoikum",
+              tick: "Fragmoplaszt + Zn-SOD",
+              innovations: ["Fragmoplaszt (orsóra párhuzamos MT)", "Oldalsó ostor", "Zn-SOD", "Sporopollenin"],
+              synapomorphies: [
+                "Minden ide tartozó alga édesvízi — a szárazföldre lépés édesvízből történt!",
+                "Az Arabidopsis génjeinek 66%-a megtalálható a Physcomitrium mohában."
+              ],
+              genera: [],
+              children: [
+                {
+                  id: "meso_chlo",
+                  name: "Mesostigmatophyceae → Chlorokybophyceae → Klebsormidiophyceae",
+                  hun: "Korai egysejtű és fonalas Streptophyta",
+                  group: "algae",
+                  tick: "Édesvízi alapi ágak",
+                  innovations: ["Oldalsó ostor megjelenése", "Egyszerű fonalak (Klebsormidium)"],
+                  synapomorphies: ["Lépcsőzetesen válnak le a Streptophyta tövén."],
+                  genera: ["Mesostigma", "Chlorokybus", "Klebsormidium"]
+                },
+                {
+                  id: "charophyceae",
+                  name: "Charophyceae (Csillárkamoszatok)",
+                  hun: "Charales",
+                  group: "algae",
+                  tick: "Ligninszerű anyagok",
+                  innovations: ["Pszeudoparenchima", "Ligninszerű falanyagok", "Anyanövényen maradó zigóta"],
+                  synapomorphies: ["Örvös felépítés, bonyolult oogónium és anterídium; haplonta ciklus."],
+                  genera: ["Chara", "Nitella"]
+                },
+                {
+                  id: "zygnema",
+                  name: "Zygnematophyceae (Járommoszatok)",
+                  hun: "Zygnematales & Desmidiaceae",
+                  group: "algae",
+                  tick: "Konjugáció (ostorvesztés)",
+                  innovations: ["Ostor teljes elvesztése (járomképzés)", "Kitartó zigospóra"],
+                  synapomorphies: ["Modern filogenomikában az Embryophyta egyik legközelebbi testvérága!"],
+                  genera: ["Spirogyra", "Zygnema", "Mougeotia", "Cosmarium", "Closterium", "Micrasterias"]
+                },
+                {
+                  id: "coleochaete",
+                  name: "Coleochaetophyceae (Testvércsoport!)",
+                  hun: "Coleochaetales",
+                  group: "algae",
+                  tick: "Kéregszerű burok a zigótán",
+                  innovations: ["Háromosztatú vezérsejt", "Kéregszerű fonaltömeg védi az oogóniumban maradó zigótát"],
+                  synapomorphies: ["Leliaert et al. (2012) kladogramján az Embryophyta közvetlen testvére."],
+                  genera: ["Coleochaete"]
+                },
+                {
+                  id: "embryo_in_green",
+                  name: "Embryophyta (Szárazföldi növények)",
+                  hun: "Diplohaplonta életciklus & mikorrhiza",
+                  group: "plant",
+                  timeMa: 450,
+                  timeLabel: "~470–450 Ma (mikorrhiza 410–450 Ma)",
+                  era: "Ordovícium–Szilur",
+                  tick: "Embrió + 2n sporofiton",
+                  innovations: ["Embrió", "Kutikula & lignin/szuberin", "Tetrád spóra (~450 Ma)", "Arbuszkuláris mikorrhiza (Glomeromycota)"],
+                  synapomorphies: [
+                    "Interpolációs elmélet (Bower: a sporofiton új betoldás a zigóta meióziskésleltetéséből) vs. Transzformációs elmélet (Zimmermann: izomorf ős átalakulása)."
+                  ],
+                  genera: ["Aglaophyton", "Physcomitrium"]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      id: "bryophytes",
+      shortTitle: "3. Mohák (Monosporangiophyta)",
+      title: "A Mohák: Becős-, Máj- és Lombosmohák",
+      subtitle: "Az elágazás nélküli sporofitonú növények (Monosporangiophyta) és a parafiletikus vs. monofiletikus (Li et al. 2020) vita.",
+      pdfRef: "ElovSokf4.pdf",
+      variants: [
+        { id: "li2020", label: "Li et al. 2020 (monofiletikus mohák / Setaphyta)" },
+        { id: "morpho", label: "Morfológiai 1997 / Qiu 2006 (parafiletikus)" }
+      ],
+      paraphylyGroups: [
+        { id: "p-bry-mono", label: "Morfológiai nézetben „Mohák” parafiletikus", nodeIds: ["marchantio_b", "bryo_b", "antho_b"] }
+      ],
+      roots: {
+        li2020: {
+          id: "embryo_li",
+          name: "Embryophyta (Li et al. 2020 — 742 gén)",
+          hun: "Outgroup: Klebsormidium → Chara → Mesotaenium",
+          group: "plant",
+          timeMa: 470,
+          timeLabel: "~470 Ma",
+          era: "Ordovícium",
+          tick: "Embrió",
+          innovations: ["Embrió", "Archegónium & anterídium"],
+          synapomorphies: ["A modern 742 génes elemzés szerint a mohák és az edényesek két testvérkládot alkotnak."],
+          genera: ["Klebsormidium", "Chara", "Mesotaenium"],
+          children: [
+            {
+              id: "mono_bryo",
+              name: "Monosporangiophyta (Monofiletikus Mohák)",
+              hun: "Gametofiton-domináns, nem elágazó sporofiton",
+              group: "plant",
+              timeMa: 450,
+              timeLabel: "Ordovícium–Szilur",
+              era: "Ordovícium",
+              tick: "1 sporangium / sporofiton",
+              innovations: ["Poikilohidrikus vízháztartás", "Cauloid – phylloid – rhizoid"],
+              synapomorphies: [
+                "A sporofiton soha nem ágazik el és egyetlen sporangiumot visel a tápláló gametofitonon.",
+                "Két ágra válik: Anthocerotophyta + Setaphyta (Marchantiophyta + Bryophyta)."
+              ],
+              genera: [],
+              children: [
+                {
+                  id: "antho_b",
+                  name: "Anthocerotophyta (Becősmohák, ~220 faj)",
+                  hun: "Pyrenoidás plasztisz & Nostoc szimbiózis",
+                  group: "plant",
+                  tick: "Pyrenoid + Nostoc + sztóma",
+                  innovations: ["Nagy plasztisz pyrenoidával (CO₂-koncentrálás!)", "Nostoc cianobaktérium-kolóniák", "Bazális merisztémával növekvő becős sporofiton"],
+                  synapomorphies: ["Sztómák a zöld sporofitonon, columella, két kopáccsal nyíló tok és soksejtes pszeudoelaterák."],
+                  genera: ["Anthoceros", "Phaeoceros", "Notothylas", "Dendroceros", "Megaceros"]
+                },
+                {
+                  id: "setaphyta_b",
+                  name: "Setaphyta (Nyeles sporofitonú mohák)",
+                  hun: "Marchantiophyta + Bryophyta",
+                  group: "plant",
+                  tick: "Seta (nyeles sporofiton)",
+                  innovations: ["Nyél (seta) emeli ki a spóratokot"],
+                  synapomorphies: ["A máj- és lombosmohák közös kládja a genomikai elemzésekben."],
+                  genera: [],
+                  children: [
+                    {
+                      id: "marchantio_b",
+                      name: "Marchantiophyta (Májmohák, ~7500 faj)",
+                      hun: "Olajtestek, elaterák, nincs columella",
+                      group: "plant",
+                      tick: "Olajtestek + elatera",
+                      innovations: ["Olajtestek a sejtekben", "Spirális sejtfalú elaterák", "Ivari kromoszóma (Sphaerocarpos)"],
+                      synapomorphies: [
+                        "Haplomitriopsida (Haplomitrium), Marchantiopsida (telepes: Marchantia), Jungermanniopsida (~6400 faj, 3 sor leveles + mikotróf Aneura).",
+                        "Egysejtű vagy hiányzó rizoid; nincs columella; nyél csak éréskor nyúlik meg."
+                      ],
+                      genera: ["Haplomitrium", "Treubia", "Marchantia", "Sphaerocarpos", "Metzgeria", "Aneura"]
+                    },
+                    {
+                      id: "bryo_b",
+                      name: "Bryophyta (Lombosmohák, ~11 700 faj)",
+                      hun: "Szár-leveles test, perisztómium & hialocyták",
+                      group: "plant",
+                      tick: "Perisztómium + többsejtű rizoid",
+                      innovations: ["Többsejtes rizoidok", "Leptóma & hidróma (Polytrichum)", "Hialocyta víztároló sejtek (Sphagnum)", "Nematodont / arthrodont perisztómium"],
+                      synapomorphies: [
+                        "Takakia (n=4), Sphagnopsida (pseudopodium), Andreaeopsida (4 hosszanti hasíték), Polytrichopsida (nematodont), Bryopsida (arthrodont; acrocarp vs. pleurocarp)."
+                      ],
+                      genera: ["Takakia", "Sphagnum", "Andreaea", "Oedipodium", "Polytrichum", "Dawsonia", "Funaria", "Physcomitrium", "Bryum", "Hypnum", "Tortula"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "tracheo_in_bryo",
+              name: "Tracheophyta (Edényes növények)",
+              hun: "Testvércsoport → 4. kladogram",
+              group: "plant",
+              timeMa: 415,
+              timeLabel: "Szilur–Devon",
+              era: "Szilur–Devon",
+              tick: "Elágazó sporofiton & xylem",
+              innovations: ["Elágazó sporofiton", "Valódi xylem & phloem"],
+              synapomorphies: ["Selaginella, páfrányok és magvas növények."],
+              genera: ["Selaginella", "Azolla", "Arabidopsis"]
+            }
+          ]
+        },
+        morpho: {
+          id: "embryo_morpho",
+          name: "Embryophyta (Morfológiai 1997 / Qiu 2006)",
+          hun: "A mohák parafiletikus fokozatai az edényesek felé",
+          group: "plant",
+          timeMa: 470,
+          timeLabel: "~470 Ma",
+          era: "Ordovícium",
+          tick: "Embrió",
+          innovations: ["Embrió", "Kutikula"],
+          synapomorphies: ["A morfológiai (1997) fán: Májmohák → [1. Sztómák] → Becősmohák → [2. Xylem/phloem] → Lombosmohák + Polysporangiophyta."],
+          genera: [],
+          children: [
+            {
+              id: "marchantio_b",
+              name: "1. Marchantiophyta (Májmohák)",
+              hun: "Sztóma nélküli ősi ág",
+              group: "plant",
+              tick: "Olajtestek + elatera",
+              innovations: ["Olajtestek", "Elaterák"],
+              synapomorphies: ["Nincs gázcserenyílás a sporofitonon."],
+              genera: ["Marchantia", "Sphaerocarpos"]
+            },
+            {
+              id: "stoma_node",
+              name: "Sztómás növények csomópontja",
+              hun: "1. Gázcserenyílások a sporofitonon",
+              group: "plant",
+              tick: "Sztómák a sporofitonon",
+              innovations: ["Valódi sztómák (zárósejtekkel)"],
+              synapomorphies: ["Qiu et al. (2006) 6-génes fáján a sorrend: Májmohák → Lombosmohák → Becősmohák → Edényesek."],
+              genera: [],
+              children: [
+                {
+                  id: "bryo_b",
+                  name: "2. Bryophyta (Lombosmohák)",
+                  hun: "Leveles gametofiton + perisztómium",
+                  group: "plant",
+                  tick: "Leveles gametofiton",
+                  innovations: ["Perisztómium fogak", "Leptóma & hidróma"],
+                  synapomorphies: ["Többsejtes rizoid, columella."],
+                  genera: ["Sphagnum", "Polytrichum", "Funaria"]
+                },
+                {
+                  id: "antho_b",
+                  name: "3. Anthocerotophyta (Becősmohák)",
+                  hun: "Zöld, folytonosan növekvő sporofiton",
+                  group: "plant",
+                  tick: "Pyrenoid + bazális merisztéma",
+                  innovations: ["Pyrenoidás plasztisz", "Nostoc szimbiózis"],
+                  synapomorphies: ["Qiu (2006) fáján az edényesek közvetlen testvércsoportja."],
+                  genera: ["Anthoceros", "Phaeoceros"]
+                },
+                {
+                  id: "tracheo_in_bryo",
+                  name: "4. Polysporangiophyta / Tracheophyta",
+                  hun: "Elágazó sporofiton & falvastagodás",
+                  group: "plant",
+                  tick: "Elágazó sporofiton",
+                  innovations: ["Elágazó sporofiton", "Valódi sejtfalvastagodás"],
+                  synapomorphies: ["Sporofiton-dominancia."],
+                  genera: ["Cooksonia", "Rhynia", "Lycopodium"]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      id: "pteridophytes",
+      shortTitle: "4. Harasztok (Korpafüvek & Páfrányok)",
+      title: "Polysporangiophyta, Lycopodiophyta és Monilophyta",
+      subtitle: "A korai edényesektől (Cooksonia, Rhynia) a mikrofillumos korpafűféléken át a makrofillumos zsurlókig és páfrányokig.",
+      pdfRef: "ElovSokf5.pdf, ElovSokf6.pdf, ElovSokf7.pdf",
+      paraphylyGroups: [
+        { id: "p-pteri", label: "„Harasztok” (parafiletikus a Spermatophyta nélkül)", nodeIds: ["lycopodiophyta", "monilophyta"] }
+      ],
+      roots: {
+        default: {
+          id: "polysporangiophyta",
+          name: "Polysporangiophyta / Protracheophyta",
+          hun: "Elágazó sporofiton (~445–410 Ma)",
+          group: "plant",
+          timeMa: 432,
+          timeLabel: "445–410 Ma (Ordovícium–Alsó devon)",
+          era: "Szilur–Devon",
+          tick: "Elágazó sporofiton",
+          innovations: ["Villás elágazó sporofiton", "Sztómák (445 Ma)", "Kezdetleges centrális nyaláb"],
+          synapomorphies: [
+            "Cooksonia (432 Ma, sugaras sporangium), Aglaophyton (=Rhynia, valódi vastagodás nélkül; gametofiton: Lyonophyton), Horneophyton (columella!)."
+          ],
+          genera: ["Cooksonia", "Aglaophyton", "Horneophyton", "Lyonophyton"],
+          children: [
+            {
+              id: "tracheophyta",
+              name: "Tracheophyta (Valódi edényesek)",
+              hun: "Sejtfalvastagodásos szállítónyalábok",
+              group: "plant",
+              timeMa: 415,
+              timeLabel: "Alsó devon (~415 Ma)",
+              era: "Devon",
+              tick: "S & G falvastagodás",
+              innovations: ["S-típus (Rhynia) → G-típus (Gosslingia) → tömör másodlagos falvastagodás", "Telóma túlnövés (monopódium)"],
+              synapomorphies: [
+                "Sporofiton dominánssá válik; két fő kládra válik: Lycopodiophyta (mikrofillum) és Euphyllophyta (makrofillum)."
+              ],
+              genera: ["Rhynia", "Sennicaulis", "Gosslingia", "Renalia", "Aberlemnia"],
+              children: [
+                {
+                  id: "lycopodiophyta",
+                  name: "Lycopodiophyta (Korpafűfélék, ~1338 faj)",
+                  hun: "Mikrofillum & vese alakú adaxiális sporangium",
+                  group: "plant",
+                  timeMa: 405,
+                  timeLabel: "Alsó devon – Karbon",
+                  era: "Devon–Karbon",
+                  tick: "Mikrofillum (enáció)",
+                  innovations: ["Mikrofillum (enációkból, nincs levélrés)", "Adaxiális vese alakú sporangium", "Aktinosztéle (Asteroxylon)"],
+                  synapomorphies: [
+                    "Tővonal: †Zosterophyllum, †Sawdonia, †Asteroxylon.",
+                    "A kládban kétszer konvergensen kialakult a magszerű képlet (†Miadesmia, †Lepidocarpon)!"
+                  ],
+                  genera: ["Zosterophyllum", "Sawdonia", "Asteroxylon"],
+                  children: [
+                    {
+                      id: "lycopodiales",
+                      name: "Lycopodiales (Korpafüvek, ~388 faj)",
+                      hun: "Izospóriás, nincs ligula",
+                      group: "plant",
+                      tick: "Izospória, mikotróf előtelep",
+                      innovations: ["Sztrobilusz sporofillumokkal", "Lassú föld alatti mikotróf gametofiton", "2-ostoros hímivarsejt"],
+                      synapomorphies: ["Ősi izospóriás vonal a Lycopodiophyta-n belül."],
+                      genera: ["Lycopodium", "Huperzia"]
+                    },
+                    {
+                      id: "isoetophytina",
+                      name: "Isoetophytina (†Leclercqia + Heterospóriások)",
+                      hun: "Ligula & heterospória",
+                      group: "plant",
+                      timeMa: 330,
+                      timeLabel: "Devon–Karbon",
+                      era: "Devon–Karbon",
+                      tick: "Ligula + heterospória",
+                      innovations: ["Ligula (nyelvecske) a levél tövén", "Heterospória & endospória"],
+                      synapomorphies: ["†Leclercqia után: Selaginellales + Isoetopsida (Isoetales + †Lepidodendrales)."],
+                      genera: ["Leclercqia"],
+                      children: [
+                        {
+                          id: "selaginellales",
+                          name: "Selaginellales (Csipkeharasztok, ~700 faj)",
+                          hun: "Heterospória (4 megaspóra) + endospória",
+                          group: "plant",
+                          tick: "Endospória",
+                          innovations: ["Redukált endospóriás gametofiton", "Konvergens mag-analóg †Miadesmia"],
+                          synapomorphies: ["„Mohaszerű” hajtás, csúcsi sporofillumfüzér, 2-ostoros spermium."],
+                          genera: ["Selaginella", "Miadesmia"]
+                        },
+                        {
+                          id: "isoetales_lepi",
+                          name: "Isoetales (~250 faj) + †Lepidodendrales",
+                          hun: "Durdafüvek & karbon kori óriásfák",
+                          group: "plant",
+                          timeMa: 320,
+                          timeLabel: "Karbon (~320 Ma)",
+                          era: "Karbon",
+                          tick: "Fatermet (†) & konv. mag",
+                          innovations: ["Másodlagos vastagodás (karbon fák)", "Konvergens magszerű †Lepidocarpon"],
+                          synapomorphies: ["Isoetes (gumós föld alatti törzs); †Lepidodendron és †Sigillaria."],
+                          genera: ["Isoetes", "Lepidodendron", "Sigillaria", "Lepidocarpon"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "euphyllophyta",
+                  name: "Euphyllophyta (Valódi levelűek)",
+                  hun: "Makrofillum & monopodiális elágazás",
+                  group: "plant",
+                  timeMa: 400,
+                  timeLabel: "Alsó–Középső devon (~400 Ma)",
+                  era: "Devon",
+                  tick: "Makrofillum (planáció)",
+                  innovations: ["Makrofillum (telómák planációja + térkitöltése, levélréssel)", "Sugaras sporangium", "Sokostoros spermium"],
+                  synapomorphies: ["Két fő koronaág: Monilophyta és Spermatophyta."],
+                  genera: ["Psilophyton", "Cladoxylon", "Pseudosporochnus", "Wattieza"],
+                  children: [
+                    {
+                      id: "monilophyta",
+                      name: "Monilophyta (Harasztok s.s.)",
+                      hun: "Gyöngysorszerű sztéle-ősöktől a mai páfrányokig",
+                      group: "plant",
+                      timeMa: 385,
+                      timeLabel: "Devon – Kréta",
+                      era: "Devon–Mezozoikum",
+                      tick: "Szifono- & diktiosztéle",
+                      innovations: ["Szifonosztéle & diktiosztéle", "Abaxiális sporangiumok (†Zygopteris)"],
+                      synapomorphies: [
+                        "Devon ősfák: †Psilophyton (mesarch protosztéle), †Cladoxylon, †Pseudosporochnus/Wattieza (Gilboa erdő).",
+                        "Két testvérág: (Equisetophyta + Psilotaceae/Ophioglossales) és (Marattiales + Leptosporangiatae)."
+                      ],
+                      genera: ["Rhacophyton", "Zygopteris", "Stauropteris"],
+                      children: [
+                        {
+                          id: "equisetophyta",
+                          name: "Equisetophyta (Zsurlók)",
+                          hun: "†Ibyka → †Calamites (30 m) → Equisetum (~15 faj)",
+                          group: "plant",
+                          timeMa: 320,
+                          timeLabel: "Devon–Karbon",
+                          era: "Devon–Karbon",
+                          tick: "Örvös szár + SiO₂",
+                          innovations: ["Örvös elágazás", "Kovás (SiO₂) sejtfal", "Vallekuláris & karinális járatok", "Hapterás spórák"],
+                          synapomorphies: [
+                            "†Ibyka → †Pseudobornia → †Sphenophyllum → †Archaeocalamites → †Calamites (†Calamocarpon magszerűség!) → Equisetum.",
+                            "Eusporangiumok sporangiumtartón; 3 növekedési típus."
+                          ],
+                          genera: ["Ibyka", "Sphenophyllum", "Archaeocalamites", "Calamites", "Annularia", "Calamocarpon", "Equisetum"]
+                        },
+                        {
+                          id: "psilo_ophio",
+                          name: "Psilotaceae (~17 faj) + Ophioglossales (~112 faj)",
+                          hun: "Vesszőspáfrányok & kígyónyelvpáfrányok",
+                          group: "plant",
+                          tick: "Eusporangium & szünangium",
+                          innovations: ["2–3 eusporangium összenövése = szünangium (Psilotaceae)", "Edénynyalábos föld alatti gametofiton"],
+                          synapomorphies: [
+                            "Psilotum nem Rhynia-rokon, hanem másodlagosan levél- és gyökérmentessé redukált páfrány!",
+                            "Ophioglossum rekord kromoszómaszám (n = 720)."
+                          ],
+                          genera: ["Psilotum", "Tmesipteris", "Botrychium", "Ophioglossum"]
+                        },
+                        {
+                          id: "marattiales",
+                          name: "Marattiales (~150 faj)",
+                          hun: "Trópusi eusporangiumos páfrányok",
+                          group: "plant",
+                          timeMa: 310,
+                          timeLabel: "Karbon óta",
+                          era: "Karbon",
+                          tick: "Pásztorbot + nagy szünangium",
+                          innovations: ["Pásztorbot levélfejlődés", "Szünangiumok nagy (<6 m) leveleken"],
+                          synapomorphies: ["Nagy (2–3 cm) előtelep; többrétegű eusporangium."],
+                          genera: ["Angiopteris", "Marattia", "Danaea"]
+                        },
+                        {
+                          id: "leptosporangiatae",
+                          name: "Leptosporangiatae (~10 323 faj)",
+                          hun: "Osmundales → Salviniales → Cyatheales → Polypodiales",
+                          group: "plant",
+                          timeMa: 140,
+                          timeLabel: "Karbon vége – Kréta fő radiáció",
+                          era: "Mezozoikum",
+                          tick: "Leptosporangium + annulus",
+                          innovations: ["1 sejtből fejlődő, 1-rétegű falú leptosporangium + annulus", "Szórusz & indusium", "Apogámia (~10%) & apospória"],
+                          synapomorphies: [
+                            "Sorrend: Osmundales (klorofillos spóra) → Hymenophyllaceae (1-sejtrétegű levél) → Gleicheniales → Schizaeales → Salviniales (2° heterospória, sporokarpium!) → Cyatheales (páfrányfák másodlagos vastagodás nélkül) → Polypodiales (8714 faj: Aspleniineae + Polypodiineae)."
+                          ],
+                          genera: ["Osmunda", "Hymenophyllum", "Lygodium", "Salvinia", "Marsilea", "Cyathea", "Dicksonia", "Pteridium", "Gaga", "Asplenium", "Blechnum", "Onoclea", "Dryopteris", "Polypodium", "Platycerium"]
+                        }
+                      ]
+                    },
+                    {
+                      id: "sperm_in_pteri",
+                      name: "Spermatophyta (Magvas növények)",
+                      hun: "Testvércsoport → 5. kladogram",
+                      group: "gymno",
+                      timeMa: 370,
+                      timeLabel: "~370 Ma (Felső devon)",
+                      era: "Devon",
+                      tick: "Kambium + mag",
+                      innovations: ["Másodlagos vastagodás + mag"],
+                      synapomorphies: ["A mag evolúciójának 9 trendje (heterospória → endospória → retenció → integumentum)."],
+                      genera: ["Archaeopteris", "Elkinsia"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      id: "gymnosperms",
+      shortTitle: "5. Nyitvatermők (Acrogymnospermae)",
+      title: "Lignophyta, Előmagvasok és a Nyitvatermők",
+      subtitle: "A fásodó elődöktől (Progymnospermae) és a magkezdemény kialakulásától a cikászokon és ginkón át a fenyőkig és a „gnepine” kládig.",
+      pdfRef: "ElovSokf8.pdf, ElovSokf9.pdf, ElovSokf10.pdf",
+      paraphylyGroups: [
+        { id: "p-progym", label: "„Progymnospermae” (parafiletikus)", nodeIds: ["progymnospermae"] },
+        { id: "p-taxod", label: "Régi „Taxodiaceae” (parafiletikus a Cupressaceae-ben)", nodeIds: ["cupressaceae_clade"] }
+      ],
+      roots: {
+        default: {
+          id: "lignophyta",
+          name: "Lignophyta (Fás növények kládja)",
+          hun: "Másodlagos vastagodás — megelőzte a magot!",
+          group: "gymno",
+          timeMa: 390,
+          timeLabel: "Középső–Felső devon (~390 Ma)",
+          era: "Devon",
+          tick: "Bifaciális kambium",
+          innovations: ["Bifaciális kambium (másodlagos xylem + floem)", "Eusztéle"],
+          synapomorphies: [
+            "†Pertica (devon) után a „Progymnospermae” fák már másodlagosan vastagodtak, miközben még spórával szaporodtak!"
+          ],
+          genera: ["Pertica", "Aneurophyton", "Tetraxylopteris", "Archaeopteris", "Callixylon"],
+          children: [
+            {
+              id: "progymnospermae",
+              name: "†„Progymnospermae” (spórás fák)",
+              hun: "Aneurophyton → Archaeopteris (Callixylon)",
+              group: "extinct",
+              extinct: true,
+              timeMa: 380,
+              timeLabel: "Devon",
+              era: "Devon",
+              tick: "Fás szár, még spórával!",
+              innovations: ["Heterospória + eusztéle + lomblevél (Archaeopteris)"],
+              synapomorphies: ["Parafiletikus grade a fás magvasok felé."],
+              genera: ["Aneurophyton", "Tetraxylopteris", "Archaeopteris"]
+            },
+            {
+              id: "apo_spermatophyta",
+              name: "Apo-Spermatophyta (Pre-magvas átmenet)",
+              hun: "A magkezdemény & integumentum kialakulása",
+              group: "gymno",
+              timeMa: 370,
+              timeLabel: "Felső devon (~370–360 Ma)",
+              era: "Devon",
+              tick: "Integumentum & mikropile",
+              innovations: ["Telómák összenövése → integumentum", "Lagenosztóma, oszlop & pollenkamra", "Prepollen"],
+              synapomorphies: [
+                "Fosszilis sorozat: †Runcaria → †Moresnetia → †Elkinsia → †Archaeosperma → †Hydrasperma → †Lyginopteris."
+              ],
+              genera: ["Runcaria", "Moresnetia", "Elkinsia", "Archaeosperma", "Hydrasperma", "Lyginopteris"],
+              children: [
+                {
+                  id: "preseed_grade",
+                  name: "†Pre-magvas tőágak (Elkinsia → Lyginopteris)",
+                  hun: "Kupulás magkezdemény-elődök",
+                  group: "extinct",
+                  extinct: true,
+                  timeMa: 365,
+                  timeLabel: "Felső devon",
+                  era: "Devon",
+                  tick: "Kupula + lagenosztóma",
+                  innovations: ["Szabad lebenyek fokozatos összenövése integumentummá"],
+                  synapomorphies: ["Prepollen tetrádnyommal a makrosporangium közelében csírázik."],
+                  genera: ["Runcaria", "Elkinsia", "Hydrasperma", "Lyginopteris"]
+                },
+                {
+                  id: "spermatophyta_g",
+                  name: "Spermatophyta (Valódi magvasok)",
+                  hun: "Nyitvatermők + Zárvatermők",
+                  group: "gymno",
+                  timeMa: 320,
+                  timeLabel: "Karbon (~320 Ma)",
+                  era: "Karbon",
+                  tick: "Valódi mag (embrióval)",
+                  innovations: ["Érett mag (embrióval)", "Haploid 1° endospermium (nyitvatermők)"],
+                  synapomorphies: ["†Medullosa (cikász-irány) és †Callistophyton (fenyő-irány) mellett két koronaág: Acrogymnospermae és Pan-Angiospermae."],
+                  genera: ["Medullosa", "Callistophyton", "Cordaites"],
+                  children: [
+                    {
+                      id: "acrogymnospermae",
+                      name: "Acrogymnospermae (Mai nyitvatermők, 1139 faj)",
+                      hun: "Szabadon álló magkezdemény, tracheidás fa",
+                      group: "gymno",
+                      timeMa: 315,
+                      timeLabel: "Karbon (~315 Ma)",
+                      era: "Karbon",
+                      tick: "Toboz & szabad ovulum",
+                      innovations: ["Tracheidás faszövet (trachea ritka)", "Tobozvirágzat (női gyorsabban evolválódott!)"],
+                      synapomorphies: [
+                        "Átmenet: zoidogámia (csillós spermium: Cycadophyta, Ginkgo) → szifonogámia (pollentömlő: Coniferae, Gnetophyta)."
+                      ],
+                      genera: ["Cordaites", "Voltzia", "Emporia", "Pseudovoltzia"],
+                      children: [
+                        {
+                          id: "cycadophyta",
+                          name: "Cycadophyta (Cikászok, 375 faj)",
+                          hun: "Zoidogámia + N-kötő korallgyökerek",
+                          group: "gymno",
+                          timeMa: 300,
+                          timeLabel: "Karbon–Jura virágkor",
+                          era: "Karbon–Mezozoikum",
+                          tick: "Korallgyökér + zoidogámia",
+                          innovations: ["Villás korallgyökér N₂-kötő cianobaktériummal", "Csillós spermatozoid (0,3 mm)", "Makrosporofillum-redukció (Cycas → Zamia)"],
+                          synapomorphies: ["Kétlaki, pálmaszerű szár nyálkajáratokkal, szárnyalt levél, légzsákmentes pollen."],
+                          genera: ["Cycas", "Zamia", "Dioon", "Macrozamia", "Encephalartos", "Stangeria", "Bowenia", "Microcycas"]
+                        },
+                        {
+                          id: "ginkgo",
+                          name: "Ginkgophyta (Ginkgo)",
+                          hun: "Lombhullató kétlaki fa villás erezetű levéllel",
+                          group: "gymno",
+                          timeMa: 270,
+                          timeLabel: "Perm–Jura virágkor",
+                          era: "Mezozoikum",
+                          tick: "Lombhullató + zoidogámia",
+                          innovations: ["Legyezős villás erezetű levél", "Párosával álló magkezdemény", "Ivari meghatározás a 2. kromoszómán"],
+                          synapomorphies: ["Csillós spermatozoidok; a megtermékenyítés gyakran a lehullott magkezdeményben történik."],
+                          genera: ["Ginkgo"]
+                        },
+                        {
+                          id: "coniferae_sl",
+                          name: "Coniferae s.l. (Fenyők + Gnetophyta)",
+                          hun: "Cupressophyta + „Gnepine” klád",
+                          group: "gymno",
+                          timeMa: 290,
+                          timeLabel: "Perm–Triász (†Voltziales) → Jura",
+                          era: "Perm–Mezozoikum",
+                          tick: "Szifonogámia (pollentömlő)",
+                          innovations: ["Szifonogámia (ostor nélküli spermiumok tömlőben)", "Összetett női toboz (†Voltziales: Emporia → Pseudovoltzia)"],
+                          synapomorphies: ["Két testvérág: Cupressophyta és a „gnepine” klád (Pinaceae + Gnetophyta)."],
+                          genera: ["Emporia", "Pseudovoltzia"],
+                          children: [
+                            {
+                              id: "cupressophyta",
+                              name: "Cupressophyta",
+                              hun: "Araucariaceae + Podocarpaceae → Sciadopitys → Taxaceae → Cupressaceae",
+                              group: "gymno",
+                              timeMa: 210,
+                              timeLabel: "Triász–Jura (Wollemia-rokonok)",
+                              era: "Mezozoikum",
+                              tick: "Epimatium & arillus",
+                              innovations: ["Epimatium + húsos arillus (Podocarpaceae)", "Méhsejtes gödörkék (Araucariaceae)", "Arillus toboz helyett (Taxus)"],
+                              synapomorphies: ["Főleg déli félteke ősi fenyői (Araucaria, Agathis, Wollemia [1994], parazita Parasitaxus)."],
+                              genera: ["Araucaria", "Agathis", "Wollemia", "Podocarpus", "Parasitaxus", "Sciadopitys", "Taxus", "Cephalotaxus"]
+                            },
+                            {
+                              id: "cupressaceae_clade",
+                              name: "Cupressaceae (benne régi „Taxodiaceae”)",
+                              hun: "Cunninghamia → Athrotaxis → Sequoioideae → Cupressoideae+Callitroideae",
+                              group: "gymno",
+                              tick: "Összenőtt tobozpikkely",
+                              innovations: ["Meddő és termő pikkelyek összenövése", "Légzőgyökér (Taxodium)", "Bogyószerű toboz (Juniperus)"],
+                              synapomorphies: ["A régi „Taxodiaceae” parafiletikus: Cunninghamia, Taiwania, Sequoia, Taxodium és Cupressus egy család!"],
+                              genera: ["Cunninghamia", "Taiwania", "Sequoia", "Sequoiadendron", "Metasequoia", "Taxodium", "Cupressus", "Juniperus", "Tetraclinis"]
+                            },
+                            {
+                              id: "gnepine",
+                              name: "„Gnepine” klád (Pinaceae + Gnetophyta)",
+                              hun: "Molekulárisan közvetlen testvércsoportok!",
+                              group: "gymno",
+                              timeMa: 220,
+                              timeLabel: "Triász–Kréta",
+                              era: "Mezozoikum",
+                              tick: "Molekuláris testvérek!",
+                              innovations: ["3 gén/3 genom fán bizonyított közös klád"],
+                              synapomorphies: ["A Pinaceae (~234 faj: Pinus, Picea, Abies, Larix, Tsuga, Cedrus) testvére a Gnetophyta-nak."],
+                              genera: ["Pinus", "Picea", "Abies", "Larix", "Pseudotsuga", "Tsuga", "Cedrus"]
+                            },
+                            {
+                              id: "gnetophyta",
+                              name: "Gnetophyta (Ephedra + (Welwitschia + Gnetum))",
+                              hun: "Zárvatermőszerű konvergens bélyegek!",
+                              group: "gymno",
+                              tick: "Trachea + 2× megterm.",
+                              innovations: ["Tracheák (vízszállító csövek)", "Kettős megtermékenyítés", "Kettős integumentum & lepel", "Archegónium elvesztése (kiv. Ephedra)"],
+                              synapomorphies: [
+                                "Ephedra (zöld ág, efedrin, archegónium még megvan); Gnetum (trópusi lomblevél); Welwitschia (Namíbia, 1500+ év, 2 örökzöld szalaglevél)."
+                              ],
+                              genera: ["Ephedra", "Welwitschia", "Gnetum"]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      id: "angio_bridge",
+                      name: "Pan-Angiospermae (Zárvatermők)",
+                      hun: "Testvércsoport → 6–7. kladogram",
+                      group: "angio",
+                      timeMa: 140,
+                      timeLabel: "~200–140 Ma",
+                      era: "Jura–Kréta",
+                      tick: "Zárt magház & virág",
+                      innovations: ["Zárt termőlevél", "Triploid (3n) endospermium"],
+                      synapomorphies: ["†Glossopteris és †Caytonia állnak a tövén."],
+                      genera: ["Glossopteris", "Caytonia", "Amborella"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      id: "angio_basal_mono",
+      shortTitle: "6. Bazális Zárvatermők & Egyszikűek",
+      title: "Pan-Angiospermae: „ANITA”, Magnoliidae és Egyszikűek (2024)",
+      subtitle: "A Caytonia-tól az ősi monoszulkát zárvatermőkön át az egyszikűek 2024-es magi génes kladogramjáig.",
+      pdfRef: "ElovSokf11.pdf, ElovSokf12.pdf, ElovSokf13.pdf",
+      paraphylyGroups: [
+        { id: "p-anita", label: "„ANITA” (parafiletikus bazális fokozat)", nodeIds: ["amborella", "nymphaeales", "austrobaileyales"] }
+      ],
+      roots: {
+        default: {
+          id: "pan_angio",
+          name: "Pan-Angiospermae",
+          hun: "†Glossopteris & †Caytonia → Zárvatermők",
+          group: "angio",
+          timeMa: 200,
+          timeLabel: "~200 Ma (LAngCA) → 140 Ma",
+          era: "Jura–Kréta",
+          tick: "Kupulás ősi magház-előd",
+          innovations: ["Kupula magkezdeményekkel (†Caytonia)", "Korai levelek és Archaefructus (130–125 Ma)"],
+          synapomorphies: ["(†Glossopteris + (†Pentoxylon + †Bennettitales)) → †Caytonia testvércsoportja az Angiospermae-nak."],
+          genera: ["Glossopteris", "Caytonia", "Archaefructus", "Montsechia", "Archaeanthus"],
+          children: [
+            {
+              id: "angio_base",
+              name: "Angiospermae (Ősi monoszulkát ágak)",
+              hun: "Zárt magház, kettős megtermékenyítés, virág, rostacső",
+              group: "angio",
+              timeMa: 140,
+              timeLabel: "~140 Ma korona",
+              era: "Alsó kréta",
+              tick: "Magház, virág, trachea",
+              innovations: ["Zárt termőlevél (postgenitális fúzió)", "Kettős megtermékenyítés", "Oszlopos exine (monoszulkát)", "Trachea & rostacső"],
+              synapomorphies: ["Fás szár az ősi állapot; lágy szár = progenezis."],
+              genera: ["Archaefructus", "Montsechia"],
+              children: [
+                {
+                  id: "amborella",
+                  name: "Amborella",
+                  hun: "Legbazálisabb recens zárvatermő",
+                  group: "angio",
+                  tick: "9 magvú zsák, nincs trachea",
+                  innovations: ["9 sejtmagvú embriózsák", "Homoxyl fa (trachea nélkül!)", "Szemcsés exine"],
+                  synapomorphies: ["Új-Kaledónia; nagy mitokondriális genom (HGT)."],
+                  genera: ["Amborella"]
+                },
+                {
+                  id: "nymphaeales",
+                  name: "Nymphaeales (Tündérrózsák, 103 faj)",
+                  hun: "4 magvú embriózsák & diploid (2n) endospermium",
+                  group: "angio",
+                  tick: "4 mag + 2n endospermium",
+                  innovations: ["4 sejtmagvú embriózsák", "Diploid (2n) endospermium (ősi kivétel!)"],
+                  synapomorphies: ["Vízi lágyszárúak, szórt nyalábok, erős rizóma."],
+                  genera: ["Nuphar", "Nymphaea", "Victoria", "Cabomba"]
+                },
+                {
+                  id: "austrobaileyales",
+                  name: "Austrobaileyales (91 faj)",
+                  hun: "Illóolajos fás cserjék, liánok",
+                  group: "angio",
+                  tick: "Illóolajok",
+                  innovations: ["Aromás illóolajok (csillagánizs)"],
+                  synapomorphies: ["Az „ANITA” parafiletikus fokozat 3. ága."],
+                  genera: ["Illicium", "Trimenia"]
+                },
+                {
+                  id: "mesangiospermae",
+                  name: "Mesangiospermae",
+                  hun: "8 mag / 7 sejt (Polygonum) & triploid (3n) endospermium",
+                  group: "angio",
+                  timeMa: 135,
+                  timeLabel: "Alsó kréta",
+                  era: "Kréta",
+                  tick: "8 mag / 7 sejt + 3n",
+                  innovations: ["Polygonum-típusú embriózsák", "Triploid (3n) endospermium"],
+                  synapomorphies: ["Ceratophyllum, Magnoliidae, Monocotyledoneae és Eudicotyledoneae."],
+                  genera: [],
+                  children: [
+                    {
+                      id: "ceratophyllum",
+                      name: "Ceratophyllum (Tócsagaz, 6 faj)",
+                      hun: "Vízi redukált ág",
+                      group: "angio",
+                      tick: "Gyökér & sztóma nélküli",
+                      innovations: ["Gyökér, kutikula és sztóma elvesztése", "Inaperturát pollen"],
+                      synapomorphies: ["Villásan osztott levél; a többi Mesangiospermae testvére."],
+                      genera: ["Ceratophyllum"]
+                    },
+                    {
+                      id: "magnoliidae",
+                      name: "Magnoliidae (11 141 faj)",
+                      hun: "Chloranthaceae + (Magnoliales+Laurales) + (Canellales+Piperales)",
+                      group: "angio",
+                      tick: "Monoszulkát + illóolaj",
+                      innovations: ["Illóolajtartók", "Spirális/hemiciklikus virág", "Szórt nyalábok (Piperales lágy szár)"],
+                      synapomorphies: ["Laurales: parazita Cassytha, 4-sziklevelű Idiospermum; Canellales: nyitott termőlevél (Drimys)."],
+                      genera: ["Magnolia", "Liriodendron", "Laurus", "Cassytha", "Drimys", "Piper", "Peperomia", "Aristolochia"]
+                    },
+                    {
+                      id: "monocots",
+                      name: "Monocotyledoneae (Egyszikűek, 80 420 faj)",
+                      hun: "1 sziklevél — 2024-es magi génes fa",
+                      group: "angio",
+                      timeMa: 120,
+                      timeLabel: "Alsó kréta",
+                      era: "Kréta",
+                      tick: "1 sziklevél",
+                      innovations: ["1 sziklevél az embrióban", "Párhuzamos erezet & szórt nyalábok (átfedéssel)", "Mellékgyökérzet & 3-as lepel"],
+                      synapomorphies: ["Sorrend (2024): Acorus → Alismatales → (Pandanales+Dioscoreales) → Petrosaviaceae → Lilianae → Commelinidae."],
+                      genera: ["Acorus"],
+                      children: [
+                        {
+                          id: "alismatales",
+                          name: "Alismatales (4589 faj)",
+                          hun: "Araceae (benne Lemna!) + Vízi klád",
+                          group: "angio",
+                          tick: "Lemna az Araceae-ben!",
+                          innovations: ["Zöld embrió, mirigyszőrök", "Egykori „Lemnaceae” (Lemna, Wolffia) beékelődése az Araceae-be!"],
+                          synapomorphies: ["Vízi klád: Alismataceae, Hydrocharitaceae, Potamogetonaceae, Posidoniaceae."],
+                          genera: ["Arum", "Amorphophallus", "Lemna", "Wolffia", "Sagittaria", "Potamogeton"]
+                        },
+                        {
+                          id: "pand_diosc",
+                          name: "Pandanales + Dioscoreales",
+                          hun: "Liánok & hálózatos erezet konvergenciával",
+                          group: "angio",
+                          tick: "Hálózatos levél (konv.)",
+                          innovations: ["Összenőtt porzók (Pandanales)", "Hálózatos erezet & körkörös nyaláb (Dioscoreales)"],
+                          synapomorphies: ["Dioscorea/Tamus különleges kivétel az egyszikűek között."],
+                          genera: ["Pandanus", "Carludovica", "Dioscorea", "Tamus"]
+                        },
+                        {
+                          id: "lilianae",
+                          name: "Lilianae: Liliales + Asparagales (42 524 faj)",
+                          hun: "Liliomok, Orchideák & Spárgafélék",
+                          group: "angio",
+                          tick: "Labellum + mikorrhiza",
+                          innovations: ["Lepel-nektárium (Liliales) vs. szeptális nektárium (Asparagales)", "Labellum, ivaroszlop & obligát mikorrhiza (Orchidaceae)"],
+                          synapomorphies: [
+                            "Orchidaceae (~30 560 faj): 180° csavarodás, mikotróf Rhizanthella (37 cp-gén); Asparagaceae: 5 nagy + 25 kis kromoszóma."
+                          ],
+                          genera: ["Lilium", "Tulipa", "Fritillaria", "Apostasia", "Vanilla", "Limodorum", "Rhizanthella", "Asparagus", "Dracaena", "Agave", "Iris", "Allium", "Aloe"]
+                        },
+                        {
+                          id: "commelinidae",
+                          name: "Commelinidae (31 071 faj)",
+                          hun: "Poales → Dasypogonaceae → Arecaceae → (Commelinales + Zingiberales)",
+                          group: "angio",
+                          tick: "Kovatestek & füzérke",
+                          innovations: ["UV-fluoreszcens sejtfal & kovatestek", "Keményítő az endospermiumban (Commelinales+Zingiberales)", "Poaceae füzérke & monoporát pollen"],
+                          synapomorphies: ["Poales (sdh3 gén a sejtmagba vándorolt!), Arecaceae (pálmatörzs elsődleges vastagodással), Zingiberales (nyílásmentes pollen)."],
+                          genera: ["Ananas", "Tillandsia", "Typha", "Cyperus", "Cortaderia", "Cocos", "Phoenix", "Eichhornia", "Musa"]
+                        }
+                      ]
+                    },
+                    {
+                      id: "eudicot_bridge",
+                      name: "Eudicotyledoneae (Valódi kétszikűek)",
+                      hun: "Trikolpát pollen → 7. kladogram",
+                      group: "angio",
+                      timeMa: 110,
+                      timeLabel: "Középső kréta (~110 Ma)",
+                      era: "Kréta",
+                      tick: "Trikolpát pollen",
+                      innovations: ["Trikolpát (3 nyílású) pollen"],
+                      synapomorphies: ["Ranunculales, Proteales és a Pentapetalae (Superrosidae + Superasteridae)."],
+                      genera: ["Ranunculus", "Protea", "Quercus", "Aster"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      id: "eudicots",
+      shortTitle: "7. Valódi Kétszikűek (Eudicots)",
+      title: "Eudicotyledoneae és a Pentapetalae (2024-es magi génes fa)",
+      subtitle: "A trikolpát pollentől az ötszirmú virágokon (Pentapetalae) át a Superrosidae és Superasteridae kládokig.",
+      pdfRef: "ElovSokf13.pdf",
+      paraphylyGroups: [],
+      roots: {
+        default: {
+          id: "eudicot_root",
+          name: "Eudicotyledoneae (~246 000 faj)",
+          hun: "Valódi kétszikűek",
+          group: "angio",
+          timeMa: 110,
+          timeLabel: "Középső kréta (~110 Ma)",
+          era: "Kréta",
+          tick: "Trikolpát (3 nyílású) pollen",
+          innovations: ["Trikolpát pollen és származékai (triporát, poliporát, polirugát)"],
+          synapomorphies: ["Erős molekuláris támogatottság; az alapi ágak után a Gunnerales testvére a Pentapetalae kládnak."],
+          genera: [],
+          children: [
+            {
+              id: "ranunculales",
+              name: "Ranunculales (~5900 faj)",
+              hun: "Boglárkafélék, Mákfélék",
+              group: "angio",
+              tick: "Alkaloidák & tejnedv",
+              innovations: ["Sok porzó + trikolpát pollen", "Alkaloidák; tejnedv (Papaveraceae) vs. hiánya (Fumariaceae)"],
+              synapomorphies: ["Ősi és újabb virágbélyegek kombinációi."],
+              genera: ["Adonis", "Papaver", "Dicentra"]
+            },
+            {
+              id: "proteales",
+              name: "Proteales (1970 faj)",
+              hun: "Lótuszfélék & Prótavirágúak",
+              group: "angio",
+              tick: "Tetramer virág + madárbeporzás",
+              innovations: ["Molekulárisan egyesített, morfológiailag diverz rend"],
+              synapomorphies: ["Proteaceae: 4-es virágok, látványos virágzat, madár-/erszényesbeporzás (D-Afrika, Ausztrália)."],
+              genera: ["Nelumbo", "Protea", "Grevillea", "Banksia", "Leucospermum"]
+            },
+            {
+              id: "pentapetalae",
+              name: "Pentapetalae (Ötszirmúak, 237 432 faj)",
+              hun: "2024-es magi génes fa: Superrosidae vs. Superasteridae",
+              group: "angio",
+              timeMa: 100,
+              timeLabel: "Középső–Felső kréta",
+              era: "Kréta",
+              tick: "5-ös (pentamer) virág",
+              innovations: ["Pentamer virág (csésze + párta)", "5 vagy 2×5 porzó", "Összetett trikolpát/triporát pollen"],
+              synapomorphies: ["A Gunnerales után szétválik Superrosidae és Superasteridae testvérkládokra."],
+              genera: [],
+              children: [
+                {
+                  id: "superrosidae",
+                  name: "Superrosidae",
+                  hun: "Szabadszirmú, 2 porzókörös főág",
+                  group: "angio",
+                  tick: "Szabadszirmú, 2 kör, 2 integumentum",
+                  innovations: ["Ált. pálhás, 2 porzókör, szabadszirmú párta", "2 integumentum, crassinucellate ovulum, sokmagvú endospermium"],
+                  synapomorphies: ["((Caryophyllales, Santalales), (Saxifragales + Vitaceae + Rosidae))."],
+                  genera: [],
+                  children: [
+                    {
+                      id: "caryo_santa",
+                      name: "Caryophyllales (13 137) + Santalales (2464)",
+                      hun: "Szegfűvirágúak & Szantálfavirágúak",
+                      group: "angio",
+                      tick: "Betalain, CAM & rovarevés",
+                      innovations: ["Betalainok, CAM fotoszintézis, sótűrés, centrális placentáció (Caryophyllales)", "Rovarevő klád (Drosera, Nepenthes) vs. szukkulensek (Cactaceae)", "Parazitizmus (Santalales)"],
+                      synapomorphies: ["Caryophyllales 2 testvérága: (rovarevők + Polygonaceae) vs. (szegfűk, libatopok, kaktuszok, kristályvirágok)."],
+                      genera: ["Dianthus", "Drosera", "Nepenthes", "Opuntia", "Carnegiea", "Portulaca", "Balanophora"]
+                    },
+                    {
+                      id: "sax_vit",
+                      name: "Saxifragales (2894) + Vitaceae (1000)",
+                      hun: "Kőtörőfüvek & Szőlőfélék",
+                      group: "angio",
+                      tick: "CAM pozsgások & liánok",
+                      innovations: ["CAM fotoszintézis (éjjeli CO₂-felvétel)", "Lián habitus (Vitaceae)"],
+                      synapomorphies: ["A Rosidae közvetlen testvércsoportja (2024)."],
+                      genera: ["Crassula", "Parthenocissus"]
+                    },
+                    {
+                      id: "fabidae",
+                      name: "Rosidae → Fabidae (40 900 faj)",
+                      hun: "Fabales, Rosales, Cucurbitales, Fagales",
+                      group: "angio",
+                      tick: "N₂-kötő szimbionták!",
+                      innovations: ["Nitrogénkötő baktérium-szimbiózis hajlama (N-klád)", "Szélbeporzásra redukált virág (Urticaceae, Fagaceae)"],
+                      synapomorphies: ["(Geraniales, Myrtales) után a Malvidae testvére."],
+                      genera: ["Vicia", "Calliandra", "Rubus", "Urtica", "Begonia", "Quercus", "Betula"]
+                    },
+                    {
+                      id: "malvidae",
+                      name: "Rosidae → Malvidae (41 340 faj)",
+                      hun: "Brassicales, Sapindales, Malvales, Oxalidales, Malpighiales",
+                      group: "angio",
+                      tick: "Mustárolaj / tejnedv / óriásvirág",
+                      innovations: ["Glükozinolátok (Brassicales)", "Összenőtt porzócső (Malvales)", "Tejnedv & cián/parazitizmus (Euphorbia, Rafflesia)"],
+                      synapomorphies: ["Geraniales és Myrtales mellett a Rosidae másik csúcskládja."],
+                      genera: ["Raphanus", "Lunaria", "Hibiscus", "Acer", "Oxalis", "Linum", "Euphorbia", "Rafflesia", "Viola"]
+                    }
+                  ]
+                },
+                {
+                  id: "superasteridae",
+                  name: "Superasteridae (119 800 faj)",
+                  hun: "Forrtszirmú, 1 porzókörös főág",
+                  group: "angio",
+                  tick: "Forrt párta, 1 kör, iridoidok",
+                  innovations: ["1 porzókör (szirmok számával egyező vagy kevesebb)", "1 integumentum, tenuinucellate ovulum, sejtes endospermium", "Iridoidok"],
+                  synapomorphies: ["Berberidopsidales → ((Cornales, Ericales), (Lamiidae, Campanulidae))."],
+                  genera: ["Cornus", "Primula", "Erica"],
+                  children: [
+                    {
+                      id: "lamiidae",
+                      name: "Asteridae → Lamiidae (60 128 faj)",
+                      hun: "Gentianales, Lamiales, Solanales, Boraginales",
+                      group: "angio",
+                      tick: "KÉSEI forrtszirmúság",
+                      innovations: ["Kései forrtszirmúság (külön szirom-primordiumok fúziója)", "Zigomorfia miatt csökkenő porzószám"],
+                      synapomorphies: ["A Campanulidae testvére."],
+                      genera: ["Gentiana", "Pachypodium", "Sesamum", "Hyoscyamus", "Borago", "Echium"]
+                    },
+                    {
+                      id: "campanulidae",
+                      name: "Asteridae → Campanulidae (46 200 faj)",
+                      hun: "Aquifoliales, Apiales, Asterales, Dipsacales",
+                      group: "angio",
+                      tick: "KORAI forrtszirmúság",
+                      innovations: ["Korai forrtszirmúság (egy merisztémagyűrűből különülnek a szirmok)", "Fészekvirágzat (Asterales)"],
+                      synapomorphies: ["A növényvilág egyik legfajgazdagabb rendje az Asterales (38 675 faj)."],
+                      genera: ["Aster", "Campanula", "Dendrosenecio", "Daucus", "Hedera", "Eryngium", "Dipsacus", "Sambucus"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+
+  TIMELINE_MILESTONES: [
+    {
+      id: "tl-arch",
+      timeMa: 1500,
+      timeLabel: "1,6–1,45 Ga",
+      era: "Mezoproterozoikum",
+      title: "Elsődleges kloroplasztisz kialakulása",
+      group: "Archaeplastida (Cyanophora, Bangiomorpha)",
+      innovations: ["2 membrános plasztisz cianobaktériumból", "Fikobiliszómák"],
+      detail: "Egyszeri szimbiogenezis után szétválik a Glaucophyta (még mureines plasztisz), a Rhodophyta (1,05–1,2 Ga Bangiomorpha) és a Viridiplantae.",
+      treeId: "master_plants",
+      nodeId: "arch_master"
+    },
+    {
+      id: "tl-viridi",
+      timeMa: 1000,
+      timeLabel: "~1,0 Ga",
+      era: "Neoproterozoikum",
+      title: "Zöld növények szétválása (Chlorophyta & Streptophyta)",
+      group: "Viridiplantae (Chlamydomonas, Ulva, Chara)",
+      innovations: ["Klorofill a+b", "Plasztisz-keményítő", "Fikoplaszt vs. Fragmoplaszt"],
+      detail: "A Chlorophyta fikoplaszttal, míg az édesvízi Streptophyta fragmoplaszttal osztódik (utóbbiból származnak a szárazföldi növények).",
+      treeId: "green_land",
+      nodeId: "agf_root"
+    },
+    {
+      id: "tl-embryo",
+      timeMa: 470,
+      timeLabel: "~470–450 Ma",
+      era: "Ordovícium",
+      title: "Szárazföldre lépés — Embryophyta & tetrád spórák",
+      group: "Embryophyta (LEMCA → Mohák & elődök)",
+      innovations: ["Embrió az anyanövényen", "Sporopollenines spórafal (~450 Ma)", "Kutikula"],
+      detail: "Az édesvízi Coleochaete/Zygnematophyceae rokonságból megjelenik a diploid sporofiton (diplohaplonta ciklus) és az első szárazföldi mohák.",
+      treeId: "bryophytes",
+      nodeId: "mono_bryo"
+    },
+    {
+      id: "tl-myco",
+      timeMa: 432,
+      timeLabel: "444–419 Ma",
+      era: "Szilur",
+      title: "Ózonpajzs, mikorrhiza & elágazó sporofiton",
+      group: "Polysporangiophyta (Cooksonia, Aglaophyton)",
+      innovations: ["Elágazó sporofiton (432 Ma Cooksonia)", "Sztómák (445 Ma)", "Arbuszkuláris mikorrhiza (410–450 Ma)"],
+      detail: "A sziluri ózonpajzs UV-védelme és a Glomeromycota gombaszimbiózis tette lehetővé a magasabb hajtások megjelenését.",
+      treeId: "pteridophytes",
+      nodeId: "polysporangiophyta"
+    },
+    {
+      id: "tl-tracheo",
+      timeMa: 410,
+      timeLabel: "415–385 Ma",
+      era: "Alsó–Középső devon",
+      title: "Tracheophyta, Mikrofillum & Makrofillum",
+      group: "Lycopodiophyta (Asteroxylon) & Euphyllophyta (Psilophyton)",
+      innovations: ["S- és G-típusú sejtfalvastagodás", "Mikrofillum (enációból)", "Makrofillum (telóma-planáció)"],
+      detail: "A Rhynie kovás rétegekben (Aglaophyton, Horneophyton, Rhynia) dokumentált szállítónyalábok; kettéválnak a korpafüvek és a valódi levelűek.",
+      treeId: "pteridophytes",
+      nodeId: "tracheophyta"
+    },
+    {
+      id: "tl-ligno",
+      timeMa: 380,
+      timeLabel: "~390–360 Ma",
+      era: "Középső–Felső devon",
+      title: "Bifaciális kambium & az első magkezdemények",
+      group: "Lignophyta → Progymnospermae (Archaeopteris) → Elkinsia",
+      innovations: ["Másodlagos fásodás (megelőzte a magot!)", "Integumentum & lagenosztóma", "Heterospória → endospória"],
+      detail: "Először alakult ki a fás szár (Archaeopteris még spórával!), majd a felső devonban a telómák összenövéséből az integumentumos magkezdemény (~370 Ma).",
+      treeId: "gymnosperms",
+      nodeId: "apo_spermatophyta"
+    },
+    {
+      id: "tl-carbon",
+      timeMa: 315,
+      timeLabel: "~320–290 Ma",
+      era: "Karbon–Perm",
+      title: "Karbon óriás-harasztok & Mai Nyitvatermők",
+      group: "Lepidodendrales, Calamites, Acrogymnospermae (Cycas, Ginkgo, Voltziales)",
+      innovations: ["Konvergens mag (†Lepidocarpon)", "Összetett női toboz (†Voltziales)", "Zoidogámia → Szifonogámia"],
+      detail: "Kialakulnak a mai nyitvatermő főágak (~315 Ma): Cycadophyta, Ginkgo, és a fenyők ősi Voltziales tobozai.",
+      treeId: "gymnosperms",
+      nodeId: "acrogymnospermae"
+    },
+    {
+      id: "tl-jurassic",
+      timeMa: 195,
+      timeLabel: "Triász–Jura (~200–145 Ma)",
+      era: "Mezozoikum",
+      title: "Araucariaceae virágkor & Zárvatermő-elődök",
+      group: "Wollemia-rokonok, Caytonia, LAngCA (~200 Ma)",
+      innovations: ["Kupulás ősi magház-analóg (†Caytonia)", "Gnepine szifonogámia & tracheák (Gnetophyta)"],
+      detail: "A jura kori Wollemia-rokonok virágzása mellett megjelennek a zárvatermők közvetlen fosszilis elődei (Caytonia).",
+      treeId: "angio_basal_mono",
+      nodeId: "pan_angio"
+    },
+    {
+      id: "tl-angio",
+      timeMa: 135,
+      timeLabel: "140–125 Ma",
+      era: "Alsó kréta",
+      title: "Zárvatermők robbanásszerű megjelenése",
+      group: "Angiospermae (Archaefructus, Amborella, Nymphaeales, Monocots)",
+      innovations: ["Zárt magház (termés)", "Virág & kettős megtermékenyítés (3n)", "Trachea & rostacső", "1 sziklevél (Monocots)"],
+      detail: "Korona ~140 Ma; Archaefructus & Montsechia (130–125 Ma). Az ősi ágak még 1 nyílású (monoszulkát) pollennel rendelkeznek.",
+      treeId: "angio_basal_mono",
+      nodeId: "angio_base"
+    },
+    {
+      id: "tl-eudicot",
+      timeMa: 105,
+      timeLabel: "110–100 Ma",
+      era: "Középső kréta",
+      title: "Trikolpát pollen & Pentapetalae (és páfrány-radiáció)",
+      group: "Eudicotyledoneae → Pentapetalae (Superrosidae, Superasteridae) & Leptosporangiatae",
+      innovations: ["Trikolpát (3 nyílású) pollen", "Pentamer (5-ös) virág", "Forrt párta (korai vs. kései)", "Leptosporangiatae radiáció"],
+      detail: "Középső krétában jelenik meg a trikolpát pollen; ekkor alakul ki a mai fák és lágyszárúak zömét adó Pentapetalae és a modern páfrányok.",
+      treeId: "eudicots",
+      nodeId: "eudicot_root"
+    },
+    {
+      id: "tl-ceno",
+      timeMa: 55,
+      timeLabel: "66–0 Ma",
+      era: "Kainozoikum",
+      title: "K-Pg utáni pázsitfű- és orchidea-diverzifikáció",
+      group: "Poaceae, Orchidaceae (Cypripedium 56 Ma), Asterales",
+      innovations: ["Fűfélék füzérkéje & monoporát pollen", "Orchideák labelluma & obligát mikorrhiza", "Fészekvirágzat (Asterales)"],
+      detail: "A kréta végi kihalás (66 Ma) után válnak dominánssá az egyszikű füvek, orchideák és a fészkesvirágzatúak.",
+      treeId: "angio_basal_mono",
+      nodeId: "commelinidae"
+    }
+  ],
+
+  EVOLUTION_TRACKS: [
+    {
+      id: "tr-body",
+      title: "1. A növényi test és szállítószövet felépítése",
+      subtitle: "Hogyan vált az édesvízi algafonálból 100 méteres fás szárú növény?",
+      steps: [
+        { title: "Fragmoplaszt (Streptophyta)", desc: "Az új sejtfal az orsófonalakkal párhuzamosan képződik — ez teszi lehetővé a valódi szövetes növekedést.", treeId: "green_land", nodeId: "streptophyta_det" },
+        { title: "Embrió, kutikula & nem-edényes test (Mohák)", desc: "Cauloid, phylloid, rhizoid; sztómák és egyszerű szállítósejtek (leptóma/hidróma a Polytrichum-ban).", treeId: "bryophytes", nodeId: "mono_bryo" },
+        { title: "S- és G-típusú falvastagodás (Tracheophyta)", desc: "Aglaophyton még vastagodás nélkül → Rhynia (S-típus) → Gosslingia (G-típus) → mai tömör falvastagodás.", treeId: "pteridophytes", nodeId: "tracheophyta" },
+        { title: "Mikrofillum vs. Makrofillum", desc: "Lycopodiophyta: enációból levélrés nélküli mikrofillum; Euphyllophyta: telómák planációja + térkitöltése = makrofillum.", treeId: "pteridophytes", nodeId: "euphyllophyta" },
+        { title: "Bifaciális kambium (Lignophyta)", desc: "Az Archaeopteris már fás törzset növesztett másodlagos xilemmel és floemmel — megelőzve a mag kialakulását!", treeId: "gymnosperms", nodeId: "lignophyta" },
+        { title: "Tracheák és rostacsövek (Angiospermae)", desc: "A nyitvatermő tracheidák helyett vízszállító tracheák és rostacsövek (a Gnetophyta konvergensen szintén szerzett tracheát!).", treeId: "angio_basal_mono", nodeId: "angio_base" }
+      ]
+    },
+    {
+      id: "tr-repro",
+      title: "2. Spórától a Magig, Virágig és Forrt Pártáig",
+      subtitle: "A vízhez kötött megtermékenyítés elhagyása és a zárvatermő virág kialakulása.",
+      steps: [
+        { title: "Izospória → Heterospória → Endospória", desc: "Korpafűféléknél (Selaginella, Isoetes) és másodlagosan a vízipáfrányoknál (Salviniales) megjelenik a kétféle spóra.", treeId: "pteridophytes", nodeId: "isoetophytina" },
+        { title: "A mag 9 lépése & Lagenosztóma", desc: "A megaspóra a sporangiumban marad, körülötte telómákból integumentum nő össze (Elkinsia, Hydrasperma).", treeId: "gymnosperms", nodeId: "apo_spermatophyta" },
+        { title: "Zoidogámia → Szifonogámia", desc: "Cycas és Ginkgo még csillós spermiummal úszik; a fenyők (Coniferae) és Gnetophyta már pollentömlővel (szifonogámia) termékenyít.", treeId: "gymnosperms", nodeId: "coniferae_sl" },
+        { title: "Zárt magház & kettős megtermékenyítés", desc: "Angiospermae: zárt termőlevél (termés) + zigóta (2n) + tápszövet (Nuphar 2n, Mesangiospermae 3n).", treeId: "angio_basal_mono", nodeId: "angio_base" },
+        { title: "Monoszulkát → Trikolpát pollen", desc: "Az „ANITA”, Magnoliidae és Monocots 1-nyílású (monoszulkát) pollenjét a középső krétában az Eudicots 3-nyílású (trikolpát) pollenje váltja.", treeId: "eudicots", nodeId: "eudicot_root" },
+        { title: "Pentamer virág → Forrt párta (korai vs. kései)", desc: "Pentapetalae (5-ös körök) → Superasteridae: kései forrtszirmúság (Lamiidae) és korai forrtszirmúság (Campanulidae).", treeId: "eudicots", nodeId: "superasteridae" }
+      ]
+    }
+  ],
+
+  SYMBIOSIS_LINKS: [
+    {
+      type: "1° Kloroplasztisz",
+      donor: "Ősi Cyanobacterium",
+      recipient: "Archaeplastida őse",
+      result: "2 membrános kloroplasztisz (~1,5 Ga)",
+      detail: "Glaucophyta (még mureines), Rhodophyta (fikoeritrin), Viridiplantae (kl-a+b).",
+      treeId: "master_plants", nodeId: "arch_master"
+    },
+    {
+      type: "Szárazföldi mikorrhiza",
+      donor: "Glomeromycota gombák",
+      recipient: "Embryophyta (~80% ma is!)",
+      result: "Arbuszkuláris mikorrhiza (410–450 Ma)",
+      detail: "Foszfor és víz felvétele szerves tápanyagért cserébe — kulcsa volt a szárazföld meghódításának (pl. Aglaophyton).",
+      treeId: "green_land", nodeId: "embryo_in_green"
+    },
+    {
+      type: "Cianobaktérium-szimbiózis",
+      donor: "Nostoc (N₂-kötő cianobaktérium)",
+      recipient: "Anthoceros (becősmoha) • Cycadophyta korallgyökér • Azolla",
+      result: "Nitrogénellátás szimbiózisból",
+      detail: "Több független növényi ágban is kialakult N₂-kötő partnerkapcsolat.",
+      treeId: "bryophytes", nodeId: "antho_b"
+    },
+    {
+      type: "Bakteriális N₂-kötés",
+      donor: "Nitrogénkötő baktériumok (pl. Rhizobium)",
+      recipient: "Fabidae klád (Fabales, Rosales, Cucurbitales, Fagales)",
+      result: "Gyökérgümős N-kötés hajlama",
+      detail: "Az úgynevezett nitrogénkötő (N-) klád szünapomorfiára hajlamosító adottsága a Superrosidae-n belül.",
+      treeId: "eudicots", nodeId: "fabidae"
+    }
+  ],
+
+  MATRICES: [
+    {
+      id: "mat-plant-grades",
+      title: "Növényi Főcsoportok Összehasonlítása (ElovSokf3–13)",
+      headers: ["Csoport", "Domináns nemzedék", "Szállítószövet & levél", "Szaporodás & spóra/pollen"],
+      rows: [
+        ["Mohák (Monosporangiophyta)", "Gametofiton (n), elágazás nélküli sporofiton (2n)", "Nincs valódi edénynyaláb (max. leptóma/hidróma); phylloid", "Izospóra (v. homoiospória), vízhez kötött ostoros hímivarsejt"],
+        ["Lycopodiophyta (Korpafüvek)", "Sporofiton (2n)", "Aktinosztéle / protosztéle; mikrofillum (levélrés nélkül)", "Izospóra (Lycopodium) vagy heterospória (Selaginella, Isoetes); 2-ostoros"],
+        ["Monilophyta (Zsurlók, Páfrányok)", "Sporofiton (2n)", "Szifono- / diktiosztéle; makrofillum (levélréssel)", "Túlnyomórészt izospóra (kiv. Salviniales 2° heterospória); sokostoros"],
+        ["Acrogymnospermae (Nyitvatermők)", "Sporofiton (2n), redukált gametofiton", "Eusztéle + bifaciális kambium, tracheida (Gnetophyta: trachea is!)", "Magkezdemény szabadon; 1n endospermium; zoidogámia (Cycas, Ginkgo) → szifonogámia"],
+        ["Angiospermae (Zárvatermők)", "Sporofiton (2n), erősen redukált gametofiton", "Eusztéle, trachea & rostacső", "Zárt magház (termés), kettős megtermékenyítés (3n), monoszulkát → trikolpát pollen"]
+      ]
+    },
+    {
+      id: "mat-superclades",
+      title: "Superrosidae vs. Superasteridae Összehasonlítás (ElovSokf13, 24. dia)",
+      headers: ["Bélyeg", "Superrosidae", "Superasteridae"],
+      rows: [
+        ["Pálha", "Gyakori", "Kevéssé jellemző"],
+        ["Porzókörök száma", "Általában 2 kör (pl. 2×5)", "Általában 1 kör (porzók ≤ szirmok)"],
+        ["Párta összenövése", "Általában szabadszirmú", "Általában forrtszirmú (Lamiidae: kései; Campanulidae: korai)"],
+        ["Integumentumok száma", "Általában 2 (kiv. pl. Fagales)", "Általában 1"],
+        ["Nucellus (megasporangium)", "Ált. 2–több sejtsor (crassinucellate)", "1 sejtsor (tenuinucellate, vékonyfalú)"],
+        ["Endospermium típusa", "Általában sokmagvú (nukleáris)", "Általában sejtes (celluláris)"],
+        ["Iridoidok (kémia)", "Ritkák", "Gyakoriak"]
+      ]
+    }
+  ],
+
+  PARAPHYLY_TRAPS: [
+    {
+      title: "1. „Gnetophyta” mint külön törzs vs. „Gnepine” klád",
+      wrong: "A Gnetophyta a zárvatermők testvére (régi Anthophyta-elmélet) a tracheák és a kettős megtermékenyítés miatt.",
+      truth: "A molekuláris fák (3 gén/3 genom) alapján a Gnetophyta beékelődik a fenyőkbe, mint a Pinaceae közvetlen testvére („gnepine” klád)! A tracheák és kettős megtermékenyítés konvergencia.",
+      treeId: "gymnosperms", nodeId: "gnepine"
+    },
+    {
+      title: "2. Régi „Taxodiaceae” vs. Cupressaceae",
+      wrong: "A Sequoia, Metasequoia és Taxodium külön családba (Taxodiaceae) tartozik a Cupressus-tól.",
+      truth: "A Cupressoideae+Callitroideae a Taxodium és Cunninghamia ágain belül ered — a régi „Taxodiaceae” parafiletikus, ma mind a Cupressaceae része.",
+      treeId: "gymnosperms", nodeId: "cupressaceae_clade"
+    },
+    {
+      title: "3. „Lemnaceae” (békalencsék) az Araceae-ben",
+      wrong: "A Lemna és Wolffia külön család redukált vízi testük miatt.",
+      truth: "Beékelődnek az Araceae (kontyvirágfélék) családba az Alismatales renden belül.",
+      treeId: "angio_basal_mono", nodeId: "alismatales"
+    },
+    {
+      title: "4. „Psilotaceae” mint ősi Rhynia-rokon",
+      wrong: "A levéltelen, gyökértelen Psilotum közvetlen devon kori ősharaszt.",
+      truth: "Molekulárisan az Ophioglossales testvércsoportja a Monilophyta kládon belül — másodlagosan redukált páfrány!",
+      treeId: "pteridophytes", nodeId: "psilo_ophio"
+    },
+    {
+      title: "5. „Charophyta”, „Bryophytes”, „Pteridophytes”, „Dicots”, „ANITA”",
+      wrong: "Valódi monofiletikus kládok.",
+      truth: "Parafiletikus fokozatok, mert kihagyják a belőlük eredő nagyobb leszármazott kládokat (Embryophyta, Spermatophyta, Monocots). Kivétel: Li et al. (2020) szerint a mohák alkothatnak monofiletikus kládot (Anthocerotophyta + Setaphyta)!",
+      treeId: "bryophytes", nodeId: "mono_bryo"
+    }
+  ],
+
+  QUIZ_QUESTIONS: [
+    {
+      q: "Melyik klád közös szünapomorfiája a trikolpát (3 nyílású) pollen megjelenése a középső krétában?",
+      options: ["Magnoliidae", "Monocotyledoneae", "Eudicotyledoneae", "Pentapetalae"],
+      answer: 2,
+      explain: "Az „ANITA” fokozat, a Magnoliidae és a Monocotyledoneae ősi monoszulkát (1 nyílású) pollennel rendelkeznek; a trikolpát pollen az Eudicotyledoneae szünapomorfiája.",
+      treeId: "eudicots", nodeId: "eudicot_root"
+    },
+    {
+      q: "A molekuláris (3 gén/3 genom) fák alapján melyik család a Gnetophyta közvetlen testvércsoportja?",
+      options: ["Cupressaceae", "Pinaceae („gnepine” klád)", "Cycadophyta", "Angiospermae"],
+      answer: 1,
+      explain: "A Gnetophyta (Ephedra, Welwitschia, Gnetum) a Pinaceae testvércsoportja („gnepine” klád).",
+      treeId: "gymnosperms", nodeId: "gnepine"
+    },
+    {
+      q: "Melyik megállapítás igaz a Lignophyta evolúciójára?",
+      options: [
+        "A mag kialakulása megelőzte a másodlagos vastagodást",
+        "A másodlagos vastagodás (bifaciális kambium) megelőzte a mag kialakulását",
+        "A Cycadophyta már szifonogám pollentömlővel termékenyít",
+        "Az Amborella fatestében fejlett tracheák vannak"
+      ],
+      answer: 1,
+      explain: "A „Progymnospermae” (pl. Archaeopteris) már rendelkezett bifaciális kambiummal (fás törzzsel), miközben még spórával szaporodott — a mag csak később jelent meg.",
+      treeId: "gymnosperms", nodeId: "lignophyta"
+    },
+    {
+      q: "Melyik páfrányrendre jellemző a másodlagos heterospória és az endospóriás gametofiton (sporokarpiummal)?",
+      options: ["Osmundales", "Polypodiales", "Salviniales", "Marattiales"],
+      answer: 2,
+      explain: "A Leptosporangiatae szinte mindig izospóriás, kivéve a vízipáfrányokat (Salviniales: Salvinia, Marsilea).",
+      treeId: "pteridophytes", nodeId: "leptosporangiatae"
+    },
+    {
+      q: "Mi különbözteti meg a Lamiidae és a Campanulidae kládokat a forrtszirmúságban?",
+      options: [
+        "Lamiidae: kései forrtszirmúság (külön primordiumok fúziója); Campanulidae: korai (egy merisztémagyűrű)",
+        "Lamiidae mindig szabadszirmú; Campanulidae forrtszirmú",
+        "Lamiidae: 2 porzókör; Campanulidae: 1 porzókör",
+        "Lamiidae csak egyszikűekben fordul elő"
+      ],
+      answer: 0,
+      explain: "Mindkettő a Superasteridae része, de a Lamiidae-nél a szirmok külön kezdeményekből nőnek össze később, míg a Campanulidae-nél korán, gyűrűként indulnak.",
+      treeId: "eudicots", nodeId: "superasteridae"
+    }
+  ]
+};
+
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const DATA = window.ATLAS_DATA;
+
+  const COLORS = {
+    root: "var(--ink)",
+    algae: "var(--c-algae)",
+    plant: "var(--c-plant)",
+    gymno: "var(--c-gymno)",
+    angio: "var(--c-angio)",
+    extinct: "var(--c-extinct)"
+  };
+
+  const state = {
+    treeId: DATA.TREES[0].id,
+    variantByTree: { bryophytes: "li2020" },
+    selectedNodeId: null,
+    pinned: false,
+    showTicks: true,
+    showParaphyly: true,
+    timelineScope: "tree",
+    quizAnswers: {},
+    viewBox: { x: 0, y: 0, w: 1000, h: 560 },
+    baseBox: { x: 0, y: 0, w: 1000, h: 560 },
+    isPanning: false,
+    panStart: null
+  };
+
+  const els = {
+    cladogramSection: document.getElementById("sec-cladogram"),
+    topicBar: document.getElementById("topic-bar"),
+    treeTitle: document.getElementById("tree-title"),
+    treeDesc: document.getElementById("tree-desc"),
+    variantWrap: document.getElementById("variant-wrap"),
+    svg: document.getElementById("cladogram-svg"),
+    svgWrap: document.getElementById("svg-wrap"),
+    tooltip: document.getElementById("svg-tooltip"),
+    inspector: document.getElementById("inspector"),
+    timelineBody: document.getElementById("timeline-body"),
+    relationsBody: document.getElementById("relations-body"),
+    tablesBody: document.getElementById("tables-body"),
+    searchInput: document.getElementById("search-input"),
+    searchResults: document.getElementById("search-results"),
+    togglePin: document.getElementById("toggle-pin"),
+    toggleTicks: document.getElementById("toggle-ticks"),
+    toggleParaphyly: document.getElementById("toggle-paraphyly"),
+    themeToggle: document.getElementById("theme-toggle")
+  };
+
+  function getTreeObj(treeId = state.treeId) {
+    return DATA.TREES.find((t) => t.id === treeId) || DATA.TREES[0];
+  }
+
+  function getRootNode(treeObj = getTreeObj()) {
+    if (treeObj.variants && treeObj.variants.length) {
+      const vId = state.variantByTree[treeObj.id] || treeObj.variants[0].id;
+      return treeObj.roots[vId] || Object.values(treeObj.roots)[0];
+    }
+    return treeObj.roots.default || Object.values(treeObj.roots)[0];
+  }
+
+  function flattenTree(root, parent = null, depth = 0, out = []) {
+    out.push({ node: root, parent, depth });
+    if (root.children) root.children.forEach((c) => flattenTree(c, root, depth + 1, out));
+    return out;
+  }
+
+  function findNodeEntry(root, nodeId) {
+    return flattenTree(root).find((e) => e.node.id === nodeId) || null;
+  }
+
+  function getAncestorIds(root, targetId) {
+    const flat = flattenTree(root);
+    const map = new Map(flat.map((e) => [e.node.id, e]));
+    const set = new Set();
+    let cur = map.get(targetId);
+    while (cur) {
+      set.add(cur.node.id);
+      cur = cur.parent ? map.get(cur.parent.id) : null;
+    }
+    return set;
+  }
+
+  function getDescendantIds(node, set = new Set()) {
+    set.add(node.id);
+    if (node.children) node.children.forEach((c) => getDescendantIds(c, set));
+    return set;
+  }
+
+  function isNodeParaphyletic(treeObj, nodeId) {
+    if (!treeObj.paraphylyGroups) return false;
+    return treeObj.paraphylyGroups.some((pg) => pg.nodeIds.includes(nodeId));
+  }
+
+  function getTickText(node) {
+    if (node.tick) return node.tick;
+    if (node.innovations && node.innovations.length) {
+      return node.innovations[0].replace(/\s*\(.*?\)\s*/g, "").trim();
+    }
+    return "";
+  }
+
+  // Layout engine sized cleanly for full-width display
+  function computeLayout(root) {
+    const nodes = new Map();
+    let leafIndex = 0;
+
+    function countLeaves(n) {
+      if (!n.children || !n.children.length) return 1;
+      return n.children.reduce((s, c) => s + countLeaves(c), 0);
+    }
+
+    function maxDepth(n, d = 0) {
+      if (!n.children || !n.children.length) return d;
+      return Math.max(...n.children.map((c) => maxDepth(c, d + 1)));
+    }
+
+    const totalLeaves = countLeaves(root);
+    const depthMax = Math.max(1, maxDepth(root));
+
+    const padTop = 52;
+    const padBottom = 70;
+    const padLeft = 152;
+    const stepY = 74;
+    const depthStepX = 205;
+    const tipX = padLeft + Math.max(600, depthMax * depthStepX);
+    const cardW = 365;
+    const padRight = 32;
+
+    function assign(n, parent, depth) {
+      const hasChildren = n.children && n.children.length > 0;
+      let x, y;
+      if (!hasChildren) {
+        y = padTop + leafIndex * stepY;
+        leafIndex += 1;
+        x = n.extinct ? tipX - 55 : tipX;
+      } else {
+        const childPos = n.children.map((c) => assign(c, n, depth + 1));
+        y = (childPos[0].y + childPos[childPos.length - 1].y) / 2;
+        const minChildX = Math.min(...childPos.map((p) => p.x));
+        const span = tipX - padLeft;
+        const idealX = padLeft + (depth / depthMax) * (span * 0.85);
+        x = Math.min(idealX, minChildX - 155);
+        if (depth === 0) x = padLeft;
+      }
+      const pos = { node: n, parent, depth, x, y, isLeaf: !hasChildren };
+      nodes.set(n.id, pos);
+      return pos;
+    }
+
+    assign(root, null, 0);
+
+    const width = tipX + cardW + padRight;
+    const height = padTop + Math.max(totalLeaves - 1, 1) * stepY + padBottom;
+    return { nodes, width, height, tipX, cardW };
+  }
+
+  function svgEl(tag, attrs = {}, text = null) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => {
+      if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+    });
+    if (text !== null) el.textContent = text;
+    return el;
+  }
+
+  function updateViewBox() {
+    const { x, y, w, h } = state.viewBox;
+    els.svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+  }
+
+  function fitCladogram() {
+    state.viewBox = { ...state.baseBox };
+    updateViewBox();
+  }
+
+  function renderCladogram(autoFit = false) {
+    const treeObj = getTreeObj();
+    const root = getRootNode(treeObj);
+
+    if (!state.selectedNodeId || !findNodeEntry(root, state.selectedNodeId)) {
+      state.selectedNodeId = root.id;
+    }
+
+    els.treeTitle.textContent = treeObj.title;
+    els.treeDesc.textContent = `${treeObj.subtitle}  •  Forrás: ${treeObj.pdfRef}`;
+
+    if (treeObj.variants && treeObj.variants.length) {
+      els.variantWrap.classList.remove("hidden");
+      els.variantWrap.innerHTML = "";
+      const activeVar = state.variantByTree[treeObj.id] || treeObj.variants[0].id;
+      treeObj.variants.forEach((v) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "variant-btn" + (v.id === activeVar ? " active" : "");
+        b.textContent = v.label;
+        b.addEventListener("click", () => {
+          state.variantByTree[treeObj.id] = v.id;
+          state.selectedNodeId = null;
+          renderAll(true);
+        });
+        els.variantWrap.appendChild(b);
+      });
+    } else {
+      els.variantWrap.classList.add("hidden");
+      els.variantWrap.innerHTML = "";
+    }
+
+    const layout = computeLayout(root);
+    // Adjust SVG wrap height comfortably when not pinned so tall trees feel spacious
+    if (!state.pinned) {
+      const idealH = Math.min(720, Math.max(460, Math.round(layout.height * 0.68)));
+      els.svgWrap.style.height = `${idealH}px`;
+    } else {
+      els.svgWrap.style.height = "";
+    }
+
+    state.baseBox = { x: 0, y: 0, w: layout.width, h: layout.height };
+    if (autoFit) state.viewBox = { ...state.baseBox };
+    updateViewBox();
+
+    const ancestorSet = getAncestorIds(root, state.selectedNodeId);
+    const selPos = layout.nodes.get(state.selectedNodeId);
+    const descSet = selPos ? getDescendantIds(selPos.node) : new Set();
+
+    els.svg.innerHTML = "";
+    const edgeLayer = svgEl("g");
+    const badgeLayer = svgEl("g");
+    const nodeLayer = svgEl("g");
+
+    layout.nodes.forEach((pos) => {
+      if (!pos.parent) return;
+      const pPos = layout.nodes.get(pos.parent.id);
+      const isActive =
+        (ancestorSet.has(pos.node.id) && ancestorSet.has(pPos.node.id)) ||
+        (descSet.has(pos.node.id) && descSet.has(pPos.node.id));
+      const isDim = state.selectedNodeId !== root.id && !isActive;
+
+      const d = `M ${pPos.x} ${pPos.y} L ${pPos.x} ${pos.y} L ${pos.x} ${pos.y}`;
+      const cls = [
+        "branch-path",
+        pos.node.extinct ? "extinct" : "",
+        isActive ? "active-path" : "",
+        isDim ? "dimmed" : ""
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      const path = svgEl("path", { d, class: cls });
+      if (isActive) path.style.stroke = COLORS[pos.node.group] || "var(--accent)";
+      edgeLayer.appendChild(path);
+
+      const tickText = getTickText(pos.node);
+      const segLen = pos.x - pPos.x;
+      if (state.showTicks && tickText && segLen >= 68) {
+        const pillX = pPos.x + segLen * 0.5;
+        const pillY = pos.y - 16;
+        const pillW = Math.max(76, tickText.length * 7.2 + 18);
+
+        const g = svgEl("g", { class: "inno-badge" });
+        const bgRect = svgEl("rect", {
+          class: "inno-pill-bg",
+          x: pillX - pillW / 2,
+          y: pillY - 9,
+          width: pillW,
+          height: 18,
+          rx: 9
+        });
+        g.appendChild(bgRect);
+        const txtEl = svgEl(
+          "text",
+          {
+            class: "inno-pill-text",
+            x: pillX,
+            y: pillY + 3.8,
+            "text-anchor": "middle"
+          },
+          tickText
+        );
+        g.appendChild(txtEl);
+        g.__bgRect = bgRect;
+        g.__txtEl = txtEl;
+        g.__cx = pillX;
+
+        g.addEventListener("mouseenter", (ev) => {
+          const all = pos.node.innovations || [tickText];
+          showTooltip(
+            ev,
+            `<strong>Újítások itt: ${pos.node.name}</strong><div style="margin-top:4px">${all.map((i) => `• ${i}`).join("<br>")}</div>`
+          );
+        });
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          hideTooltip();
+          selectNode(pos.node.id);
+        });
+        badgeLayer.appendChild(g);
+      }
+    });
+
+    layout.nodes.forEach((pos) => {
+      const n = pos.node;
+      const isSelected = n.id === state.selectedNodeId;
+      const col = COLORS[n.group] || "var(--accent)";
+      const isPara = state.showParaphyly && isNodeParaphyletic(treeObj, n.id);
+
+      if (pos.isLeaf) {
+        const cardX = pos.x + 10;
+        const cardY = pos.y - 24;
+        const cardW = layout.cardW;
+        const cardH = 48;
+
+        const g = svgEl("g", { class: "leaf-card" + (isSelected ? " selected" : "") });
+        g.appendChild(
+          svgEl("circle", {
+            cx: pos.x,
+            cy: pos.y,
+            r: isSelected ? 6 : 4.5,
+            fill: isSelected ? col : "var(--surface)",
+            stroke: col,
+            "stroke-width": 2.2
+          })
+        );
+        g.appendChild(
+          svgEl("rect", {
+            class: "leaf-card-bg",
+            x: cardX,
+            y: cardY,
+            width: cardW,
+            height: cardH,
+            rx: 8
+          })
+        );
+        g.appendChild(
+          svgEl("rect", {
+            x: cardX,
+            y: cardY,
+            width: 6,
+            height: cardH,
+            rx: 3,
+            fill: isPara ? "var(--para)" : col
+          })
+        );
+
+        const cleanTitle = (n.extinct && !n.name.startsWith("†") ? "† " : "") + n.name;
+        const shortTitle = cleanTitle.length > 46 ? cleanTitle.slice(0, 44) + "…" : cleanTitle;
+        g.appendChild(svgEl("text", { class: "leaf-title", x: cardX + 14, y: cardY + 20 }, shortTitle));
+
+        const subItems = [];
+        if (n.genera && n.genera.length) subItems.push(n.genera.slice(0, 3).join(", "));
+        else if (n.hun) subItems.push(n.hun);
+        if (n.timeLabel) subItems.push(n.timeLabel);
+        if (isPara) subItems.push("⚠ parafiletikus");
+
+        const subStr = subItems.join(" · ");
+        const shortSub = subStr.length > 55 ? subStr.slice(0, 53) + "…" : subStr;
+        g.appendChild(svgEl("text", { class: "leaf-sub", x: cardX + 14, y: cardY + 37 }, shortSub));
+
+        g.addEventListener("mouseenter", (ev) => {
+          showTooltip(
+            ev,
+            `<strong>${n.name}</strong>${n.hun ? `<div style="color:var(--ink-muted)">${n.hun}</div>` : ""}${
+              n.genera && n.genera.length ? `<div style="margin-top:4px"><i>Génuszok:</i> ${n.genera.slice(0, 6).join(", ")}</div>` : ""
+            }`
+          );
+        });
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          hideTooltip();
+          selectNode(n.id);
+        });
+        nodeLayer.appendChild(g);
+      } else {
+        const shortName = n.name.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
+        const label = (shortName.length > 24 ? shortName.slice(0, 22) + "…" : shortName) + (isPara ? " ⚠" : "");
+        const pillW = Math.max(66, label.length * 7.0 + 18);
+
+        let pillX = pos.x - pillW - 8;
+        let pillY = pos.y + 15;
+        if (pos.depth === 0) {
+          if (n.children && n.children.length === 1) {
+            pillX = pos.x - pillW - 10;
+            pillY = pos.y;
+          } else {
+            pillX = pos.x - 4;
+            pillY = pos.y - 24;
+          }
+        }
+
+        const g = svgEl("g", { class: "internal-pill" + (isSelected ? " selected" : "") });
+        g.appendChild(
+          svgEl("circle", {
+            cx: pos.x,
+            cy: pos.y,
+            r: isSelected ? 6.5 : 4.8,
+            fill: isSelected ? col : "var(--surface)",
+            stroke: col,
+            "stroke-width": 2.4
+          })
+        );
+        const bgRect = svgEl("rect", {
+          class: "internal-pill-bg",
+          x: pillX,
+          y: pillY - 10,
+          width: pillW,
+          height: 20,
+          rx: 6
+        });
+        g.appendChild(bgRect);
+        const txtEl = svgEl(
+          "text",
+          {
+            class: "internal-pill-text",
+            x: pillX + pillW / 2,
+            y: pillY + 4,
+            "text-anchor": "middle"
+          },
+          label
+        );
+        g.appendChild(txtEl);
+        g.__bgRect = bgRect;
+        g.__txtEl = txtEl;
+        g.__pos = pos;
+
+        g.addEventListener("mouseenter", (ev) => {
+          showTooltip(
+            ev,
+            `<strong>${n.name}</strong>${n.hun ? `<div>${n.hun}</div>` : ""}${
+              n.innovations && n.innovations.length ? `<div style="margin-top:4px;color:var(--inno)">+ ${n.innovations[0]}</div>` : ""
+            }`
+          );
+        });
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          hideTooltip();
+          selectNode(n.id);
+        });
+        nodeLayer.appendChild(g);
+      }
+    });
+
+    els.svg.appendChild(edgeLayer);
+    els.svg.appendChild(badgeLayer);
+    els.svg.appendChild(nodeLayer);
+
+    // Exact SVG pill sizing after insertion
+    badgeLayer.querySelectorAll(".inno-badge").forEach((g) => {
+      if (g.__txtEl && g.__bgRect && typeof g.__txtEl.getComputedTextLength === "function") {
+        const w = g.__txtEl.getComputedTextLength() + 18;
+        g.__bgRect.setAttribute("width", String(w));
+        g.__bgRect.setAttribute("x", String(g.__cx - w / 2));
+      }
+    });
+    nodeLayer.querySelectorAll(".internal-pill").forEach((g) => {
+      if (g.__txtEl && g.__bgRect && typeof g.__txtEl.getComputedTextLength === "function") {
+        const w = g.__txtEl.getComputedTextLength() + 16;
+        const pos = g.__pos;
+        const isSingleRoot = pos.depth === 0 && pos.node.children && pos.node.children.length === 1;
+        const isMultiRoot = pos.depth === 0 && !isSingleRoot;
+        const x = isMultiRoot ? pos.x - 4 : pos.x - w - (isSingleRoot ? 10 : 8);
+        g.__bgRect.setAttribute("width", String(w));
+        g.__bgRect.setAttribute("x", String(x));
+        g.__txtEl.setAttribute("x", String(x + w / 2));
+      }
+    });
+  }
+
+  function showTooltip(ev, html) {
+    const rect = els.svgWrap.getBoundingClientRect();
+    els.tooltip.innerHTML = html;
+    els.tooltip.classList.remove("hidden");
+    const left = Math.min(rect.width - 330, Math.max(10, ev.clientX - rect.left + 14));
+    const top = Math.min(rect.height - 100, Math.max(10, ev.clientY - rect.top + 14));
+    els.tooltip.style.left = `${left}px`;
+    els.tooltip.style.top = `${top}px`;
+  }
+
+  function hideTooltip() {
+    els.tooltip.classList.add("hidden");
+  }
+
+  function selectNode(nodeId) {
+    state.selectedNodeId = nodeId;
+    renderCladogram(false);
+    renderInspector();
+    renderTimeline();
+  }
+
+  function jumpTo(treeId, nodeId) {
+    state.treeId = treeId;
+    state.selectedNodeId = nodeId;
+    renderAll(true);
+    els.cladogramSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderInspector() {
+    const treeObj = getTreeObj();
+    const root = getRootNode(treeObj);
+    const entry = findNodeEntry(root, state.selectedNodeId) || { node: root, parent: null };
+    const n = entry.node;
+    const siblings = entry.parent && entry.parent.children ? entry.parent.children.filter((c) => c.id !== n.id) : [];
+
+    const badges = [];
+    if (n.timeLabel) badges.push(`<span class="badge badge-time">⏱ ${n.timeLabel}${n.era ? ` · ${n.era}` : ""}</span>`);
+    if (n.extinct) badges.push(`<span class="badge badge-extinct">† Kihalt / fosszilis</span>`);
+    if (isNodeParaphyletic(treeObj, n.id)) badges.push(`<span class="badge badge-para">⚠ Parafiletikus fokozat</span>`);
+
+    const parentHtml = entry.parent
+      ? `<button type="button" class="rel-btn" data-node="${entry.parent.id}">${entry.parent.name}</button>`
+      : `<span>Gyökér</span>`;
+
+    const sisterHtml = siblings.length
+      ? siblings.map((s) => `<button type="button" class="rel-btn" data-node="${s.id}">${s.name}</button>`).join(", ")
+      : `<span>—</span>`;
+
+    const childHtml =
+      n.children && n.children.length
+        ? n.children.map((c) => `<button type="button" class="rel-btn" data-node="${c.id}">${c.name}</button>`).join(", ")
+        : `<span>Végág (nincs további alágazás ebben a nézetben)</span>`;
+
+    const innoHtml =
+      n.innovations && n.innovations.length
+        ? `<div style="margin-bottom:12px;">
+             <div class="block-label">Újítások ezen a csomóponton</div>
+             <div class="pill-wrap">${n.innovations.map((i) => `<span class="pill inno">+ ${i}</span>`).join("")}</div>
+           </div>`
+        : "";
+
+    const generaHtml =
+      n.genera && n.genera.length
+        ? `<div>
+             <div class="block-label">Fontosabb génuszok (fajnevek nélkül)</div>
+             <div class="pill-wrap">${n.genera.map((g) => `<span class="pill genus">${g}</span>`).join("")}</div>
+           </div>`
+        : "";
+
+    const summary = [...(n.synapomorphies || []), ...(n.note ? [n.note] : [])].join(" ");
+
+    els.inspector.innerHTML = `
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">2. Kiválasztott klád / csoport</div>
+          <h2 class="sec-title">${n.name}${n.hun ? ` <span style="font-weight:400;color:var(--ink-muted);font-size:15px;">— ${n.hun}</span>` : ""}</h2>
+          <div class="badge-row">${badges.join("")}</div>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div class="rel-diagram">
+          <div>
+            <div class="rel-box-label">Honnan ered?</div>
+            <div>${parentHtml}</div>
+          </div>
+          <div style="color:var(--ink-subtle);font-weight:700;">→</div>
+          <div>
+            <div class="rel-box-label">Testvércsoport(ok)</div>
+            <div>${sisterHtml}</div>
+          </div>
+          <div style="color:var(--ink-subtle);font-weight:700;">→</div>
+          <div>
+            <div class="rel-box-label">További ágai</div>
+            <div>${childHtml}</div>
+          </div>
+        </div>
+
+        <div class="insp-grid">
+          <div>
+            ${innoHtml}
+            ${generaHtml}
+          </div>
+          <div>
+            <div class="block-label">Lényeg a vizsgára</div>
+            <p style="margin:0;font-size:14px;line-height:1.6;">${summary || "Kattints bármelyik ágra vagy buborékra a részletekért."}</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    els.inspector.querySelectorAll("[data-node]").forEach((btn) => {
+      btn.addEventListener("click", () => selectNode(btn.getAttribute("data-node")));
+    });
+  }
+
+  function renderTimeline() {
+    const root = getRootNode();
+    const treeNodeIds = new Set(flattenTree(root).map((e) => e.node.id));
+    const selEntry = findNodeEntry(root, state.selectedNodeId);
+    const selTime = selEntry && selEntry.node.timeMa ? selEntry.node.timeMa : null;
+
+    let list = DATA.TIMELINE_MILESTONES;
+    if (state.timelineScope === "tree") {
+      const relevant = list.filter((m) => m.treeId === state.treeId || treeNodeIds.has(m.nodeId));
+      if (relevant.length) list = relevant;
+    }
+
+    let closestId = null;
+    let bestDiff = Infinity;
+    list.forEach((m) => {
+      if (m.treeId === state.treeId && m.nodeId === state.selectedNodeId) {
+        closestId = m.id;
+        bestDiff = 0;
+      } else if (selTime !== null) {
+        const d = Math.abs(m.timeMa - selTime);
+        if (d < bestDiff) {
+          bestDiff = d;
+          closestId = m.id;
+        }
+      }
+    });
+    if (bestDiff > 160) closestId = null;
+
+    els.timelineBody.innerHTML = `
+      <div class="tl-list">
+        ${list
+          .map(
+            (m) => `
+          <div class="tl-row ${m.id === closestId ? "active" : ""}" data-tl-t="${m.treeId}" data-tl-n="${m.nodeId}">
+            <div>
+              <div class="tl-time">${m.timeLabel}</div>
+              <div class="tl-era">${m.era}</div>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:14.5px;margin-bottom:3px;">${m.title}</div>
+              <div style="font-size:13px;color:var(--ink-muted);"><strong>Csoport:</strong> ${m.group}</div>
+              <div style="font-size:12.5px;color:var(--ink-muted);margin-top:3px;">${m.detail}</div>
+            </div>
+            <div>
+              <div class="block-label">Bejövő újítások</div>
+              <div class="pill-wrap">
+                ${m.innovations.map((i) => `<span class="pill inno">+ ${i}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    els.timelineBody.querySelectorAll("[data-tl-t]").forEach((row) => {
+      row.addEventListener("click", () => {
+        jumpTo(row.getAttribute("data-tl-t"), row.getAttribute("data-tl-n"));
+      });
+    });
+  }
+
+  function renderRelations() {
+    const tracksHtml = DATA.EVOLUTION_TRACKS.map(
+      (tr) => `
+      <div class="sub-panel">
+        <h4>${tr.title}</h4>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted);">${tr.subtitle}</p>
+        <div class="ladder">
+          ${tr.steps
+            .map(
+              (s, i) => `
+            <div class="ladder-step" data-jump-t="${s.treeId}" data-jump-n="${s.nodeId}">
+              <div class="ladder-num">${i + 1}</div>
+              <div>
+                <div style="font-weight:700;font-size:13.5px;">${s.title}</div>
+                <div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;">${s.desc}</div>
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+    ).join("");
+
+    const symHtml = DATA.SYMBIOSIS_LINKS.map(
+      (s) => `
+      <div class="sym-box" data-jump-t="${s.treeId}" data-jump-n="${s.nodeId}">
+        <span class="badge" style="background:var(--inno-bg);border-color:var(--inno-border);color:var(--inno);">${s.type}</span>
+        <div style="font-weight:700;font-size:13.5px;margin:6px 0 4px;">
+          ${s.donor} <span style="color:var(--inno);">+</span> ${s.recipient} <span style="color:var(--accent);">⟹ ${s.result}</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-muted);">${s.detail}</div>
+      </div>
+    `
+    ).join("");
+
+    const trapsHtml = DATA.PARAPHYLY_TRAPS.map(
+      (t) => `
+      <div class="trap-row">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:14px;">${t.title}</strong>
+          <button type="button" class="rel-btn" data-jump-t="${t.treeId}" data-jump-n="${t.nodeId}">Mutasd a kladogramon ↑</button>
+        </div>
+        <div class="trap-cols">
+          <div class="trap-old"><strong>Régi tévhit ✗</strong><br>${t.wrong}</div>
+          <div class="trap-new"><strong>Modern klád ✔</strong><br>${t.truth}</div>
+        </div>
+      </div>
+    `
+    ).join("");
+
+    els.relationsBody.innerHTML = `
+      <div class="tracks-grid">${tracksHtml}</div>
+      <div class="sub-panel" style="margin-bottom:20px;">
+        <h4>Endoszimbiózis és szimbiózisok a növényvilágban (Hálózatos kapcsolatok)</h4>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted);">Ezek a kulcs-együttélések nem egyszerű elágazások, hanem két külön ág összekapcsolódásai:</p>
+        <div class="sym-grid">${symHtml}</div>
+      </div>
+      <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:16.5px;">Vizsgacsapdák: Régi osztályozás vs. Modern klád</h3>
+      <div class="trap-list">${trapsHtml}</div>
+    `;
+
+    els.relationsBody.querySelectorAll("[data-jump-t]").forEach((el) => {
+      el.addEventListener("click", () => {
+        jumpTo(el.getAttribute("data-jump-t"), el.getAttribute("data-jump-n"));
+      });
+    });
+  }
+
+  function renderTables() {
+    const tablesHtml = DATA.MATRICES.map(
+      (m) => `
+      <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:16px;">${m.title}</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>${m.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${m.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `
+    ).join("");
+
+    const quizHtml = DATA.QUIZ_QUESTIONS.map((q, qi) => {
+      const ans = state.quizAnswers[qi];
+      return `
+        <div class="quiz-box">
+          <div style="font-weight:700;font-size:13.5px;">${qi + 1}. ${q.q}</div>
+          ${q.options
+            .map((opt, oi) => {
+              let cls = "quiz-opt";
+              if (ans !== undefined) {
+                if (oi === q.answer) cls += " ok";
+                else if (oi === ans) cls += " bad";
+              }
+              return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}">${opt}</button>`;
+            })
+            .join("")}
+          ${
+            ans !== undefined
+              ? `<div style="font-size:12.5px;margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--border);">
+                   <strong>${ans === q.answer ? "✔ Helyes!" : "✗ Nem ez az!"}</strong> ${q.explain}
+                   <div style="margin-top:4px;"><button type="button" class="rel-btn" data-qz-t="${q.treeId}" data-qz-n="${q.nodeId}">Mutasd a kladogramon ↑</button></div>
+                 </div>`
+              : ""
+          }
+        </div>
+      `;
+    }).join("");
+
+    els.tablesBody.innerHTML = `
+      ${tablesHtml}
+      <h3 style="margin:8px 0 10px;font-family:var(--font-serif);font-size:16px;">Gyors önellenőrző vizsgakvíz</h3>
+      <div class="quiz-grid">${quizHtml}</div>
+    `;
+
+    els.tablesBody.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.quizAnswers[Number(btn.getAttribute("data-qi"))] = Number(btn.getAttribute("data-oi"));
+        renderTables();
+      });
+    });
+
+    els.tablesBody.querySelectorAll("[data-qz-t]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        jumpTo(btn.getAttribute("data-qz-t"), btn.getAttribute("data-qz-n"));
+      });
+    });
+  }
+
+  function renderTopicBar() {
+    els.topicBar.innerHTML = "";
+    DATA.TREES.forEach((t) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "topic-pill" + (t.id === state.treeId ? " active" : "");
+      btn.textContent = t.shortTitle;
+      btn.addEventListener("click", () => {
+        state.treeId = t.id;
+        state.selectedNodeId = null;
+        renderAll(true);
+      });
+      els.topicBar.appendChild(btn);
+    });
+  }
+
+  function buildSearchIndex() {
+    const list = [];
+    DATA.TREES.forEach((tree) => {
+      const vars = tree.variants || [{ id: "default" }];
+      vars.forEach((v) => {
+        const root = tree.roots[v.id] || Object.values(tree.roots)[0];
+        flattenTree(root).forEach(({ node }) => {
+          list.push({
+            treeId: tree.id,
+            variantId: v.id,
+            treeTitle: tree.shortTitle,
+            nodeId: node.id,
+            name: node.name,
+            hun: node.hun || "",
+            genera: node.genera || [],
+            innovations: node.innovations || [],
+            haystack: [
+              node.name,
+              node.hun || "",
+              ...(node.genera || []),
+              ...(node.innovations || []),
+              ...(node.synapomorphies || [])
+            ]
+              .join(" ")
+              .toLowerCase()
+          });
+        });
+      });
+    });
+    return list;
+  }
+
+  const SEARCH_INDEX = buildSearchIndex();
+
+  function handleSearch() {
+    const q = els.searchInput.value.trim().toLowerCase();
+    if (!q) {
+      els.searchResults.classList.add("hidden");
+      els.searchResults.innerHTML = "";
+      return;
+    }
+    const matches = [];
+    const seen = new Set();
+    for (const item of SEARCH_INDEX) {
+      if (item.haystack.includes(q)) {
+        const key = `${item.treeId}:${item.nodeId}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        matches.push(item);
+        if (matches.length >= 14) break;
+      }
+    }
+    if (!matches.length) {
+      els.searchResults.innerHTML = `<div class="search-item" style="color:var(--ink-muted)">Nincs találat: „${els.searchInput.value}”</div>`;
+      els.searchResults.classList.remove("hidden");
+      return;
+    }
+    els.searchResults.innerHTML = matches
+      .map(
+        (m) => `
+      <button type="button" class="search-item" data-st="${m.treeId}" data-sv="${m.variantId}" data-sn="${m.nodeId}">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;">
+          <span>${m.name}</span>
+          <span style="font-size:11px;color:var(--ink-muted);font-weight:600;">${m.treeTitle}</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">
+          ${m.hun ? m.hun + " · " : ""}${m.genera.length ? m.genera.slice(0, 4).join(", ") : m.innovations.slice(0, 2).join(", ")}
+        </div>
+      </button>
+    `
+      )
+      .join("");
+    els.searchResults.classList.remove("hidden");
+
+    els.searchResults.querySelectorAll("[data-st]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tId = btn.getAttribute("data-st");
+        const vId = btn.getAttribute("data-sv");
+        const nId = btn.getAttribute("data-sn");
+        if (vId && vId !== "default") state.variantByTree[tId] = vId;
+        els.searchResults.classList.add("hidden");
+        els.searchInput.blur();
+        jumpTo(tId, nId);
+      });
+    });
+  }
+
+  function zoomBy(factor, relX = 0.5, relY = 0.5) {
+    const { x, y, w, h } = state.viewBox;
+    const nw = Math.max(260, Math.min(state.baseBox.w * 2.4, w * factor));
+    const nh = Math.max(200, Math.min(state.baseBox.h * 2.4, h * factor));
+    state.viewBox = {
+      x: x + (w - nw) * relX,
+      y: y + (h - nh) * relY,
+      w: nw,
+      h: nh
+    };
+    updateViewBox();
+  }
+
+  function updateNavHeight() {
+    const nav = document.querySelector(".sticky-nav");
+    if (nav) {
+      document.documentElement.style.setProperty("--nav-h", `${nav.offsetHeight + 4}px`);
+    }
+  }
+
+  function renderAll(autoFit = false) {
+    renderTopicBar();
+    updateNavHeight();
+    renderCladogram(autoFit);
+    renderInspector();
+    renderTimeline();
+    renderRelations();
+    renderTables();
+  }
+
+  function bindEvents() {
+    els.togglePin.addEventListener("click", () => {
+      state.pinned = !state.pinned;
+      els.cladogramSection.classList.toggle("pinned", state.pinned);
+      els.togglePin.classList.toggle("active", state.pinned);
+      renderCladogram(false);
+    });
+
+    els.toggleTicks.addEventListener("click", () => {
+      state.showTicks = !state.showTicks;
+      els.toggleTicks.classList.toggle("active", state.showTicks);
+      renderCladogram(false);
+    });
+
+    els.toggleParaphyly.addEventListener("click", () => {
+      state.showParaphyly = !state.showParaphyly;
+      els.toggleParaphyly.classList.toggle("active", state.showParaphyly);
+      renderCladogram(false);
+    });
+
+    document.getElementById("zoom-in").addEventListener("click", () => zoomBy(0.8));
+    document.getElementById("zoom-out").addEventListener("click", () => zoomBy(1.25));
+    document.getElementById("zoom-fit").addEventListener("click", fitCladogram);
+
+    els.svgWrap.addEventListener(
+      "wheel",
+      (ev) => {
+        if (!ev.ctrlKey && !state.pinned) return; // Allow normal vertical page scrolling unless Ctrl+Wheel or pinned!
+        ev.preventDefault();
+        const f = ev.deltaY < 0 ? 0.88 : 1.14;
+        const r = els.svgWrap.getBoundingClientRect();
+        zoomBy(f, (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height);
+      },
+      { passive: false }
+    );
+
+    els.svgWrap.addEventListener("mousedown", (ev) => {
+      if (ev.target.closest(".leaf-card") || ev.target.closest(".internal-pill") || ev.target.closest(".inno-badge")) return;
+      state.isPanning = true;
+      state.panStart = { x: ev.clientX, y: ev.clientY, box: { ...state.viewBox } };
+    });
+
+    window.addEventListener("mousemove", (ev) => {
+      if (!state.isPanning || !state.panStart) return;
+      const r = els.svgWrap.getBoundingClientRect();
+      const dx = ((ev.clientX - state.panStart.x) / r.width) * state.panStart.box.w;
+      const dy = ((ev.clientY - state.panStart.y) / r.height) * state.panStart.box.h;
+      state.viewBox.x = state.panStart.box.x - dx;
+      state.viewBox.y = state.panStart.box.y - dy;
+      updateViewBox();
+    });
+
+    window.addEventListener("mouseup", () => {
+      state.isPanning = false;
+      state.panStart = null;
+    });
+
+    // Touch pan support for iPad/tablets (horizontal pan inside SVG while vertical scroll stays native)
+    let touchPan = null;
+    els.svgWrap.addEventListener(
+      "touchstart",
+      (ev) => {
+        if (ev.touches.length !== 1) return;
+        if (ev.target.closest(".leaf-card") || ev.target.closest(".internal-pill") || ev.target.closest(".inno-badge")) return;
+        touchPan = { x: ev.touches[0].clientX, y: ev.touches[0].clientY, box: { ...state.viewBox } };
+      },
+      { passive: true }
+    );
+
+    els.svgWrap.addEventListener(
+      "touchmove",
+      (ev) => {
+        if (!touchPan || ev.touches.length !== 1) return;
+        const r = els.svgWrap.getBoundingClientRect();
+        const dxPx = ev.touches[0].clientX - touchPan.x;
+        const dyPx = ev.touches[0].clientY - touchPan.y;
+        if (Math.abs(dxPx) > Math.abs(dyPx)) {
+          const dx = (dxPx / r.width) * touchPan.box.w;
+          state.viewBox.x = touchPan.box.x - dx;
+          updateViewBox();
+        }
+      },
+      { passive: true }
+    );
+
+    els.svgWrap.addEventListener("touchend", () => {
+      touchPan = null;
+    });
+
+    document.querySelectorAll("[data-tl-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.timelineScope = btn.getAttribute("data-tl-scope");
+        document.querySelectorAll("[data-tl-scope]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderTimeline();
+      });
+    });
+
+    els.searchInput.addEventListener("input", handleSearch);
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest(".search-wrap")) els.searchResults.classList.add("hidden");
+    });
+
+    els.themeToggle.addEventListener("click", () => {
+      const rootEl = document.documentElement;
+      rootEl.setAttribute("data-theme", rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    window.addEventListener("resize", updateNavHeight);
+  }
+
+  bindEvents();
+  renderAll(true);
+})();
+
+  </script>
+</body>
+</html>
