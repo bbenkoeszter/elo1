@@ -591,14 +591,17 @@
 
     assign(root, null, 0);
 
-    // Guarantee minimum 112px horizontal segment length on every branch
-    nodes.forEach((pos) => {
-      if (!pos.parent) return;
-      const pPos = nodes.get(pos.parent.id);
-      if (pos.x - pPos.x < 112) {
-        pos.x = pPos.x + 112;
+    // Guarantee minimum 112px horizontal segment length on every branch.
+    // Felülről lefelé (pre-order) kell haladni: a `nodes` Map post-order sorrendű
+    // (gyerekek a szülő előtt), így ott a később eltolt szülő a gyerekei mögé kerülhetne.
+    (function enforceMinSegment(n) {
+      const pos = nodes.get(n.id);
+      if (pos.parent) {
+        const pPos = nodes.get(pos.parent.id);
+        if (pos.x - pPos.x < 112) pos.x = pPos.x + 112;
       }
-    });
+      if (n.children) n.children.forEach(enforceMinSegment);
+    })(root);
 
     const maxNodeX = Math.max(...Array.from(nodes.values()).map((p) => (p.isLeaf ? p.x + cardW : p.x + 40)));
     const width = Math.max(tipX + cardW, maxNodeX) + padRight;
