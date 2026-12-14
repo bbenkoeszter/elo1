@@ -1,4 +1,7 @@
-# Csak az onallo index.html keruljon fel GitHubra (PDF-ek es egyeb fajlok kimaradnak)
+# Csak a weboldal fájljai kerüljenek fel GitHubra (PDF-ek és egyéb fájlok kimaradnak)
 *
-!index.html
+!*/
 !.gitignore
+!*.html
+!*.css
+!*.js

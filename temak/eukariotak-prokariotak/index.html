@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Az Élővilág Sokfélesége — Prokarióták &amp; Eukarióták: Kladogramok, Endoszimbiózisok &amp; Idősík</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23efe7fb'/%3E%3Cpath d='M4 21h7V9h6M11 15h12M17 6h6M17 12h6M17 6v6' fill='none' stroke='%236d28d9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../../assets/atlas.css" />
+  <style>
+    /* Témaszínek: Prokarióták & Eukarióták */
+    :root {
+      --accent: #6d28d9; --accent-soft: #efe7fb; --accent-strong: #4c1d95;
+      --c-bac: #1d4ed8; --c-terra: #0369a1; --c-gracili: #4f46e5; --c-cyano: #0d9488;
+      --c-arch: #c2410c; --c-dpann: #78716c; --c-eury: #b45309; --c-tack: #a16207; --c-asgard: #be123c;
+      --c-euk: #7c3aed; --c-amorphea: #9333ea; --c-amoebozoa: #a21caf; --c-opistho: #be185d;
+      --c-fungi: #92400e; --c-holozoa: #db2777;
+      --c-diapho: #15803d; --c-archaeplastida: #16a34a; --c-sar: #047857; --c-strameno: #854d0e;
+      --c-alveo: #0f766e; --c-rhizaria: #4338ca; --c-hapto: #0891b2; --c-crypto: #c026d3;
+      --c-discoba: #0e7490; --c-metamonada: #475569;
+    }
+    [data-theme="dark"] {
+      --accent: #a78bfa; --accent-soft: #2a1f45; --accent-strong: #ddd6fe;
+      --c-bac: #60a5fa; --c-terra: #38bdf8; --c-gracili: #818cf8; --c-cyano: #2dd4bf;
+      --c-arch: #fb923c; --c-dpann: #a8a29e; --c-eury: #fbbf24; --c-tack: #facc15; --c-asgard: #fb7185;
+      --c-euk: #a78bfa; --c-amorphea: #c084fc; --c-amoebozoa: #e879f9; --c-opistho: #f472b6;
+      --c-fungi: #d6a15f; --c-holozoa: #f9a8d4;
+      --c-diapho: #4ade80; --c-archaeplastida: #86efac; --c-sar: #34d399; --c-strameno: #d4a373;
+      --c-alveo: #5eead4; --c-rhizaria: #a5b4fc; --c-hapto: #67e8f9; --c-crypto: #f0abfc;
+      --c-discoba: #22d3ee; --c-metamonada: #94a3b8;
+    }
+  </style>
+</head>
+<body data-mode="browse">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <div class="brand">
+        <a class="brand-icon" href="../../index.html" title="Vissza a könyvtárba" aria-label="Vissza a könyvtárba">
+          <span class="brand-icon-back" aria-hidden="true">←</span>
+          <svg class="brand-icon-tree" aria-hidden="true" viewBox="0 0 28 28" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 21h7V9h6" />
+            <path d="M11 15h12" />
+            <path d="M17 6h6" />
+            <path d="M17 12h6" />
+            <path d="M17 6v6" />
+          </svg>
+        </a>
+        <h1 class="brand-title"><a class="brand-crumb" href="../../index.html">Könyvtár /</a>Élővilág Sokfélesége <span class="brand-sub">— Prokarióták &amp; Eukarióták</span></h1>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="8.5" cy="8.5" r="5.5" />
+          <path d="M13 13l4 4" stroke-linecap="round" />
+        </svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Keresés: klád, génusz, újítás, fogalom…" autocomplete="off" aria-label="Keresés kládra, génuszra, újításra vagy fogalomra" aria-controls="search-results" aria-expanded="false" />
+        <div id="search-results" class="search-results hidden" role="listbox" aria-label="Keresési találatok"></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="mode-switcher" role="group" aria-label="Tanulási mód">
+          <button type="button" class="mode-btn active" data-mode="browse" aria-pressed="true" title="Minden adat látható a fán"><span aria-hidden="true">🌿</span><span class="mode-lbl">Böngészés</span></button>
+          <button type="button" class="mode-btn" data-mode="quiz" aria-pressed="false" title="Felidézés a fán: kládnevek / újítások elrejtése, koppintásra felfedés"><span aria-hidden="true">🧠</span><span class="mode-lbl">Felidézés</span></button>
+        </div>
+
+        <button type="button" id="open-glossary-btn" class="btn btn-glossary" title="Fogalomtár megnyitása (A–Z)"><span aria-hidden="true">📚</span><span class="glossary-lbl">Fogalomtár</span></button>
+
+        <button type="button" id="theme-toggle" class="btn" title="Világos / sötét téma" aria-label="Világos / sötét téma váltása">
+          <span class="icon-light">☀</span>
+          <span class="icon-dark">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- HIERARCHIKUS KLADOGRAM-TÉRKÉP (NEM RAGADÓS) -->
+    <nav id="tree-map-bar" class="tree-map-bar" aria-label="A 7 kladogram hierarchiája: élet fája, prokarióták, eukarióták"></nav>
+
+    <!-- KIKÉRDEZÉS MÓD SÁV (CSAK KIKÉRDEZÉS MÓDBAN LÁTSZIK) -->
+    <div id="recall-banner" class="recall-banner hidden">
+      <div class="recall-banner-info">
+        <span>🧠 <strong>Felidézés mód</strong> – mit rejtsünk el?</span>
+        <div class="recall-toggles" role="group" aria-label="Elrejtési beállítások">
+          <button type="button" id="recall-mask-names" class="btn btn-recall-toggle" aria-pressed="false">Kládnevek elrejtése</button>
+          <button type="button" id="recall-mask-innos" class="btn btn-recall-toggle active" aria-pressed="true">Újítások elrejtése</button>
+        </div>
+        <span id="recall-progress" class="recall-progress">Felfedve: 0 / 0</span>
+      </div>
+      <div class="recall-banner-actions">
+        <button type="button" id="recall-reveal-all" class="btn">👁 Összes felfedése</button>
+        <button type="button" id="recall-hide-all" class="btn">🙈 Újra elrejtés</button>
+        <button type="button" id="recall-random-btn" class="btn">🎲 Véletlen csomópont</button>
+      </div>
+    </div>
+
+    <!-- FELSŐ MASTER-DETAIL MUNKATERÜLET -->
+    <div class="master-detail">
+      <!-- BAL OLDAL (~64%): INTERAKTÍV KLADOGRAM -->
+      <section id="sec-cladogram" class="card-section cladogram-section">
+        <div class="sec-head">
+          <div class="sec-title-block">
+            <div class="title-row">
+              <h2 id="tree-title" class="sec-title">Kladogram</h2>
+              <button type="button" id="diagram-guide-btn" class="btn btn-guide" data-guide-tree="domains" title="Ábra értelmezési útmutató">(i) Útmutató</button>
+            </div>
+            <p id="tree-desc" class="sec-sub"></p>
+          </div>
+
+          <div class="tree-actions">
+            <div id="variant-wrap" class="variant-group hidden"></div>
+            <button type="button" id="story-mode-btn" class="btn btn-story" aria-pressed="false" title="Evolúciós történet: a fa csomópontjai sorban, gyökértől a levelekig">▶ Sztori-mód</button>
+            <div class="toggle-group" role="group" aria-label="Megjelenítés a fán">
+              <button type="button" id="toggle-ticks" class="btn active" aria-pressed="true" title="Újítás-címkék megjelenítése az ágakon">+ Újítások</button>
+              <button type="button" id="toggle-paraphyly" class="btn active" aria-pressed="true" title="Parafiletikus csoportok zárójelei a fa jobb szélén">⚠ Parafiletikus</button>
+            </div>
+            <button type="button" id="tree-view-btn" class="btn" aria-pressed="false" title="Váltás ábra és behúzásos lista nézet között">☰ Lista nézet</button>
+            <div class="zoom-group" role="group" aria-label="Nagyítás">
+              <button type="button" id="zoom-out" class="btn" title="Kicsinyítés" aria-label="Kicsinyítés">−</button>
+              <button type="button" id="zoom-fit" class="btn" title="Az egész fa egyben">Teljes fa</button>
+              <button type="button" id="zoom-in" class="btn" title="Nagyítás" aria-label="Nagyítás">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="story-bar" class="story-bar hidden" aria-live="polite"></div>
+
+        <div id="svg-wrap" class="svg-wrap">
+          <svg id="cladogram-svg" class="cladogram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <button type="button" class="pan-edge pan-left hidden" data-pan="-1" aria-label="Fa mozgatása balra" title="Balra (a gyökér felé)">‹</button>
+          <button type="button" class="pan-edge pan-right hidden" data-pan="1" aria-label="Fa mozgatása jobbra" title="Jobbra (a levelek / leszármazottak felé)">›</button>
+          <button type="button" class="pan-edge pan-up hidden" data-pan-y="-1" aria-label="Fa mozgatása felfelé" title="Fel">˄</button>
+          <button type="button" class="pan-edge pan-down hidden" data-pan-y="1" aria-label="Fa mozgatása lefelé" title="Le">˅</button>
+          <div id="svg-tooltip" class="svg-tooltip hidden"></div>
+          <div id="touch-node-sheet" class="touch-node-sheet hidden" aria-live="polite"></div>
+
+        </div>
+        <div id="tree-outline" class="tree-outline hidden" aria-label="A kladogram lista nézete"></div>
+          <div class="svg-legend">
+            <span class="legend-dot"><span class="swatch-line"></span> Recens ág</span>
+            <span class="legend-dot"><span class="swatch-line dashed"></span> † Fosszilis</span>
+            <span class="legend-dot"><span class="swatch-sister"></span> Testvércsoport</span>
+            <span class="legend-dot"><span class="swatch-pill"></span> Újítás</span>
+            <span class="legend-dot"><span class="swatch-para"></span> ⚠ Parafiletikus</span>
+            <span class="legend-hint">Húzás: mozgatás · Ctrl/⌘ + görgő vagy +/−: nagyítás · Tab + nyilak: billentyűzet</span>
+          </div>
+      </section>
+
+      <!-- JOBB OLDAL (~36%): MINDIG LÁTHATÓ RÉSZLETEZŐ INSPECTOR -->
+      <aside id="sec-inspector" class="card-section inspector-card" aria-label="Kiválasztott klád részletei">
+        <div id="inspector"></div>
+      </aside>
+    </div>
+
+    <!-- ALSÓ 4 TISZTA FÜL (EGYSZERRE CSAK 1 LÁTHATÓ) -->
+    <section id="sec-lower" class="card-section lower-workspace">
+      <div class="lower-tabs-bar" role="tablist" aria-label="Részletes tananyag és gyakorlás">
+        <button type="button" id="tabbtn-timeline" class="lower-tab active" role="tab" aria-selected="true" aria-controls="tab-timeline" data-tab="timeline">⏱ Idősík</button>
+        <button type="button" id="tabbtn-relations" class="lower-tab" role="tab" aria-selected="false" aria-controls="tab-relations" data-tab="relations">📈 Fejlődési sorok &amp; Szimbiózisok</button>
+        <button type="button" id="tabbtn-tables" class="lower-tab" role="tab" aria-selected="false" aria-controls="tab-tables" data-tab="tables">⚠ Tévhitek &amp; Táblázatok</button>
+        <button type="button" id="tabbtn-quiz" class="lower-tab" role="tab" aria-selected="false" aria-controls="tab-quiz" data-tab="quiz">🎯 Gyakorlás &amp; Kvíz</button>
+      </div>
+
+      <!-- TAB 1: IDŐSÍK -->
+      <div id="tab-timeline" class="lower-tab-panel" role="tabpanel" aria-labelledby="tabbtn-timeline">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Földtörténeti idősík</div>
+            <div class="title-row">
+              <h2 class="sec-title">Melyik kládnál és génusznál mikor jelentek meg az újítások?</h2>
+              <button type="button" class="btn btn-guide" data-section-guide="timeline" title="Idősík útmutató">(i) Útmutató</button>
+            </div>
+            <p class="sec-sub">Korszakra kattintva a listában odaugrasz; egy sorra kattintva előnézet nyílik, onnan egy kattintással a fán is kiemelheted az ágat.</p>
+          </div>
+          <div class="seg-filter">
+            <button type="button" class="seg-opt active" data-tl-scope="tree">Ehhez a fához (+ előzmények)</button>
+            <button type="button" class="seg-opt" data-tl-scope="all">Teljes idősík (4,2 Ga → 0 Ma)</button>
+          </div>
+        </div>
+        <div id="timeline-body" class="sec-body"></div>
+      </div>
+
+      <!-- TAB 2: FEJLŐDÉSI SOROK & SZIMBIÓZISOK -->
+      <div id="tab-relations" class="lower-tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-relations">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Sejtszerveződés, anyagcsere &amp; hálózatos kapcsolatok</div>
+            <div class="title-row">
+              <h2 class="sec-title">4 evolúciós fejlődési sor &amp; endoszimbiózisok</h2>
+              <button type="button" class="btn btn-guide" data-section-guide="relations" title="Fejlődési sorok útmutató">(i) Útmutató</button>
+            </div>
+            <p class="sec-sub">Sejtburok, eukariogenezis, plasztiszok és anyagcsere-forradalmak — valamint a sejtek „összeolvadásai” egy helyen.</p>
+          </div>
+        </div>
+        <div id="relations-body" class="sec-body"></div>
+      </div>
+
+      <!-- TAB 3: TÉVHITEK & TÁBLÁZATOK -->
+      <div id="tab-tables" class="lower-tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-tables">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Rendszertani összegzés</div>
+            <div class="title-row">
+              <h2 class="sec-title">Parafiletikus vizsgacsapdák &amp; összehasonlító mátrixok</h2>
+              <button type="button" class="btn btn-guide" data-section-guide="tables" title="Táblázatok útmutató">(i) Útmutató</button>
+            </div>
+            <p class="sec-sub">Régi tévhitek vs. modern molekuláris kládok és vizsgatáblázatok.</p>
+          </div>
+        </div>
+        <div id="tables-body" class="sec-body"></div>
+      </div>
+
+      <!-- TAB 4: GYAKORLÁS & KVÍZ -->
+      <div id="tab-quiz" class="lower-tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-quiz">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Önellenőrzés</div>
+            <h2 class="sec-title">Vizsgakvíz — feleletválasztós gyakorlás</h2>
+            <p class="sec-sub">Kérdésenként egy próbálkozás; a válasz után magyarázat és ugrás a kladogram csomópontjára. Az eredmény a böngészőben megmarad.</p>
+          </div>
+          <div id="quiz-score-wrap" class="quiz-score-wrap"></div>
+        </div>
+        <div id="quiz-body" class="sec-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOGALOMTÁR TELJES A-Z KERESŐ OLDALFIÓK -->
+  <div id="glossary-drawer" class="atlas-modal atlas-drawer-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-drawer-title">
+    <div class="atlas-modal-backdrop" data-close-drawer></div>
+    <div class="atlas-modal-dialog atlas-drawer-dialog">
+      <div class="atlas-modal-head">
+        <div class="atlas-modal-head-text">
+          <span class="badge badge-cat">Prokarióta &amp; Eukarióta Fogalomtár</span>
+          <h2 id="glossary-drawer-title" class="atlas-modal-title">Fogalomtár A–Z</h2>
+        </div>
+        <button type="button" id="glossary-drawer-close" class="atlas-modal-close" aria-label="Bezárás">&times;</button>
+      </div>
+      <div class="glossary-drawer-controls">
+        <div class="search-wrap glossary-drawer-search">
+          <svg class="search-icon" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="M13 13l4 4" stroke-linecap="round" />
+          </svg>
+          <input type="search" id="glossary-search-input" class="search-input" placeholder="Keresés fogalomra, szinonimára, magyarázatra..." autocomplete="off" />
+        </div>
+        <div id="glossary-cat-filters" class="glossary-cat-filters"></div>
+      </div>
+      <div id="glossary-drawer-body" class="atlas-modal-body glossary-drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- FOGALOM & ÚTMUTATÓ POPUP MODAL -->
+  <div id="glossary-modal" class="atlas-modal hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div class="atlas-modal-backdrop" data-close-modal></div>
+    <div class="atlas-modal-dialog">
+      <div class="atlas-modal-head">
+        <div class="atlas-modal-head-text">
+          <div id="glossary-modal-badge-row" class="glossary-modal-badge-row"></div>
+          <h2 id="glossary-modal-title" class="atlas-modal-title">Fogalom</h2>
+        </div>
+        <button type="button" id="glossary-modal-close" class="atlas-modal-close" aria-label="Bezárás">&times;</button>
+      </div>
+      <div id="glossary-modal-body" class="atlas-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- KONTEXTUÁLIS LEBEGŐ POPOVER (FOGALOM / KLÁD ELŐNÉZET / GÉNUSZ) -->
+  <div id="context-popover" class="context-popover hidden" role="dialog" aria-modal="false" aria-labelledby="context-popover-title">
+    <div class="context-popover-head">
+      <div class="context-popover-head-text">
+        <div id="context-popover-badges" class="context-popover-badges"></div>
+        <h3 id="context-popover-title" class="context-popover-title"></h3>
+      </div>
+      <button type="button" id="context-popover-close" class="context-popover-close" aria-label="Bezárás">&times;</button>
+    </div>
+    <div id="context-popover-body" class="context-popover-body"></div>
+  </div>
+
+  <!-- LEBEGŐ VISSZAUGRÓ GOMB ALSÓ FÜLRŐL VALÓ UGRÁS UTÁN -->
+  <button type="button" id="return-pill" class="return-pill hidden" title="Vissza az előző helyre"></button>
+
+  <script src="data.js"></script>
+  <script src="../../assets/atlas-engine.js"></script>
+</body>
+</html>
