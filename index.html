@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Az Élővilág Sokfélesége I. — Növényi Kladogramok, Újítások &amp; Idősík</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23e3f2eb'/%3E%3Cpath d='M4 21h7V9h6M11 15h12M17 6h6M17 12h6M17 6v6' fill='none' stroke='%231b6b4a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
 :root {
   --bg: #f4f2ec;
@@ -585,7 +586,7 @@ body {
    ========================================================================== */
 .master-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1.78fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, 2.05fr) minmax(320px, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -1919,6 +1920,313 @@ button.pill.genus:focus-visible {
   }
 }
 
+
+/* ==========================================================================
+   9. UX-FINOMHANGOLÁS: fókusz, mobil fejléc, lista nézet, kvíz, indexek
+   ========================================================================== */
+:where(button, [role="button"], [tabindex="0"], input, summary):focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+#cladogram-svg [tabindex="0"]:focus { outline: none; }
+#cladogram-svg [tabindex="0"]:focus-visible .leaf-card-bg,
+#cladogram-svg [tabindex="0"]:focus-visible .internal-pill-bg,
+#cladogram-svg [tabindex="0"]:focus-visible .inno-pill-bg,
+#cladogram-svg [tabindex="0"]:focus-visible .detail-chip-bg,
+#cladogram-svg [tabindex="0"]:focus-visible .node-info-circle {
+  stroke: var(--accent);
+  stroke-width: 3.2;
+}
+
+.brand-sub { font-weight: 600; color: var(--ink-muted); }
+.mode-btn, .btn-glossary { gap: 6px; }
+.mode-btn { display: inline-flex; align-items: center; }
+
+.toggle-group { display: inline-flex; gap: 4px; }
+.variant-label {
+  align-self: center;
+  padding: 0 6px 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.legend-hint {
+  flex-basis: 100%;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+/* Fa-térkép: halvány szélek jelzik az oldalirányú görgetést */
+.tree-map-bar.fade-right { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.tree-map-bar.fade-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%); mask-image: linear-gradient(90deg, transparent, #000 15%); }
+.tree-map-bar.fade-left.fade-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+
+/* Lefúrás chip a fán + inspector kártya */
+.detail-chip { cursor: pointer; }
+.detail-chip-bg { fill: var(--accent); stroke: var(--accent-strong); stroke-width: 1; }
+.detail-chip:hover .detail-chip-bg { fill: var(--accent-strong); }
+.detail-chip-txt { font-size: 10px; font-weight: 800; fill: #ffffff; pointer-events: none; }
+
+.detail-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.detail-link-card strong { font-size: 13.5px; }
+.detail-link-card:hover { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+
+.badge-para-member { font-weight: 600; }
+.rel-grid-root .rel-box span { color: var(--ink-muted); font-size: 12.5px; }
+
+/* Lista (vázlat) nézet */
+.tree-outline { padding: 12px 14px 16px; max-height: 76vh; overflow: auto; }
+.outline-hint { margin: 0 0 10px; font-size: 12px; color: var(--ink-subtle); }
+.outline-tree, .outline-tree ul { list-style: none; margin: 0; padding: 0; }
+.outline-tree ul { margin-left: 11px; padding-left: 12px; border-left: 1.5px solid var(--border-strong); }
+.outline-tree li { margin: 4px 0; }
+.outline-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 2px 0; }
+.outline-node {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.outline-node:hover { border-color: var(--accent); }
+.outline-row.selected .outline-node { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.outline-node.masked { border-style: dashed; border-color: var(--para-border); background: var(--para-bg); color: var(--para); }
+.outline-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; align-self: center; }
+.outline-name { font-weight: 700; }
+.outline-hun { color: var(--ink-muted); font-size: 12px; }
+.outline-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-subtle); }
+.outline-para { font-size: 11px; font-weight: 700; color: var(--para); }
+.outline-inno {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--inno);
+  background: var(--inno-bg);
+  border: 1px solid var(--inno-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.outline-inno.masked { color: var(--para); background: var(--para-bg); border-color: var(--para-border); cursor: pointer; }
+.outline-detail {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Alsó fülek: kattinthatóság jelzése */
+.tl-row-cta {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.75;
+}
+.tl-row:hover .tl-row-cta, .sym-box:hover .tl-row-cta, .tl-row:focus-visible .tl-row-cta { opacity: 1; text-decoration: underline; }
+.ladder-step { grid-template-columns: 26px 1fr auto; }
+.jump-hint { align-self: center; font-size: 11px; font-weight: 700; color: var(--accent); opacity: 0.55; white-space: nowrap; }
+.ladder-step:hover .jump-hint, .ladder-step:focus-visible .jump-hint { opacity: 1; }
+
+/* Felidézés mód: az idősík újításai rejtve, kattintásra felfedhetők */
+.pill-wrap.recall-hidden { position: relative; cursor: pointer; border-radius: var(--radius-sm); }
+.pill-wrap.recall-hidden > * { filter: blur(5px); opacity: 0.5; pointer-events: none; user-select: none; }
+.pill-wrap.recall-hidden::after {
+  content: "🧠 rejtve · kattints";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--para);
+}
+
+/* Tévhitek fül: indexek */
+.tables-h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 16px; }
+.tables-sub { margin: -4px 0 10px; font-size: 12.5px; color: var(--ink-muted); }
+.para-index { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.para-index-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px dashed var(--para-border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--para-bg) 60%, var(--surface));
+  font-size: 13px;
+}
+.para-index-meta { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+.term-trap-details { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-soft); }
+.term-trap-details > summary { cursor: pointer; padding: 11px 14px; font-weight: 700; font-size: 14px; }
+.term-trap-details[open] > summary { border-bottom: 1px solid var(--border); }
+.term-trap-list { list-style: none; margin: 0; padding: 6px 14px 12px; display: grid; gap: 8px; }
+.term-trap-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.term-trap-item:last-child { border-bottom: none; }
+.term-trap-title {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--accent-strong);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.term-trap-text { color: var(--ink-muted); margin-top: 2px; }
+
+/* Kvíz */
+.quiz-recall-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--para-border);
+  background: color-mix(in srgb, var(--para-bg) 70%, var(--surface));
+  font-size: 12.5px;
+}
+.quiz-view-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: -4px 0 14px; }
+.quiz-only-open { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-muted); cursor: pointer; }
+.quiz-q-text { font-weight: 700; font-size: 13.5px; }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt:disabled:not(.ok):not(.bad) { opacity: 0.6; }
+.quiz-opt:disabled:hover:not(.ok):not(.bad) { border-color: var(--border-strong); }
+.quiz-box.is-correct { border-color: var(--accent); }
+.quiz-box.is-wrong { border-color: var(--inno-border); }
+.quiz-explain { font-size: 12.5px; margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); }
+.quiz-card-wrap { max-width: 720px; margin: 0 auto; }
+.quiz-card-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.quiz-card-count { font-weight: 700; font-size: 13px; color: var(--ink-muted); }
+.quiz-empty { padding: 18px; text-align: center; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); color: var(--ink-muted); }
+
+/* Kereső */
+.search-group-label {
+  padding: 6px 13px 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+}
+.search-item.kbd-active { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+
+/* Fogalomtár */
+.glossary-count { margin: 0 0 8px; font-size: 12px; color: var(--ink-subtle); }
+.glossary-letter {
+  grid-column: 1 / -1;
+  margin: 8px 0 -2px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+
+@media (max-width: 1080px) {
+  .brand-sub { display: none; }
+}
+
+@media (max-width: 760px) {
+  /* Egysoros mobil fejléc: ikonos gombok, kereső középen */
+  .topbar { flex-wrap: nowrap; gap: 6px; padding: 7px 10px; }
+  .brand-title { display: none; }
+  .brand-icon { width: 30px; height: 30px; }
+  .search-wrap { order: 0; flex: 1 1 auto; min-width: 0; max-width: none; }
+  .topbar-right { gap: 4px; }
+  .mode-lbl, .glossary-lbl { display: none; }
+  .mode-btn { padding: 0 9px; font-size: 15px; }
+  #open-glossary-btn { padding: 0 9px; font-size: 15px; }
+  #theme-toggle { padding: 0 9px; }
+  .legend-hint { display: none; }
+  .tree-actions { width: 100%; }
+  .ladder-step { grid-template-columns: 26px 1fr; }
+  .jump-hint { display: none; }
+  .para-index { grid-template-columns: 1fr; }
+}
+
+/* Szélső mozgató nyilak a fán (jelzik: van még tartalom arra) */
+.pan-edge {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--accent-strong);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.pan-edge:hover { background: var(--accent-soft); border-color: var(--accent); }
+.pan-left, .pan-right { top: 50%; transform: translateY(-50%); width: 30px; height: 64px; }
+.pan-left { left: 6px; border-radius: 0 10px 10px 0; }
+.pan-right { right: 6px; border-radius: 10px 0 0 10px; }
+.pan-up, .pan-down { left: 50%; transform: translateX(-50%); width: 64px; height: 26px; font-size: 18px; }
+.pan-up { top: 6px; border-radius: 0 0 10px 10px; }
+.pan-down { bottom: 54px; border-radius: 10px 10px 0 0; }
+
+/* Kladogram fejléc: cím teljes szélességben, eszköztár alatta */
+#sec-cladogram > .sec-head > .sec-title-block { flex: 1 1 100%; }
+#sec-cladogram > .sec-head > .tree-actions { flex: 1 1 100%; }
+
+/* Jelmagyarázat a fa alatt (nem takarja a leveleket) */
+#sec-cladogram > .svg-legend {
+  position: static;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-soft);
+  padding: 7px 14px;
+}
+.pan-edge { opacity: 0.55; transition: opacity 0.15s; }
+.svg-wrap:hover .pan-edge, .pan-edge:focus-visible { opacity: 0.92; }
+.pan-left, .pan-right { width: 24px; height: 56px; font-size: 20px; }
+.pan-down { bottom: 6px; }
+.is-list-view .legend-hint { display: none; }
   </style>
 </head>
 <body data-mode="browse">
@@ -1934,7 +2242,7 @@ button.pill.genus:focus-visible {
             <path d="M17 6v6" />
           </svg>
         </div>
-        <h1 class="brand-title">ElovSokf I. — Növényi Atlasz</h1>
+        <h1 class="brand-title">Élővilág Sokfélesége I. <span class="brand-sub">— Növényi Atlasz</span></h1>
       </div>
 
       <div class="search-wrap">
@@ -1942,19 +2250,19 @@ button.pill.genus:focus-visible {
           <circle cx="8.5" cy="8.5" r="5.5" />
           <path d="M13 13l4 4" stroke-linecap="round" />
         </svg>
-        <input type="search" id="search-input" class="search-input" placeholder="Keresés kládra, génuszra, újításra..." autocomplete="off" />
-        <div id="search-results" class="search-results hidden"></div>
+        <input type="search" id="search-input" class="search-input" placeholder="Keresés: klád, génusz, újítás, fogalom…" autocomplete="off" aria-label="Keresés kládra, génuszra, újításra vagy fogalomra" aria-controls="search-results" aria-expanded="false" />
+        <div id="search-results" class="search-results hidden" role="listbox" aria-label="Keresési találatok"></div>
       </div>
 
       <div class="topbar-right">
         <div class="mode-switcher" role="group" aria-label="Tanulási mód">
-          <button type="button" class="mode-btn active" data-mode="browse">📖 Böngészés</button>
-          <button type="button" class="mode-btn" data-mode="quiz">🧠 Kikérdezés</button>
+          <button type="button" class="mode-btn active" data-mode="browse" aria-pressed="true" title="Minden adat látható a fán"><span aria-hidden="true">🌿</span><span class="mode-lbl">Böngészés</span></button>
+          <button type="button" class="mode-btn" data-mode="quiz" aria-pressed="false" title="Felidézés a fán: kládnevek / újítások elrejtése, koppintásra felfedés"><span aria-hidden="true">🧠</span><span class="mode-lbl">Felidézés</span></button>
         </div>
 
-        <button type="button" id="open-glossary-btn" class="btn btn-glossary" title="Fogalomtár megnyitása">📖 Fogalomtár</button>
+        <button type="button" id="open-glossary-btn" class="btn btn-glossary" title="Fogalomtár megnyitása (A–Z)"><span aria-hidden="true">📚</span><span class="glossary-lbl">Fogalomtár</span></button>
 
-        <button type="button" id="theme-toggle" class="btn" title="Világos / sötét téma">
+        <button type="button" id="theme-toggle" class="btn" title="Világos / sötét téma" aria-label="Világos / sötét téma váltása">
           <span class="icon-light">☀</span>
           <span class="icon-dark">☾</span>
         </button>
@@ -1969,10 +2277,10 @@ button.pill.genus:focus-visible {
     <!-- KIKÉRDEZÉS MÓD SÁV (CSAK KIKÉRDEZÉS MÓDBAN LÁTSZIK) -->
     <div id="recall-banner" class="recall-banner hidden">
       <div class="recall-banner-info">
-        <span>🧠 <strong>Kikérdezés mód:</strong></span>
+        <span>🧠 <strong>Felidézés mód</strong> – mit rejtsünk el?</span>
         <div class="recall-toggles" role="group" aria-label="Elrejtési beállítások">
-          <button type="button" id="recall-mask-names" class="btn btn-recall-toggle">Kládnevek elrejtése</button>
-          <button type="button" id="recall-mask-innos" class="btn btn-recall-toggle active">Újítások elrejtése</button>
+          <button type="button" id="recall-mask-names" class="btn btn-recall-toggle" aria-pressed="false">Kládnevek elrejtése</button>
+          <button type="button" id="recall-mask-innos" class="btn btn-recall-toggle active" aria-pressed="true">Újítások elrejtése</button>
         </div>
         <span id="recall-progress" class="recall-progress">Felfedve: 0 / 0</span>
       </div>
@@ -1998,13 +2306,16 @@ button.pill.genus:focus-visible {
 
           <div class="tree-actions">
             <div id="variant-wrap" class="variant-group hidden"></div>
-            <button type="button" id="story-mode-btn" class="btn btn-story" title="Evolúciós történet lépésről lépésre">▶ Sztori-mód</button>
-            <button type="button" id="toggle-ticks" class="btn active">Újítások</button>
-            <button type="button" id="toggle-paraphyly" class="btn active">⚠ Parafiletikus</button>
+            <button type="button" id="story-mode-btn" class="btn btn-story" aria-pressed="false" title="Evolúciós történet: a fa csomópontjai sorban, gyökértől a levelekig">▶ Sztori-mód</button>
+            <div class="toggle-group" role="group" aria-label="Megjelenítés a fán">
+              <button type="button" id="toggle-ticks" class="btn active" aria-pressed="true" title="Újítás-címkék megjelenítése az ágakon">+ Újítások</button>
+              <button type="button" id="toggle-paraphyly" class="btn active" aria-pressed="true" title="Parafiletikus csoportok zárójelei a fa jobb szélén">⚠ Parafiletikus</button>
+            </div>
+            <button type="button" id="tree-view-btn" class="btn" aria-pressed="false" title="Váltás ábra és behúzásos lista nézet között">☰ Lista nézet</button>
             <div class="zoom-group" role="group" aria-label="Nagyítás">
-              <button type="button" id="zoom-out" class="btn" title="Kicsinyítés">−</button>
-              <button type="button" id="zoom-fit" class="btn" title="Teljes nézet">Teljes</button>
-              <button type="button" id="zoom-in" class="btn" title="Nagyítás">+</button>
+              <button type="button" id="zoom-out" class="btn" title="Kicsinyítés" aria-label="Kicsinyítés">−</button>
+              <button type="button" id="zoom-fit" class="btn" title="Az egész fa egyben">Teljes fa</button>
+              <button type="button" id="zoom-in" class="btn" title="Nagyítás" aria-label="Nagyítás">+</button>
             </div>
           </div>
         </div>
@@ -2013,17 +2324,23 @@ button.pill.genus:focus-visible {
 
         <div id="svg-wrap" class="svg-wrap">
           <svg id="cladogram-svg" class="cladogram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <button type="button" class="pan-edge pan-left hidden" data-pan="-1" aria-label="Fa mozgatása balra" title="Balra (a gyökér felé)">‹</button>
+          <button type="button" class="pan-edge pan-right hidden" data-pan="1" aria-label="Fa mozgatása jobbra" title="Jobbra (a levelek / leszármazottak felé)">›</button>
+          <button type="button" class="pan-edge pan-up hidden" data-pan-y="-1" aria-label="Fa mozgatása felfelé" title="Fel">˄</button>
+          <button type="button" class="pan-edge pan-down hidden" data-pan-y="1" aria-label="Fa mozgatása lefelé" title="Le">˅</button>
           <div id="svg-tooltip" class="svg-tooltip hidden"></div>
           <div id="touch-node-sheet" class="touch-node-sheet hidden" aria-live="polite"></div>
 
+        </div>
+        <div id="tree-outline" class="tree-outline hidden" aria-label="A kladogram lista nézete"></div>
           <div class="svg-legend">
             <span class="legend-dot"><span class="swatch-line"></span> Recens ág</span>
             <span class="legend-dot"><span class="swatch-line dashed"></span> † Fosszilis</span>
             <span class="legend-dot"><span class="swatch-sister"></span> Testvércsoport</span>
             <span class="legend-dot"><span class="swatch-pill"></span> Újítás</span>
             <span class="legend-dot"><span class="swatch-para"></span> ⚠ Parafiletikus</span>
+            <span class="legend-hint">Húzás: mozgatás · Ctrl/⌘ + görgő vagy +/−: nagyítás · Tab + nyilak: billentyűzet</span>
           </div>
-        </div>
       </section>
 
       <!-- JOBB OLDAL (~36%): MINDIG LÁTHATÓ RÉSZLETEZŐ INSPECTOR -->
@@ -2035,14 +2352,14 @@ button.pill.genus:focus-visible {
     <!-- ALSÓ 4 TISZTA FÜL (EGYSZERRE CSAK 1 LÁTHATÓ) -->
     <section id="sec-lower" class="card-section lower-workspace">
       <div class="lower-tabs-bar" role="tablist" aria-label="Részletes tananyag és gyakorlás">
-        <button type="button" class="lower-tab active" role="tab" aria-selected="true" data-tab="timeline">⏱ Idősík</button>
-        <button type="button" class="lower-tab" role="tab" aria-selected="false" data-tab="relations">📈 Fejlődési sorok &amp; Szimbiózisok</button>
-        <button type="button" class="lower-tab" role="tab" aria-selected="false" data-tab="tables">⚠ Tévhitek &amp; Táblázatok</button>
-        <button type="button" class="lower-tab" role="tab" aria-selected="false" data-tab="quiz">🎯 Gyakorlás &amp; Kvíz</button>
+        <button type="button" id="tabbtn-timeline" class="lower-tab active" role="tab" aria-selected="true" aria-controls="tab-timeline" data-tab="timeline">⏱ Idősík</button>
+        <button type="button" id="tabbtn-relations" class="lower-tab" role="tab" aria-selected="false" aria-controls="tab-relations" data-tab="relations">📈 Fejlődési sorok &amp; Szimbiózisok</button>
+        <button type="button" id="tabbtn-tables" class="lower-tab" role="tab" aria-selected="false" aria-controls="tab-tables" data-tab="tables">⚠ Tévhitek &amp; Táblázatok</button>
+        <button type="button" id="tabbtn-quiz" class="lower-tab" role="tab" aria-selected="false" aria-controls="tab-quiz" data-tab="quiz">🎯 Gyakorlás &amp; Kvíz</button>
       </div>
 
       <!-- TAB 1: IDŐSÍK -->
-      <div id="tab-timeline" class="lower-tab-panel" role="tabpanel">
+      <div id="tab-timeline" class="lower-tab-panel" role="tabpanel" aria-labelledby="tabbtn-timeline">
         <div class="sec-head">
           <div>
             <div class="sec-kicker">Földtörténeti idősík</div>
@@ -2050,7 +2367,7 @@ button.pill.genus:focus-visible {
               <h2 class="sec-title">Melyik kládnál és génusznál mikor jelentek meg az újítások?</h2>
               <button type="button" class="btn btn-guide" data-section-guide="timeline" title="Idősík útmutató">(i) Útmutató</button>
             </div>
-            <p class="sec-sub">Kattints bármelyik korszakra vagy sorra, és a fenti kladogram azonnal kiemeli a hozzá tartozó ágat.</p>
+            <p class="sec-sub">Korszakra kattintva a listában odaugrasz; egy sorra kattintva előnézet nyílik, onnan egy kattintással a fán is kiemelheted az ágat.</p>
           </div>
           <div class="seg-filter">
             <button type="button" class="seg-opt active" data-tl-scope="tree">Ehhez a fához (+ előzmények)</button>
@@ -2061,7 +2378,7 @@ button.pill.genus:focus-visible {
       </div>
 
       <!-- TAB 2: FEJLŐDÉSI SOROK & SZIMBIÓZISOK -->
-      <div id="tab-relations" class="lower-tab-panel hidden" role="tabpanel">
+      <div id="tab-relations" class="lower-tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-relations">
         <div class="sec-head">
           <div>
             <div class="sec-kicker">Anatómia, életciklus &amp; hálózatos kapcsolatok</div>
@@ -2076,7 +2393,7 @@ button.pill.genus:focus-visible {
       </div>
 
       <!-- TAB 3: TÉVHITEK & TÁBLÁZATOK -->
-      <div id="tab-tables" class="lower-tab-panel hidden" role="tabpanel">
+      <div id="tab-tables" class="lower-tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-tables">
         <div class="sec-head">
           <div>
             <div class="sec-kicker">Rendszertani összegzés</div>
@@ -2091,12 +2408,12 @@ button.pill.genus:focus-visible {
       </div>
 
       <!-- TAB 4: GYAKORLÁS & KVÍZ -->
-      <div id="tab-quiz" class="lower-tab-panel hidden" role="tabpanel">
+      <div id="tab-quiz" class="lower-tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-quiz">
         <div class="sec-head">
           <div>
             <div class="sec-kicker">Önellenőrzés</div>
-            <h2 class="sec-title">Vizsgakvíz — Kérdezd ki magad!</h2>
-            <p class="sec-sub">Válaszolj a kérdésekre, majd ugorj egy kattintással a magyarázó csomópontra a kladogramon.</p>
+            <h2 class="sec-title">Vizsgakvíz — feleletválasztós gyakorlás</h2>
+            <p class="sec-sub">Kérdésenként egy próbálkozás; a válasz után magyarázat és ugrás a kladogram csomópontjára. Az eredmény a böngészőben megmarad.</p>
           </div>
           <div id="quiz-score-wrap" class="quiz-score-wrap"></div>
         </div>
@@ -5476,6 +5793,36 @@ window.ATLAS_GLOSSARY = {
     { id: "eudicots", label: "7. Valódi Kétszikűek", color: "var(--c-angio)" }
   ];
 
+  // Áttekintő / határ-levelek → a részletes kladogram, ahol az adott csoport ki van bontva
+  const DETAIL_LINKS = {
+    chlorophyta: "green_land",
+    charophytes_grade: "green_land",
+    bryophytes_summary: "bryophytes",
+    lyco_sum: "pteridophytes",
+    monilo_sum: "pteridophytes",
+    gymno_sum: "gymnosperms",
+    angio_sum: "angio_basal_mono",
+    embryo_in_green: "bryophytes",
+    tracheo_in_bryo: "pteridophytes",
+    sperm_in_pteri: "gymnosperms",
+    angio_bridge: "angio_basal_mono",
+    eudicot_bridge: "eudicots"
+  };
+
+  // Azok a csomópontok, amelyek MAGUK parafiletikus fokozatok (grade). A többi csoporttag
+  // önmagában monofiletikus klád, csak része / érintettje egy parafiletikus csoportnak.
+  const PARA_GRADE_NODE_IDS = new Set(["charophytes_grade", "bryophytes_summary", "prasinophytes", "progymnospermae"]);
+
+  const STORAGE_KEY = "elovsokf1-atlas-v2";
+  function loadStored() {
+    try {
+      return JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}") || {};
+    } catch (e) {
+      return {};
+    }
+  }
+  const STORED = loadStored();
+
   const GEOLOGICAL_ERAS = [
     { id: "protero", label: "Proterozoikum", span: "1,6–1,0 Ga", minMa: 541, maxMa: 1800, weight: 22, bg: "color-mix(in srgb, var(--c-algae) 13%, var(--surface))" },
     { id: "ord_sil", label: "Ordovícium–Szilur", span: "485–419 Ma", minMa: 419, maxMa: 541, weight: 14, bg: "color-mix(in srgb, var(--c-plant) 12%, var(--surface))" },
@@ -5518,8 +5865,52 @@ window.ATLAS_GLOSSARY = {
     jumpReturn: null,
     popoverAnchorEl: null,
     hasUserTappedNode: false,
-    touchSheetDismissed: false
+    touchSheetDismissed: false,
+    treeView: window.innerWidth < 760 ? "list" : "tree",
+    readableScale: 1,
+    layoutCache: null,
+    quizView: "list",
+    quizOnlyOpen: false,
+    quizCardIndex: 0,
+    quizJustAnswered: null
   };
+
+  // Mentett állapot visszatöltése (fa, kiválasztás, fül, kvíz-válaszok)
+  (function restoreState() {
+    if (STORED.treeId && DATA.TREES.some((t) => t.id === STORED.treeId)) state.treeId = STORED.treeId;
+    if (STORED.selectedNodeId) state.selectedNodeId = STORED.selectedNodeId;
+    if (STORED.variantByTree && typeof STORED.variantByTree === "object") Object.assign(state.variantByTree, STORED.variantByTree);
+    if (["timeline", "relations", "tables", "quiz"].includes(STORED.activeTab)) state.activeTab = STORED.activeTab;
+    if (typeof STORED.quizSeed === "number") state.quizSeed = STORED.quizSeed;
+    if (STORED.quizAnswers && typeof STORED.quizAnswers === "object") state.quizAnswers = STORED.quizAnswers;
+    if (STORED.quizView === "card" || STORED.quizView === "list") state.quizView = STORED.quizView;
+    if (STORED.treeView === "tree" || STORED.treeView === "list") {
+      state.treeView = STORED.treeView;
+      state.treeViewUserSet = true;
+    }
+  })();
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          treeId: state.treeId,
+          selectedNodeId: state.selectedNodeId,
+          variantByTree: state.variantByTree,
+          activeTab: state.activeTab,
+          quizSeed: state.quizSeed,
+          quizAnswers: state.quizAnswers,
+          quizView: state.quizView,
+          // Csak a felhasználó kifejezett választását mentjük (mobilon a lista az alapértelmezés)
+          treeView: state.treeViewUserSet ? state.treeView : undefined,
+          theme: document.documentElement.getAttribute("data-theme")
+        })
+      );
+    } catch (e) {
+      /* privát mód / tárhely tiltva – nem kritikus */
+    }
+  }
 
   const els = {
     masterDetail: document.querySelector(".master-detail"),
@@ -5571,7 +5962,11 @@ window.ATLAS_GLOSSARY = {
     contextPopoverTitle: document.getElementById("context-popover-title"),
     contextPopoverBody: document.getElementById("context-popover-body"),
     contextPopoverClose: document.getElementById("context-popover-close"),
-    returnPill: document.getElementById("return-pill")
+    returnPill: document.getElementById("return-pill"),
+    treeOutline: document.getElementById("tree-outline"),
+    treeViewBtn: document.getElementById("tree-view-btn"),
+    zoomGroup: document.querySelector(".zoom-group"),
+    zoomFitBtn: document.getElementById("zoom-fit")
   };
 
   function escapeHtml(str) {
@@ -5581,6 +5976,11 @@ window.ATLAS_GLOSSARY = {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  // Rendezéshez: idézőjelek, † és szóközök nélkül („ANITA” → ANITA)
+  function glossarySortKey(str) {
+    return String(str || "").replace(/^[\s„”"'†(]+/, "").trim();
   }
 
   function resolveTermId(termId) {
@@ -5666,6 +6066,7 @@ window.ATLAS_GLOSSARY = {
     let out = "";
     let lastIndex = 0;
     let m;
+    const linkedIds = new Set();
 
     while ((m = regex.exec(text)) !== null) {
       const start = m.index;
@@ -5688,9 +6089,11 @@ window.ATLAS_GLOSSARY = {
       if (ent.upperOnly && matchedText !== ent.alias.toUpperCase()) continue;
 
       out += escapeHtml(text.slice(lastIndex, start));
-      if (excludeTermId && ent.id === excludeTermId) {
+      if ((excludeTermId && ent.id === excludeTermId) || linkedIds.has(ent.id)) {
+        // Csak az első előfordulás link egy szövegblokkon belül (kevesebb vizuális zaj)
         out += escapeHtml(matchedText);
       } else {
+        linkedIds.add(ent.id);
         out += `<button type="button" class="glossary-term" data-term-id="${escapeHtml(ent.id)}">${escapeHtml(matchedText)}</button>`;
       }
       lastIndex = end;
@@ -5771,8 +6174,29 @@ window.ATLAS_GLOSSARY = {
     return treeObj.paraphylyGroups.filter((pg) => !pg.variantId || pg.variantId === activeVar);
   }
 
-  function isNodeParaphyletic(treeObj, nodeId) {
-    return getActiveParaphylyGroups(treeObj).some((pg) => pg.nodeIds.includes(nodeId));
+  // Megkülönbözteti: a csomópont MAGA parafiletikus fokozat, vagy csak tagja/érintettje egy ilyen csoportnak
+  function getParaphylyInfo(treeObj, nodeId) {
+    const groups = getActiveParaphylyGroups(treeObj).filter((pg) => pg.nodeIds.includes(nodeId));
+    return { isGrade: groups.length > 0 && PARA_GRADE_NODE_IDS.has(nodeId), groups };
+  }
+
+  function paraphylyBadgesHtml(treeObj, nodeId) {
+    const info = getParaphylyInfo(treeObj, nodeId);
+    if (!info.groups.length) return "";
+    if (info.isGrade) {
+      return `<span class="badge badge-para" title="${escapeHtml(info.groups.map((g) => g.label).join(" · "))}">⚠ Parafiletikus fokozat</span>`;
+    }
+    return info.groups
+      .map(
+        (g) =>
+          `<span class="badge badge-para badge-para-member" title="Ez a csomópont önmagában klád, de érintett ebben a parafiletikus csoportban">⚠ Érintett csoport: ${escapeHtml(g.label)}</span>`
+      )
+      .join("");
+  }
+
+  function getTreeLabel(treeId) {
+    const item = TREE_MAP_ORDER.find((t) => t.id === treeId);
+    return item ? item.label : (getTreeObj(treeId) || {}).shortTitle || treeId;
   }
 
   function getTickText(node) {
@@ -5787,6 +6211,7 @@ window.ATLAS_GLOSSARY = {
     const prefix = n.extinct && !n.name.startsWith("†") ? "† " : "";
     let line1 = prefix + n.name;
     let line2 = n.hun || "";
+    let line2IsInno = false;
 
     // Format "Latin (Hungarian, count)" -> Hungarian-first: "Hungarian · Latin (count)"
     const parenMatch = n.name.match(/^([^()]+?)\s*\(([^()]+)\)$/);
@@ -5809,10 +6234,14 @@ window.ATLAS_GLOSSARY = {
       const countMatch = n.hun.match(/\(([^)]*faj[^)]*)\)/i);
       line1 = `${prefix}${hunShort} · ${n.name}${countMatch ? ` (${countMatch[1]})` : ""}`;
       line2 = (n.innovations && n.innovations[0]) || getTickText(n) || "";
+      line2IsInno = !!line2;
     }
 
-    if (!line2) line2 = getTickText(n) || "";
-    return { line1, line2 };
+    if (!line2) {
+      line2 = getTickText(n) || "";
+      line2IsInno = !!line2;
+    }
+    return { line1, line2, line2IsInno };
   }
 
   // Spacious layout engine: stepY=86 and guaranteed >= 140px segment width
@@ -5833,16 +6262,18 @@ window.ATLAS_GLOSSARY = {
     const totalLeaves = countLeaves(root);
     const depthMax = Math.max(1, maxDepth(root));
 
+    // Tömörebb vízszintes lépték → nagyobb, olvashatóbb alapnagyítás
     const padTop = 58;
     const padBottom = 78;
-    const padLeft = 185;
+    const padLeft = 128;
     const stepY = 86;
-    const depthStepX = 205;
+    const depthStepX = 118;
     const extinctOffset = 58;
-    const tipX = padLeft + Math.max(660, depthMax * depthStepX + extinctOffset);
-    const cardW = 392;
+    const tipX = padLeft + Math.max(520, depthMax * depthStepX + extinctOffset);
+    const cardW = 372;
     const hasParaBrackets = state.showParaphyly && getActiveParaphylyGroups(treeObj).length > 0;
-    const padRight = hasParaBrackets ? 225 : 40;
+    // A zárójel-címkék tényleges szélességét a renderelés után mérjük, és ahhoz igazítjuk a vásznat
+    const padRight = hasParaBrackets ? 60 : 40;
 
     function assign(n, parent, depth) {
       const hasChildren = n.children && n.children.length > 0;
@@ -5867,12 +6298,12 @@ window.ATLAS_GLOSSARY = {
 
     assign(root, null, 0);
 
-    // Guarantee minimum 138px horizontal segment length on every branch
+    // Guarantee minimum 112px horizontal segment length on every branch
     nodes.forEach((pos) => {
       if (!pos.parent) return;
       const pPos = nodes.get(pos.parent.id);
-      if (pos.x - pPos.x < 138) {
-        pos.x = pPos.x + 138;
+      if (pos.x - pPos.x < 112) {
+        pos.x = pPos.x + 112;
       }
     });
 
@@ -5894,17 +6325,139 @@ window.ATLAS_GLOSSARY = {
   function updateViewBox() {
     const { x, y, w, h } = state.viewBox;
     els.svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+    if (els.svgWrap) {
+      const b = state.baseBox;
+      const tol = 6;
+      els.svgWrap.querySelectorAll("[data-pan], [data-pan-y]").forEach((btn) => {
+        const dx = Number(btn.getAttribute("data-pan") || 0);
+        const dy = Number(btn.getAttribute("data-pan-y") || 0);
+        const show =
+          (dx < 0 && x > b.x + tol) ||
+          (dx > 0 && x + w < b.x + b.w - tol) ||
+          (dy < 0 && y > b.y + tol) ||
+          (dy > 0 && y + h < b.y + b.h - tol);
+        btn.classList.toggle("hidden", !show);
+      });
+    }
+    if (els.zoomFitBtn) {
+      const full = isViewFull();
+      els.zoomFitBtn.textContent = full ? "Olvasható méret" : "Teljes fa";
+      els.zoomFitBtn.title = full ? "Vissza az olvasható nagyításhoz" : "Az egész fa egyben (kisebb betűkkel)";
+    }
   }
 
+  // Olvasható alapnézet: szélességre illeszt, de nem kicsinyít egy minimális lépték alá
+  // (a fa többi része húzással / nagyítással érhető el; „Teljes fa” = teljes áttekintés).
+  function sizeWrapForLayout() {
+    const W = els.svgWrap.clientWidth || 800;
+    const b = state.baseBox;
+    const minScale = W < 760 ? 0.62 : 0.7;
+    const s = Math.min(1.05, Math.max(W / b.w, minScale));
+    const maxH = Math.max(380, Math.min(window.innerHeight * 0.74, 760));
+    const H = Math.round(Math.max(340, Math.min(b.h * s, maxH)));
+    els.svgWrap.style.height = `${H}px`;
+    state.readableScale = s;
+  }
+
+  function fitReadable(focusId = state.selectedNodeId) {
+    const W = els.svgWrap.clientWidth || 800;
+    const H = els.svgWrap.clientHeight || 560;
+    const s = state.readableScale || 1;
+    const b = state.baseBox;
+    const w = W / s;
+    const h = H / s;
+    state.viewBox = {
+      x: w >= b.w ? (b.w - w) / 2 : 0,
+      y: h >= b.h ? (b.h - h) / 2 : 0,
+      w,
+      h
+    };
+    const layout = state.layoutCache;
+    const rootPos = layout && Array.from(layout.nodes.values()).find((p) => !p.parent);
+    if (w < b.w && layout && rootPos && (!focusId || focusId === rootPos.node.id)) {
+      // Gyökér-nézet: a gyökér és a levélkártyák (nevek) is látsszanak, amennyire csak lehet
+      const cardsRight = Math.max(...Array.from(layout.nodes.values()).filter((p) => p.isLeaf).map((p) => p.x + 10 + layout.cardW));
+      state.viewBox.x = Math.max(0, Math.min(rootPos.x - 40, cardsRight + 14 - w));
+    } else if (focusId) {
+      centerOnNode(focusId, { onlyIfHidden: false, apply: false });
+    }
+    updateViewBox();
+  }
+
+  // Teljes áttekintés: az egész fa egyszerre látszik (kisebb betűkkel)
   function fitCladogram() {
     state.viewBox = { ...state.baseBox };
     updateViewBox();
+  }
+
+  function isViewFull() {
+    const v = state.viewBox;
+    const b = state.baseBox;
+    return v.w >= b.w * 0.98 && v.h >= b.h * 0.98;
+  }
+
+  // A kiválasztott csomópontot a látható tartományba hozza (a nagyítás megtartásával)
+  function centerOnNode(nodeId, opts = {}) {
+    const layout = state.layoutCache;
+    if (!layout || !nodeId) return;
+    const pos = layout.nodes.get(nodeId);
+    if (!pos) return;
+    const v = state.viewBox;
+    const b = state.baseBox;
+    // A levélkártya jobbra nyúlik; a belső címke balra – ehhez igazítjuk a fókuszpontot
+    const focusX = pos.isLeaf ? pos.x + layout.cardW * 0.45 : pos.x - 40;
+    const focusY = pos.y;
+    const marginX = v.w * 0.12;
+    const marginY = v.h * 0.15;
+    const visible =
+      focusX - (pos.isLeaf ? layout.cardW * 0.45 : 90) >= v.x + marginX * 0.3 &&
+      focusX + (pos.isLeaf ? layout.cardW * 0.55 : 40) <= v.x + v.w - marginX * 0.3 &&
+      focusY >= v.y + marginY &&
+      focusY <= v.y + v.h - marginY;
+    if (opts.onlyIfHidden && visible) return;
+    if (v.w < b.w) {
+      v.x = Math.max(Math.min(focusX - v.w * 0.45, b.w - v.w), 0);
+    }
+    if (v.h < b.h) {
+      v.y = Math.max(Math.min(focusY - v.h * 0.5, b.h - v.h), 0);
+    }
+    if (opts.apply !== false) updateViewBox();
+  }
+
+  // Kattintható <div> billentyűzetes aktiválása (Enter / Szóköz)
+  function bindKeyActivate(el) {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+    el.addEventListener("keydown", (ev) => {
+      if (ev.target !== el) return;
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        el.click();
+      }
+    });
+  }
+
+  // SVG-elem billentyűzettel is elérhető gombbá tétele (+ teljes szöveg <title>-ben)
+  function makeActivatable(g, label, titleText) {
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", label);
+    if (titleText) g.appendChild(svgEl("title", {}, titleText));
+    g.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        g.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      }
+    });
   }
 
   function createInfoBadge(termId, cx, cy) {
     const g = svgEl("g", { class: "node-info-btn", "data-info-term": termId });
     g.appendChild(svgEl("circle", { class: "node-info-circle", cx, cy, r: 9.5 }));
     g.appendChild(svgEl("text", { class: "node-info-txt", x: cx, y: cy + 3.5, "text-anchor": "middle" }, "i"));
+    const term = GLOSSARY_TERM_MAP.get(resolveTermId(termId));
+    makeActivatable(g, `Fogalom: ${term ? term.term : termId}`, term ? `Fogalom: ${term.term}` : "Fogalom");
     g.addEventListener("click", (ev) => {
       ev.stopPropagation();
       hideTooltip();
@@ -5936,12 +6489,15 @@ window.ATLAS_GLOSSARY = {
 
     if (treeObj.variants && treeObj.variants.length) {
       els.variantWrap.classList.remove("hidden");
-      els.variantWrap.innerHTML = "";
+      els.variantWrap.innerHTML = `<span class="variant-label" title="Ugyanazon csoportok rokonsága különböző vizsgálatok szerint – váltsd, és figyeld, hol változik a fa és a parafiletikus zárójel">Hipotézis:</span>`;
+      els.variantWrap.setAttribute("role", "group");
+      els.variantWrap.setAttribute("aria-label", "Rokonsági hipotézis választása");
       const activeVar = getActiveVariantId(treeObj);
       treeObj.variants.forEach((v) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "variant-btn" + (v.id === activeVar ? " active" : "");
+        b.setAttribute("aria-pressed", v.id === activeVar ? "true" : "false");
         b.textContent = v.label;
         b.addEventListener("click", () => {
           state.variantByTree[treeObj.id] = v.id;
@@ -5951,6 +6507,7 @@ window.ATLAS_GLOSSARY = {
           state.revealedInnos.clear();
           state.storyActive = false;
           renderAll(true);
+          saveState();
         });
         els.variantWrap.appendChild(b);
       });
@@ -5960,16 +6517,20 @@ window.ATLAS_GLOSSARY = {
     }
 
     const layout = computeLayout(root, treeObj);
-    const idealH = Math.min(680, Math.max(460, Math.round(layout.height * 0.68)));
-    if (window.innerWidth >= 980) {
-      els.svgWrap.style.height = `${idealH}px`;
-    } else {
-      els.svgWrap.style.height = "";
-    }
-
+    state.layoutCache = layout;
     state.baseBox = { x: 0, y: 0, w: layout.width, h: layout.height };
-    if (autoFit) state.viewBox = { ...state.baseBox };
-    updateViewBox();
+    if (els.treeViewBtn) {
+      els.treeViewBtn.textContent = state.treeView === "list" ? "🌳 Ábra nézet" : "☰ Lista nézet";
+      els.treeViewBtn.setAttribute("aria-pressed", state.treeView === "list" ? "true" : "false");
+    }
+    if (els.svgWrap) els.svgWrap.classList.toggle("hidden", state.treeView === "list");
+    if (els.cladogramSection) els.cladogramSection.classList.toggle("is-list-view", state.treeView === "list");
+    if (els.zoomGroup) els.zoomGroup.classList.toggle("hidden", state.treeView === "list");
+    renderTreeOutline();
+    const focusedNodeId =
+      document.activeElement && document.activeElement.closest && document.activeElement.closest("#cladogram-svg")
+        ? document.activeElement.getAttribute("data-node-id")
+        : null;
 
     const selEntry = findNodeEntry(root, state.selectedNodeId) || { node: root, parent: null };
     const isRootSelected = state.selectedNodeId === root.id;
@@ -6021,6 +6582,13 @@ window.ATLAS_GLOSSARY = {
       g.__bgRect = bgRect;
       g.__txtEl = txtEl;
       g.__cx = pillX;
+      g.setAttribute("data-node-id", node.id);
+      g.setAttribute("data-kind", "inno");
+      makeActivatable(
+        g,
+        isMasked ? "Rejtett újítás – felfedés" : `Újítás: ${rawText}`,
+        isMasked ? null : `Újítás: ${(node.innovations || [rawText]).join(" · ")}`
+      );
 
       g.addEventListener("mouseenter", (ev) => {
         if (state.isTouch || isMasked) return;
@@ -6175,7 +6743,8 @@ window.ATLAS_GLOSSARY = {
       const isNodeFocused = isRootSelected || ancestorSet.has(n.id) || descSet.has(n.id) || isSister;
       const isDim = !isNodeFocused;
       const col = nodeColor(n);
-      const isPara = state.showParaphyly && isNodeParaphyletic(treeObj, n.id);
+      // Csak a valódi parafiletikus fokozat kap ⚠ jelet / sárga csíkot; a tagokat a jobb oldali zárójel jelöli
+      const isPara = state.showParaphyly && getParaphylyInfo(treeObj, n.id).isGrade;
 
       if (pos.isLeaf) {
         const cardX = pos.x + 10;
@@ -6226,8 +6795,8 @@ window.ATLAS_GLOSSARY = {
           })
         );
 
-        const { line1, line2 } = getLeafDisplay(n);
-        const maxTitleLen = n.infoTermId ? 43 : 47;
+        const { line1, line2, line2IsInno } = getLeafDisplay(n);
+        const maxTitleLen = Math.floor((cardW - 26 - (n.infoTermId ? 24 : 0)) / 7.5);
         const shortTitle = nameHidden
           ? "??? (koppints)"
           : line1.length > maxTitleLen
@@ -6261,12 +6830,35 @@ window.ATLAS_GLOSSARY = {
           maxSubLen = Math.max(24, Math.floor((timeX - (cardX + 18)) / 6.1));
         }
 
+        const innoHiddenHere = line2IsInno && isInnoMasked(n);
         const shortSub = nameHidden
           ? "Rejtett kládnév · koppints a felfedéshez"
+          : innoHiddenHere
+          ? "Újítás rejtve · idézd fel!"
           : line2.length > maxSubLen
           ? line2.slice(0, maxSubLen - 2) + "…"
           : line2;
         g.appendChild(svgEl("text", { class: "leaf-sub", x: cardX + 14, y: cardY + 41 }, shortSub));
+
+        // Lefúrás: az áttekintő / határ-levél részletes kladogramja
+        const detailTreeId = DETAIL_LINKS[n.id];
+        if (detailTreeId && detailTreeId !== treeObj.id && !nameHidden) {
+          const chipLabel = `Részletes fa: ${getTreeLabel(detailTreeId).split(" ")[0]} →`;
+          const chipW = chipLabel.length * 6.1 + 14;
+          const chipX = cardX + cardW - chipW - (isSister ? 70 : 10);
+          const chip = svgEl("g", { class: "detail-chip", "data-detail-tree": detailTreeId });
+          chip.appendChild(svgEl("rect", { class: "detail-chip-bg", x: chipX, y: cardY - 10, width: chipW, height: 17, rx: 8.5 }));
+          chip.appendChild(
+            svgEl("text", { class: "detail-chip-txt", x: chipX + chipW / 2, y: cardY + 2.2, "text-anchor": "middle" }, chipLabel)
+          );
+          makeActivatable(chip, `Részletes kladogram megnyitása: ${getTreeLabel(detailTreeId)}`, `Megnyitás: ${getTreeLabel(detailTreeId)}`);
+          chip.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            hideTooltip();
+            openTree(detailTreeId);
+          });
+          g.appendChild(chip);
+        }
 
         if (n.infoTermId && !nameHidden) {
           g.appendChild(createInfoBadge(n.infoTermId, cardX + cardW - 16, cardY + 17));
@@ -6299,6 +6891,13 @@ window.ATLAS_GLOSSARY = {
           }
           selectNode(n.id, { fromTreeTap: true });
         });
+        g.setAttribute("data-node-id", n.id);
+        g.setAttribute("data-kind", "node");
+        makeActivatable(
+          g,
+          nameHidden ? "Rejtett klád – felfedés" : `${line1}${isSelected ? " (kiválasztva)" : ""}`,
+          nameHidden ? null : [line1, n.hun, innoHiddenHere ? "" : line2 !== n.hun ? line2 : "", n.timeLabel].filter(Boolean).join(" · ")
+        );
         nodeLayer.appendChild(g);
       } else {
         const nameHidden = isNameMasked(n);
@@ -6383,12 +6982,13 @@ window.ATLAS_GLOSSARY = {
         g.__pillY = pillY;
         g.__extraInfoW = extraInfoW;
 
+        const innoMaskedHere = isInnoMasked(n);
         g.addEventListener("mouseenter", (ev) => {
           if (state.isTouch || nameHidden) return;
           showTooltip(
             ev,
             `<strong>${escapeHtml(n.name)}</strong>${n.hun ? `<div>${escapeHtml(n.hun)}</div>` : ""}${
-              n.innovations && n.innovations.length
+              n.innovations && n.innovations.length && !innoMaskedHere
                 ? `<div style="margin-top:4px;color:var(--inno)">+ ${escapeHtml(n.innovations[0])}</div>`
                 : ""
             }`
@@ -6403,6 +7003,13 @@ window.ATLAS_GLOSSARY = {
           }
           selectNode(n.id, { fromTreeTap: true });
         });
+        g.setAttribute("data-node-id", n.id);
+        g.setAttribute("data-kind", "node");
+        makeActivatable(
+          g,
+          nameHidden ? "Rejtett klád – felfedés" : `${n.name}${isSelected ? " (kiválasztva)" : ""}`,
+          nameHidden ? null : [n.name, n.hun].filter(Boolean).join(" · ")
+        );
         nodeLayer.appendChild(g);
       }
     });
@@ -6420,12 +7027,20 @@ window.ATLAS_GLOSSARY = {
         g.__bgRect.setAttribute("x", String(g.__cx - w / 2));
       }
     });
+    let maxRightEdge = 0;
     paraLayer.querySelectorAll(".para-bracket-group").forEach((g) => {
       if (g.__txt && g.__bg && typeof g.__txt.getComputedTextLength === "function") {
         const w = g.__txt.getComputedTextLength() + 16;
         g.__bg.setAttribute("width", String(w));
+        maxRightEdge = Math.max(maxRightEdge, Number(g.__bg.getAttribute("x")) + w);
+      } else if (g.__bg) {
+        maxRightEdge = Math.max(maxRightEdge, Number(g.__bg.getAttribute("x")) + Number(g.__bg.getAttribute("width")));
       }
     });
+    // A zárójel-címkék ne lógjanak le a vászonról
+    if (maxRightEdge + 24 > state.baseBox.w) {
+      state.baseBox.w = Math.ceil(maxRightEdge + 24);
+    }
     nodeLayer.querySelectorAll(".internal-pill").forEach((g) => {
       if (g.__txtEl && g.__bgRect && typeof g.__txtEl.getComputedTextLength === "function") {
         const extra = g.__extraInfoW || 0;
@@ -6450,13 +7065,130 @@ window.ATLAS_GLOSSARY = {
       }
     });
 
+    if (state.treeView === "tree") {
+      if (autoFit) {
+        sizeWrapForLayout();
+        fitReadable(state.selectedNodeId);
+      } else {
+        updateViewBox();
+      }
+    }
+
+    if (focusedNodeId) {
+      const again = els.svg.querySelector(`[data-node-id="${CSS.escape(focusedNodeId)}"][data-kind="node"]`);
+      if (again) again.focus({ preventScroll: true });
+    }
+
     updateRecallBanner();
+  }
+
+  // ================= LISTA (VÁZLAT) NÉZET – mobilon alapértelmezett, a fa adataiból =================
+  function renderTreeOutline() {
+    if (!els.treeOutline) return;
+    if (state.treeView !== "list") {
+      els.treeOutline.classList.add("hidden");
+      els.treeOutline.innerHTML = "";
+      return;
+    }
+    const treeObj = getTreeObj();
+    const root = getRootNode(treeObj);
+    const quizOn = state.mode === "quiz";
+
+    function item(n) {
+      const nameHidden = quizOn && state.maskNames && !state.revealedNames.has(n.id);
+      const innoHidden = quizOn && state.maskInnovations && !state.revealedInnos.has(n.id);
+      const tick = getTickText(n);
+      const info = getParaphylyInfo(treeObj, n.id);
+      const detailTreeId = DETAIL_LINKS[n.id];
+      const isSel = n.id === state.selectedNodeId;
+      const kids = n.children && n.children.length ? `<ul>${n.children.map(item).join("")}</ul>` : "";
+      return `
+        <li>
+          <div class="outline-row ${isSel ? "selected" : ""}">
+            <button type="button" class="outline-node ${nameHidden ? "masked" : ""}" data-outline-node="${escapeHtml(n.id)}" ${isSel ? 'aria-current="true"' : ""}>
+              <span class="outline-dot" style="background:${nodeColor(n)}"></span>
+              <span class="outline-name">${nameHidden ? "??? (koppints)" : `${n.extinct && !n.name.startsWith("†") ? "† " : ""}${escapeHtml(n.name)}`}</span>
+              ${!nameHidden && n.hun ? `<span class="outline-hun">${escapeHtml(n.hun)}</span>` : ""}
+              ${!nameHidden && n.timeLabel ? `<span class="outline-time">⏱ ${escapeHtml(n.timeLabel)}</span>` : ""}
+              ${!nameHidden && info.isGrade && state.showParaphyly ? `<span class="outline-para">⚠ fokozat</span>` : ""}
+            </button>
+            ${
+              tick && state.showTicks
+                ? `<span class="outline-inno ${innoHidden ? "masked" : ""}">${innoHidden ? "+ ??? (újítás rejtve)" : `+ ${escapeHtml(tick)}`}</span>`
+                : ""
+            }
+            ${
+              detailTreeId && detailTreeId !== treeObj.id && !nameHidden
+                ? `<button type="button" class="outline-detail" data-outline-tree="${escapeHtml(detailTreeId)}">Részletes fa: ${escapeHtml(getTreeLabel(detailTreeId))} →</button>`
+                : ""
+            }
+          </div>
+          ${kids}
+        </li>`;
+    }
+
+    els.treeOutline.innerHTML = `
+      <p class="outline-hint">Lista nézet: a kladogram behúzásos vázlata (balról jobbra = ősi → leszármazott). Koppints egy csoportra a részletekért.</p>
+      <ul class="outline-tree">${item(root)}</ul>`;
+    els.treeOutline.classList.remove("hidden");
+
+    els.treeOutline.querySelectorAll("[data-outline-node]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-outline-node");
+        if (state.mode === "quiz") {
+          if (state.maskNames) state.revealedNames.add(id);
+        }
+        selectNode(id, { fromTreeTap: true });
+      });
+    });
+    els.treeOutline.querySelectorAll(".outline-inno.masked").forEach((el) => {
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+      const reveal = () => {
+        const btn = el.parentElement.querySelector("[data-outline-node]");
+        const id = btn && btn.getAttribute("data-outline-node");
+        if (!id) return;
+        state.revealedInnos.add(id);
+        selectNode(id);
+      };
+      el.addEventListener("click", reveal);
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          reveal();
+        }
+      });
+    });
+    els.treeOutline.querySelectorAll("[data-outline-tree]").forEach((btn) => {
+      btn.addEventListener("click", () => openTree(btn.getAttribute("data-outline-tree")));
+    });
+  }
+
+  // Másik kladogram megnyitása (gyökér kiválasztva)
+  function openTree(treeId) {
+    if (!treeId) return;
+    if (state.selectedNodeId) pushNodeHistory(state.treeId, state.selectedNodeId);
+    state.treeId = treeId;
+    state.selectedNodeId = null;
+    state.recallRevealed = false;
+    state.revealedNames.clear();
+    state.revealedInnos.clear();
+    state.storyActive = false;
+    renderAll(true);
+    saveState();
+    if (els.cladogramSection) els.cladogramSection.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function updateRecallBanner() {
     if (!els.recallBanner) return;
-    if (els.recallMaskNames) els.recallMaskNames.classList.toggle("active", state.maskNames);
-    if (els.recallMaskInnos) els.recallMaskInnos.classList.toggle("active", state.maskInnovations);
+    if (els.recallMaskNames) {
+      els.recallMaskNames.classList.toggle("active", state.maskNames);
+      els.recallMaskNames.setAttribute("aria-pressed", state.maskNames ? "true" : "false");
+    }
+    if (els.recallMaskInnos) {
+      els.recallMaskInnos.classList.toggle("active", state.maskInnovations);
+      els.recallMaskInnos.setAttribute("aria-pressed", state.maskInnovations ? "true" : "false");
+    }
     if (!els.recallProgress) return;
 
     const flat = flattenTree(getRootNode()).map((e) => e.node);
@@ -6641,9 +7373,11 @@ window.ATLAS_GLOSSARY = {
       renderStoryBar();
     }
     renderCladogram(false);
+    if (state.treeView === "tree") centerOnNode(nodeId, { onlyIfHidden: true });
     renderInspector();
     renderTimeline();
     renderTouchNodeSheet();
+    saveState();
   }
 
   function jumpTo(treeId, nodeId, opts = {}) {
@@ -6681,6 +7415,7 @@ window.ATLAS_GLOSSARY = {
     state.touchSheetDismissed = true;
     renderAll(true);
     renderReturnPill();
+    saveState();
     if (els.masterDetail) {
       els.masterDetail.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -6696,31 +7431,43 @@ window.ATLAS_GLOSSARY = {
     const badges = [];
     if (n.timeLabel) badges.push(`<span class="badge badge-time">⏱ ${escapeHtml(n.timeLabel)}${n.era ? ` · ${escapeHtml(n.era)}` : ""}</span>`);
     if (n.extinct) badges.push(`<span class="badge badge-extinct">† Kihalt / fosszilis</span>`);
-    if (isNodeParaphyletic(treeObj, n.id)) badges.push(`<span class="badge badge-para">⚠ Parafiletikus fokozat</span>`);
+    const paraBadges = paraphylyBadgesHtml(treeObj, n.id);
+    if (paraBadges) badges.push(paraBadges);
 
     const infoBtnHtml = n.infoTermId
       ? `<button type="button" class="btn btn-guide" data-insp-info="${escapeHtml(n.infoTermId)}">(i) Fogalomtár</button>`
       : "";
     const historyBackHtml = state.nodeHistory.length
-      ? `<button type="button" id="insp-history-back" class="btn btn-guide" title="Vissza az előző kládhoz">← Előző</button>`
+      ? `<button type="button" id="insp-history-back" class="btn btn-guide" title="Vissza az előzőleg megnézett kládhoz (akár másik fán)">← Vissza (előző klád)</button>`
       : "";
 
+    const detailTreeId = DETAIL_LINKS[n.id];
+    const detailHtml =
+      detailTreeId && detailTreeId !== treeObj.id
+        ? `<button type="button" class="detail-link-card" data-insp-detail="${escapeHtml(detailTreeId)}">
+             <span>Ez a csoport részletesen ki van bontva:</span>
+             <strong>${escapeHtml(getTreeLabel(detailTreeId))} →</strong>
+           </button>`
+        : "";
+
+    const isRootNode = !entry.parent;
     const parentHtml = entry.parent
       ? `<button type="button" class="rel-btn" data-node="${escapeHtml(entry.parent.id)}">${escapeHtml(entry.parent.name)}</button>`
-      : `<span>Gyökér (ezen a nézeten belül)</span>`;
+      : `<span>— (ez a nézet gyökere)</span>`;
 
     const sisterHtml = siblings.length
       ? siblings.map((s) => `<button type="button" class="rel-btn" data-node="${escapeHtml(s.id)}">${escapeHtml(s.name)}</button>`).join(", ")
-      : `<span>— (gyökér)</span>`;
+      : `<span>— (a gyökérnek ezen a nézeten nincs testvére)</span>`;
 
     const childHtml =
       n.children && n.children.length
         ? n.children.map((c) => `<button type="button" class="rel-btn" data-node="${escapeHtml(c.id)}">${escapeHtml(c.name)}</button>`).join(", ")
         : `<span>Végág (nincs további alágazás ebben a nézetben)</span>`;
 
-    const quickTakeHtml = n.quickTake
-      ? `<div class="insp-quick-take">${formatRichText(n.quickTake)}</div>`
-      : "";
+    // Sztori-módban a sáv már felolvassa ugyanezt – ne ismételjük meg szó szerint
+    const quickTakeShownInStory = state.storyActive && n.quickTake && getStoryNarration(n) === n.quickTake;
+    const quickTakeHtml =
+      n.quickTake && !quickTakeShownInStory ? `<div class="insp-quick-take">${formatRichText(n.quickTake)}</div>` : "";
 
     const innoHtml =
       n.innovations && n.innovations.length
@@ -6783,15 +7530,27 @@ window.ATLAS_GLOSSARY = {
       </div>
 
       <div class="sec-body">
-        <div class="rel-grid">
-          <div class="rel-box">
-            <div class="rel-box-label">⬆ Közvetlen ős</div>
-            <div>${isNameHidden ? "<span>???</span>" : parentHtml}</div>
-          </div>
-          <div class="rel-box sister-box">
-            <div class="rel-box-label">⑂ Testvércsoport</div>
-            <div>${isNameHidden ? "<span>???</span>" : sisterHtml}</div>
-          </div>
+        ${isNameHidden ? "" : detailHtml}
+        <div class="rel-grid ${isRootNode ? "rel-grid-root" : ""}">
+          ${
+            isRootNode
+              ? `<div class="rel-box">
+                   <div class="rel-box-label">⬆ Ős / ⑂ Testvér</div>
+                   <div><span>${
+                     treeObj.id === TREE_MAP_ORDER[0].id
+                       ? "Ez az áttekintő fa gyökere – a többi kladogram ennek egy-egy ágát bontja ki."
+                       : "Ez a nézet gyökere – őse és testvércsoportja a megelőző / áttekintő (1.) kladogramon látszik."
+                   }</span></div>
+                 </div>`
+              : `<div class="rel-box">
+                   <div class="rel-box-label">⬆ Közvetlen ős</div>
+                   <div>${isNameHidden ? "<span>???</span>" : parentHtml}</div>
+                 </div>
+                 <div class="rel-box sister-box">
+                   <div class="rel-box-label">⑂ Testvércsoport</div>
+                   <div>${isNameHidden ? "<span>???</span>" : sisterHtml}</div>
+                 </div>`
+          }
           <div class="rel-box">
             <div class="rel-box-label">⬇ Alágai</div>
             <div>${isNameHidden ? "<span>???</span>" : childHtml}</div>
@@ -6822,6 +7581,9 @@ window.ATLAS_GLOSSARY = {
         ev.stopPropagation();
         openGenusPopover(btn.getAttribute("data-genus"), n, btn);
       });
+    });
+    els.inspector.querySelectorAll("[data-insp-detail]").forEach((btn) => {
+      btn.addEventListener("click", () => openTree(btn.getAttribute("data-insp-detail")));
     });
     const inspBackBtn = els.inspector.querySelector("#insp-history-back");
     if (inspBackBtn) {
@@ -6858,8 +7620,12 @@ window.ATLAS_GLOSSARY = {
     const directSet = new Set();
     const precursorSet = new Set();
 
+    // Az áttekintő (gyökér) fa a teljes idősíkot lefedi → minden mérföldkő „közvetlen”
+    const isOverviewTree = !!(TREE_MAP_ORDER.find((t) => t.id === state.treeId) || {}).isRoot;
+    const innosHidden = state.mode === "quiz" && state.maskInnovations;
+
     allMilestones.forEach((m) => {
-      if (m.treeId === state.treeId || treeNodeIds.has(m.nodeId)) {
+      if (isOverviewTree || m.treeId === state.treeId || treeNodeIds.has(m.nodeId)) {
         directSet.add(m.id);
       } else {
         const mIdx = treeOrder.indexOf(m.treeId);
@@ -6934,7 +7700,7 @@ window.ATLAS_GLOSSARY = {
           .map((m) => {
             const isPrecursor = state.timelineScope === "tree" && !directSet.has(m.id);
             return `
-          <div id="tl-item-${escapeHtml(m.id)}" class="tl-row ${m.id === closestId ? "active" : ""} ${isPrecursor ? "precursor" : ""}" data-tl-t="${escapeHtml(m.treeId)}" data-tl-n="${escapeHtml(m.nodeId)}">
+          <div id="tl-item-${escapeHtml(m.id)}" class="tl-row ${m.id === closestId ? "active" : ""} ${isPrecursor ? "precursor" : ""}" data-tl-t="${escapeHtml(m.treeId)}" data-tl-n="${escapeHtml(m.nodeId)}" role="button" tabindex="0" aria-label="${escapeHtml(`${m.timeLabel}: ${m.title} – előnézet megnyitása`)}">
             <div>
               <div class="tl-time">${escapeHtml(m.timeLabel)}</div>
               <div class="tl-era">${escapeHtml(m.era)}${isPrecursor ? " · Előzmény" : ""}</div>
@@ -6946,9 +7712,10 @@ window.ATLAS_GLOSSARY = {
             </div>
             <div>
               <div class="block-label">Bejövő újítások</div>
-              <div class="pill-wrap">
+              <div class="pill-wrap ${innosHidden ? "recall-hidden" : ""}" ${innosHidden ? 'title="Felidézés mód: az újítások rejtve – kattints a felfedéshez"' : ""}>
                 ${m.innovations.map((i) => `<span class="pill inno">+ ${formatRichText(i)}</span>`).join("")}
               </div>
+              <div class="tl-row-cta">Előnézet &amp; ugrás a fára →</div>
             </div>
           </div>
         `;
@@ -6957,7 +7724,16 @@ window.ATLAS_GLOSSARY = {
       </div>
     `;
 
+    els.timelineBody.querySelectorAll(".pill-wrap.recall-hidden").forEach((wrap) => {
+      wrap.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        wrap.classList.remove("recall-hidden");
+        wrap.removeAttribute("title");
+      });
+    });
+
     els.timelineBody.querySelectorAll("[data-tl-t]").forEach((row) => {
+      bindKeyActivate(row);
       row.addEventListener("click", (ev) => {
         if (ev.target.closest(".glossary-term")) return;
         ev.stopPropagation();
@@ -6997,6 +7773,7 @@ window.ATLAS_GLOSSARY = {
                 <div style="font-weight:700;font-size:13px;">${escapeHtml(s.title)}</div>
                 <div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;">${formatRichText(s.desc)}</div>
               </div>
+              <span class="jump-hint" aria-hidden="true">→ fán</span>
             </div>
           `
             )
@@ -7014,6 +7791,7 @@ window.ATLAS_GLOSSARY = {
           ${escapeHtml(s.donor)} <span style="color:var(--inno);">+</span> ${escapeHtml(s.recipient)} <span style="color:var(--accent);">⟹ ${escapeHtml(s.result)}</span>
         </div>
         <div style="font-size:12.5px;color:var(--ink-muted);">${formatRichText(s.detail)}</div>
+        <div class="tl-row-cta">Előnézet &amp; ugrás a fára →</div>
       </div>
     `
     ).join("");
@@ -7028,6 +7806,7 @@ window.ATLAS_GLOSSARY = {
     `;
 
     els.relationsBody.querySelectorAll("[data-jump-t]").forEach((el) => {
+      bindKeyActivate(el);
       el.addEventListener("click", (ev) => {
         if (ev.target.closest(".glossary-term")) return;
         ev.stopPropagation();
@@ -7060,7 +7839,7 @@ window.ATLAS_GLOSSARY = {
 
     const tablesHtml = DATA.MATRICES.map(
       (m) => `
-      <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:16px;">${escapeHtml(m.title)}</h3>
+      <h3 class="tables-h3">${escapeHtml(m.title)}</h3>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr>${m.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
@@ -7072,11 +7851,63 @@ window.ATLAS_GLOSSARY = {
     `
     ).join("");
 
+    // Index: az összes fán jelölt parafiletikus csoport egy helyen (a fák zárójelei alapján)
+    const paraIndexHtml = TREE_MAP_ORDER.map((t) => {
+      const treeObj = getTreeObj(t.id);
+      const groups = treeObj.paraphylyGroups || [];
+      if (!groups.length) return "";
+      return groups
+        .map((pg) => {
+          const variant = pg.variantId && treeObj.variants ? treeObj.variants.find((v) => v.id === pg.variantId) : null;
+          return `
+            <li class="para-index-item">
+              <div>
+                <strong>${escapeHtml(pg.label)}</strong>
+                <div class="para-index-meta">${escapeHtml(t.label)}${variant ? ` · ${escapeHtml(variant.label)}` : ""}</div>
+              </div>
+              <button type="button" class="rel-btn" data-jump-t="${escapeHtml(t.id)}" data-jump-n="${escapeHtml(pg.nodeIds[0])}">Mutasd a kladogramon ↑</button>
+            </li>`;
+        })
+        .join("");
+    }).join("");
+
+    // Index: minden fogalomtári „Vizsgabuktató” egy listában
+    const termTraps = (GLOSSARY.TERMS || [])
+      .filter((t) => t.examTrap)
+      .slice()
+      .sort((a, b) => glossarySortKey(a.term).localeCompare(glossarySortKey(b.term), "hu"));
+    const termTrapHtml = termTraps
+      .map(
+        (t) => `
+        <li class="term-trap-item">
+          <button type="button" class="term-trap-title" data-open-term="${escapeHtml(t.id)}">${escapeHtml(t.term)}</button>
+          <div class="term-trap-text">${formatRichText(t.examTrap, t.id)}</div>
+        </li>`
+      )
+      .join("");
+
     els.tablesBody.innerHTML = `
-      <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:16px;">Vizsgacsapdák: Régi osztályozás vs. Modern klád</h3>
+      <h3 class="tables-h3">Vizsgacsapdák: Régi osztályozás vs. Modern klád</h3>
       <div class="trap-list">${trapsHtml}</div>
       ${tablesHtml}
+      <h3 class="tables-h3">Parafiletikus csoportok az összes kladogramon (${TREE_MAP_ORDER.reduce(
+        (s, t) => s + (getTreeObj(t.id).paraphylyGroups || []).length,
+        0
+      )})</h3>
+      <p class="tables-sub">A fákon jobb oldali szaggatott ⚠ zárójellel jelölt csoportok listája – kattints, és a fa kiemeli.</p>
+      <ul class="para-index">${paraIndexHtml}</ul>
+      <details class="term-trap-details">
+        <summary>Minden fogalomtári vizsgabuktató (${termTraps.length}) – lenyitható ismétlőlista</summary>
+        <ul class="term-trap-list">${termTrapHtml}</ul>
+      </details>
     `;
+
+    els.tablesBody.querySelectorAll("[data-open-term]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openGlossaryTerm(btn.getAttribute("data-open-term"), { resetHistory: true });
+      });
+    });
 
     els.tablesBody.querySelectorAll("[data-jump-t]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
@@ -7136,68 +7967,77 @@ window.ATLAS_GLOSSARY = {
       const flat = flattenTree(root).map((e) => e.node);
       const topicLabel = treeTitleMap.get(tree.id) || tree.shortTitle;
 
-      // 1) Innovation -> Clade recall
-      const innoCandidates = flat.filter((n) => n.innovations && n.innovations.length && n.name);
-      const chosenInno = shuffleWithRng(innoCandidates, rng).slice(0, 2);
-      chosenInno.forEach((target, i) => {
+      // Ős vagy leszármazott nem lehet „rossz” válasz (pl. Amborella → Angiospermae is igaz lenne)
+      const relatedIds = (target) => {
+        const set = getAncestorIds(root, target.id);
+        getDescendantIds(target, set);
+        return set;
+      };
+      const pickDistractors = (target, extraFilter = () => true) => {
+        const related = relatedIds(target);
+        const names = [];
+        shuffleWithRng(flat, rng).forEach((n) => {
+          if (names.length >= 3) return;
+          if (related.has(n.id) || n.name === target.name || names.includes(n.name) || !extraFilter(n)) return;
+          names.push(n.name);
+        });
+        return names;
+      };
+
+      // 1) Újítás → klád felidézés (legfeljebb 2 kérdés fánként; ha egy jelöltnél nincs elég
+      //    egyértelmű rossz válasz, a következő jelöltet próbáljuk)
+      const innoCandidates = shuffleWithRng(
+        flat.filter((n) => n.innovations && n.innovations.length && n.name),
+        rng
+      );
+      let innoMade = 0;
+      for (const target of innoCandidates) {
+        if (innoMade >= 2) break;
         const inno = target.innovations[0];
-        const distractors = shuffleWithRng(
-          flat.filter((n) => n.id !== target.id && n.name !== target.name && !(n.innovations || []).includes(inno)),
-          rng
-        )
-          .slice(0, 3)
-          .map((n) => n.name);
+        const distractors = pickDistractors(target, (n) => !(n.innovations || []).includes(inno));
+        if (distractors.length < 3) continue;
+        const rawOpts = shuffleWithRng([target.name, ...distractors], rng);
+        bank.push({
+          id: `auto_inno_${tree.id}_${innoMade}`,
+          source: "auto",
+          treeId: tree.id,
+          topicLabel,
+          nodeId: target.id,
+          q: `Melyik kládra / csoportra jellemző ez az újítás (${tree.shortTitle}): „${inno}”?`,
+          options: rawOpts,
+          answer: rawOpts.indexOf(target.name),
+          explain:
+            target.quickTake ||
+            (target.synapomorphies && target.synapomorphies[0]) ||
+            `${target.name}: ${inno}.`
+        });
+        innoMade += 1;
+      }
 
-        if (distractors.length === 3) {
-          const rawOpts = shuffleWithRng([target.name, ...distractors], rng);
-          bank.push({
-            id: `auto_inno_${tree.id}_${i}`,
-            source: "auto",
-            treeId: tree.id,
-            topicLabel,
-            nodeId: target.id,
-            q: `Melyik kládra / csoportra jellemző ez az újítás (${tree.shortTitle}): „${inno}”?`,
-            options: rawOpts,
-            answer: rawOpts.indexOf(target.name),
-            explain:
-              target.quickTake ||
-              (target.synapomorphies && target.synapomorphies[0]) ||
-              `${target.name}: ${inno}.`
-          });
-        }
-      });
-
-      // 2) Genus -> Clade recall (only if genus is unique to target within the tree)
-      const genusCandidates = flat.filter((n) => {
-        if (!n.genera || !n.genera.length) return false;
-        return n.genera.some((g) => flat.filter((other) => (other.genera || []).includes(g)).length === 1);
-      });
-      const chosenGenusNode = shuffleWithRng(genusCandidates, rng)[0];
-      if (chosenGenusNode) {
-        const uniqueGenus = chosenGenusNode.genera.find(
-          (g) => flat.filter((other) => (other.genera || []).includes(g)).length === 1
-        );
-        const distractors = shuffleWithRng(
-          flat.filter((n) => n.id !== chosenGenusNode.id && n.name !== chosenGenusNode.name),
-          rng
-        )
-          .slice(0, 3)
-          .map((n) => n.name);
-        if (uniqueGenus && distractors.length === 3) {
-          const rawOpts = shuffleWithRng([chosenGenusNode.name, ...distractors], rng);
-          const role = (chosenGenusNode.genusRoles && chosenGenusNode.genusRoles[uniqueGenus]) || "";
-          bank.push({
-            id: `auto_gen_${tree.id}`,
-            source: "auto",
-            treeId: tree.id,
-            topicLabel,
-            nodeId: chosenGenusNode.id,
-            q: `Melyik ághoz / kládhoz tartozik a ${uniqueGenus} génusz?`,
-            options: rawOpts,
-            answer: rawOpts.indexOf(chosenGenusNode.name),
-            explain: `${uniqueGenus} → ${chosenGenusNode.name}${role ? ` (${role})` : ""}.`
-          });
-        }
+      // 2) Génusz → klád felidézés (csak ha a génusz egyedi a fán belül)
+      const isUniqueGenus = (g) => flat.filter((other) => (other.genera || []).includes(g)).length === 1;
+      const genusCandidates = shuffleWithRng(
+        flat.filter((n) => n.genera && n.genera.length && n.genera.some(isUniqueGenus)),
+        rng
+      );
+      for (const node of genusCandidates) {
+        const uniqueGenus = node.genera.find(isUniqueGenus);
+        const distractors = pickDistractors(node);
+        if (!uniqueGenus || distractors.length < 3) continue;
+        const rawOpts = shuffleWithRng([node.name, ...distractors], rng);
+        const role = (node.genusRoles && node.genusRoles[uniqueGenus]) || "";
+        bank.push({
+          id: `auto_gen_${tree.id}`,
+          source: "auto",
+          treeId: tree.id,
+          topicLabel,
+          nodeId: node.id,
+          q: `Melyik ághoz / kládhoz tartozik a ${uniqueGenus} génusz?`,
+          options: rawOpts,
+          answer: rawOpts.indexOf(node.name),
+          explain: `${uniqueGenus} → ${node.name}${role ? ` (${role})` : ""}.`
+        });
+        break;
       }
     });
 
@@ -7207,16 +8047,20 @@ window.ATLAS_GLOSSARY = {
   let QUIZ_BANK = buildQuizBank();
 
   function renderQuiz() {
-    const filtered =
+    const byTopic =
       state.quizTopicFilter === "all"
         ? QUIZ_BANK
         : QUIZ_BANK.filter((q) => q.treeId === state.quizTopicFilter);
 
-    const total = filtered.length;
+    const isWrongOrOpen = (q) => state.quizAnswers[q.id] === undefined || state.quizAnswers[q.id] !== q.answer;
+    const filtered = state.quizOnlyOpen
+      ? byTopic.filter((q) => isWrongOrOpen(q) || q.id === state.quizJustAnswered)
+      : byTopic;
+
+    const total = byTopic.length;
     let answered = 0;
     let correct = 0;
-
-    filtered.forEach((q) => {
+    byTopic.forEach((q) => {
       const ans = state.quizAnswers[q.id];
       if (ans !== undefined) {
         answered += 1;
@@ -7234,45 +8078,64 @@ window.ATLAS_GLOSSARY = {
       }
     });
 
-    const topicCounts = new Map();
-    QUIZ_BANK.forEach((q) => topicCounts.set(q.treeId, (topicCounts.get(q.treeId) || 0) + 1));
+    const topicStats = new Map();
+    QUIZ_BANK.forEach((q) => {
+      const st = topicStats.get(q.treeId) || { total: 0, correct: 0 };
+      st.total += 1;
+      if (state.quizAnswers[q.id] === q.answer) st.correct += 1;
+      topicStats.set(q.treeId, st);
+    });
 
     const filterHtml = `
+      <div class="quiz-recall-link">
+        <span>💡 A fán is gyakorolhatsz: a <strong>🧠 Felidézés</strong> mód elrejti a kládneveket / újításokat a kladogramon.</span>
+        <button type="button" class="btn btn-story" data-qz-recall>🧠 Felidézés a fán ↑</button>
+      </div>
       <div class="quiz-filter-bar" role="group" aria-label="Kvíz témakör szűrő">
-        <button type="button" class="quiz-filter-pill ${state.quizTopicFilter === "all" ? "active" : ""}" data-qz-topic="all">
-          Minden témakör (${QUIZ_BANK.length})
+        <button type="button" class="quiz-filter-pill ${state.quizTopicFilter === "all" ? "active" : ""}" data-qz-topic="all" aria-pressed="${state.quizTopicFilter === "all"}">
+          Minden témakör (${allCorrect}/${QUIZ_BANK.length} ✔)
         </button>
         ${TREE_MAP_ORDER.map((t) => {
-          const cnt = topicCounts.get(t.id) || 0;
-          if (!cnt) return "";
-          return `<button type="button" class="quiz-filter-pill ${state.quizTopicFilter === t.id ? "active" : ""}" data-qz-topic="${escapeHtml(t.id)}">${escapeHtml(t.label)} (${cnt})</button>`;
+          const st = topicStats.get(t.id);
+          if (!st) return "";
+          return `<button type="button" class="quiz-filter-pill ${state.quizTopicFilter === t.id ? "active" : ""}" data-qz-topic="${escapeHtml(t.id)}" aria-pressed="${state.quizTopicFilter === t.id}">${escapeHtml(t.label)} (${st.correct}/${st.total} ✔)</button>`;
         }).join("")}
+      </div>
+      <div class="quiz-view-bar">
+        <div class="seg-filter" role="group" aria-label="Kvíz nézet">
+          <button type="button" class="seg-opt ${state.quizView === "list" ? "active" : ""}" data-qz-view="list" aria-pressed="${state.quizView === "list"}">☰ Összes egyben</button>
+          <button type="button" class="seg-opt ${state.quizView === "card" ? "active" : ""}" data-qz-view="card" aria-pressed="${state.quizView === "card"}">🃏 Egyenként</button>
+        </div>
+        <label class="quiz-only-open">
+          <input type="checkbox" data-qz-only-open ${state.quizOnlyOpen ? "checked" : ""} />
+          Csak a megválaszolatlan &amp; hibás kérdések
+        </label>
       </div>
     `;
 
-    const quizHtml = filtered
-      .map((q, idx) => {
-        const ans = state.quizAnswers[q.id];
-        return `
-        <div class="quiz-box">
+    function questionHtml(q, idx) {
+      const ans = state.quizAnswers[q.id];
+      const locked = ans !== undefined;
+      return `
+        <div class="quiz-box ${locked ? (ans === q.answer ? "is-correct" : "is-wrong") : ""}">
           <div class="quiz-q-meta">
             <span class="quiz-topic-tag">${escapeHtml(q.topicLabel)}</span>
             <span class="quiz-topic-tag">${q.source === "core" ? "Vizsgakérdés" : "Automatikus felidézés"}</span>
           </div>
-          <div style="font-weight:700;font-size:13.5px;">${idx + 1}. ${escapeHtml(q.q)}</div>
+          <div class="quiz-q-text">${idx + 1}. ${escapeHtml(q.q)}</div>
           ${q.options
             .map((opt, oi) => {
               let cls = "quiz-opt";
-              if (ans !== undefined) {
+              if (locked) {
                 if (oi === q.answer) cls += " ok";
                 else if (oi === ans) cls += " bad";
               }
-              return `<button type="button" class="${cls}" data-qid="${escapeHtml(q.id)}" data-oi="${oi}">${escapeHtml(opt)}</button>`;
+              return `<button type="button" class="${cls}" data-qid="${escapeHtml(q.id)}" data-oi="${oi}" ${locked ? "disabled" : ""}>${escapeHtml(opt)}</button>`;
             })
             .join("")}
           ${
-            ans !== undefined
-              ? `<div style="font-size:12.5px;margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--border);">
+            locked
+              ? `<div class="quiz-explain" role="status">
                    <strong>${ans === q.answer ? "✔ Helyes!" : "✗ Nem ez az!"}</strong> ${formatRichText(q.explain)}
                    <div style="margin-top:5px;"><button type="button" class="rel-btn" data-qz-t="${escapeHtml(q.treeId)}" data-qz-n="${escapeHtml(q.nodeId)}">Mutasd a kladogramon ↑</button></div>
                  </div>`
@@ -7280,29 +8143,95 @@ window.ATLAS_GLOSSARY = {
           }
         </div>
       `;
-      })
-      .join("");
+    }
+
+    let quizHtml = "";
+    if (!filtered.length) {
+      quizHtml = `<div class="quiz-empty">${
+        state.quizOnlyOpen ? "🎉 Ebben a témakörben minden kérdésre helyesen válaszoltál." : "Ebben a témakörben nincs kérdés."
+      }</div>`;
+    } else if (state.quizView === "card") {
+      const idx = Math.max(0, Math.min(filtered.length - 1, state.quizCardIndex));
+      state.quizCardIndex = idx;
+      quizHtml = `
+        <div class="quiz-card-wrap">
+          ${questionHtml(filtered[idx], idx)}
+          <div class="quiz-card-nav">
+            <button type="button" class="btn" data-qz-card="-1" ${idx === 0 ? "disabled" : ""}>◀ Előző</button>
+            <span class="quiz-card-count">${idx + 1} / ${filtered.length}</span>
+            <button type="button" class="btn active" data-qz-card="1" ${idx === filtered.length - 1 ? "disabled" : ""}>Következő ▶</button>
+          </div>
+        </div>`;
+    } else {
+      quizHtml = `<div class="quiz-grid">${filtered.map(questionHtml).join("")}</div>`;
+    }
 
     const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
     els.quizScoreWrap.innerHTML = `
       <span>Pontszám: <strong>${correct} / ${total}</strong>${answered > 0 ? ` (${answered} válasz · ${pct}%)` : ""}${
       state.quizTopicFilter !== "all" && allAnswered > 0 ? ` · Összesen: ${allCorrect}/${QUIZ_BANK.length}` : ""
     }</span>
-      <button type="button" id="quiz-reshuffle-btn" class="btn">🔄 Új kérdéssor</button>
-      ${allAnswered > 0 ? `<button type="button" id="quiz-reset-btn" class="btn">Újrakezdés</button>` : ""}
+      <button type="button" id="quiz-reshuffle-btn" class="btn" title="Új, véletlenszerű automatikus kérdések (a válaszok törlődnek)">🔄 Új kérdéssor</button>
+      ${allAnswered > 0 ? `<button type="button" id="quiz-reset-btn" class="btn" title="Minden válasz törlése">Újrakezdés</button>` : ""}
     `;
-    els.quizBody.innerHTML = `${filterHtml}<div class="quiz-grid">${quizHtml}</div>`;
+    els.quizBody.innerHTML = `${filterHtml}${quizHtml}`;
 
     els.quizBody.querySelectorAll("[data-qz-topic]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.quizTopicFilter = btn.getAttribute("data-qz-topic");
+        state.quizJustAnswered = null;
+        state.quizCardIndex = 0;
         renderQuiz();
       });
     });
 
+    els.quizBody.querySelectorAll("[data-qz-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.quizView = btn.getAttribute("data-qz-view");
+        saveState();
+        renderQuiz();
+      });
+    });
+
+    const onlyOpen = els.quizBody.querySelector("[data-qz-only-open]");
+    if (onlyOpen) {
+      onlyOpen.addEventListener("change", () => {
+        state.quizOnlyOpen = onlyOpen.checked;
+        state.quizJustAnswered = null;
+        state.quizCardIndex = 0;
+        renderQuiz();
+      });
+    }
+
+    els.quizBody.querySelectorAll("[data-qz-card]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dir = Number(btn.getAttribute("data-qz-card"));
+        const jq = state.quizJustAnswered && QUIZ_BANK.find((q) => q.id === state.quizJustAnswered);
+        // „Csak hibás” szűrőnél a helyesen megválaszolt kártya kiesik a listából → a következő a helyére lép
+        const currentDropsOut = state.quizOnlyOpen && jq && state.quizAnswers[jq.id] === jq.answer;
+        if (!(dir > 0 && currentDropsOut)) state.quizCardIndex += dir;
+        state.quizJustAnswered = null;
+        renderQuiz();
+      });
+    });
+
+    const recallBtn = els.quizBody.querySelector("[data-qz-recall]");
+    if (recallBtn) {
+      recallBtn.addEventListener("click", () => {
+        setMode("quiz");
+        if (els.cladogramSection) els.cladogramSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    // Egy kérdésre csak egyszer lehet válaszolni (a pontszám így nem „javítható” utólag)
     els.quizBody.querySelectorAll(".quiz-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.quizAnswers[btn.getAttribute("data-qid")] = Number(btn.getAttribute("data-oi"));
+        const qid = btn.getAttribute("data-qid");
+        if (state.quizAnswers[qid] !== undefined) return;
+        state.quizAnswers[qid] = Number(btn.getAttribute("data-oi"));
+        // „Csak hibás” szűrőnél a frissen megválaszolt kérdés látható marad a magyarázattal
+        state.quizJustAnswered = qid;
+        saveState();
         renderQuiz();
       });
     });
@@ -7326,7 +8255,9 @@ window.ATLAS_GLOSSARY = {
       reshuffleBtn.addEventListener("click", () => {
         state.quizSeed += 1;
         state.quizAnswers = {};
+        state.quizCardIndex = 0;
         QUIZ_BANK = buildQuizBank();
+        saveState();
         renderQuiz();
       });
     }
@@ -7335,6 +8266,8 @@ window.ATLAS_GLOSSARY = {
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         state.quizAnswers = {};
+        state.quizCardIndex = 0;
+        saveState();
         renderQuiz();
       });
     }
@@ -7346,7 +8279,7 @@ window.ATLAS_GLOSSARY = {
 
     els.treeMapBar.innerHTML = `
       <div class="tree-map-root-wrap">
-        <button type="button" class="tree-map-node root-node ${rootItem.id === state.treeId ? "active" : ""}" data-tree-id="${rootItem.id}">
+        <button type="button" class="tree-map-node root-node ${rootItem.id === state.treeId ? "active" : ""}" data-tree-id="${rootItem.id}" ${rootItem.id === state.treeId ? 'aria-current="page"' : ""}>
           <span class="tree-map-dot" style="background:${rootItem.color};"></span>
           <span>${escapeHtml(rootItem.label)}</span>
         </button>
@@ -7357,7 +8290,7 @@ window.ATLAS_GLOSSARY = {
           .map(
             (item, idx) => `
           ${idx > 0 ? `<span class="tree-map-step-arrow" aria-hidden="true">›</span>` : ""}
-          <button type="button" class="tree-map-node ${item.id === state.treeId ? "active" : ""}" data-tree-id="${item.id}">
+          <button type="button" class="tree-map-node ${item.id === state.treeId ? "active" : ""}" data-tree-id="${item.id}" ${item.id === state.treeId ? 'aria-current="page"' : ""}>
             <span class="tree-map-dot" style="background:${item.color};"></span>
             <span>${escapeHtml(item.label)}</span>
           </button>
@@ -7376,8 +8309,29 @@ window.ATLAS_GLOSSARY = {
         state.revealedInnos.clear();
         state.storyActive = false;
         renderAll(true);
+        saveState();
       });
     });
+
+    const activeBtn = els.treeMapBar.querySelector(".tree-map-node.active");
+    if (activeBtn && els.treeMapBar.scrollWidth > els.treeMapBar.clientWidth) {
+      const barRect = els.treeMapBar.getBoundingClientRect();
+      const r = activeBtn.getBoundingClientRect();
+      if (r.left < barRect.left || r.right > barRect.right) {
+        els.treeMapBar.scrollLeft += r.left - barRect.left - 24;
+      }
+    }
+    updateTreeMapFades();
+  }
+
+  // Görgethető fa-térkép: halvány szélek jelzik, hogy oldalra van még tartalom
+  function updateTreeMapFades() {
+    const bar = els.treeMapBar;
+    if (!bar) return;
+    const canLeft = bar.scrollLeft > 4;
+    const canRight = bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4;
+    bar.classList.toggle("fade-left", canLeft);
+    bar.classList.toggle("fade-right", canRight);
   }
 
   function switchTab(tabId) {
@@ -7386,10 +8340,12 @@ window.ATLAS_GLOSSARY = {
       const active = tab.getAttribute("data-tab") === tabId;
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.setAttribute("tabindex", active ? "0" : "-1");
     });
     document.querySelectorAll(".lower-tab-panel").forEach((panel) => {
       panel.classList.toggle("hidden", panel.id !== `tab-${tabId}`);
     });
+    saveState();
   }
 
   function setMode(mode) {
@@ -7408,13 +8364,17 @@ window.ATLAS_GLOSSARY = {
     }
     document.body.setAttribute("data-mode", state.mode);
     document.querySelectorAll(".mode-btn").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-mode") === state.mode);
+      const on = b.getAttribute("data-mode") === state.mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     if (els.recallBanner) {
       els.recallBanner.classList.toggle("hidden", state.mode !== "quiz");
     }
     renderCladogram(false);
     renderInspector();
+    renderTimeline();
+    renderTouchNodeSheet();
   }
 
   function revealAllRecall() {
@@ -7479,10 +8439,13 @@ window.ATLAS_GLOSSARY = {
     if (!els.storyBar) return;
     if (els.storyModeBtn) {
       els.storyModeBtn.classList.toggle("active", state.storyActive);
+      els.storyModeBtn.setAttribute("aria-pressed", state.storyActive ? "true" : "false");
     }
     if (!state.storyActive) {
+      const wasVisible = !els.storyBar.classList.contains("hidden");
       els.storyBar.classList.add("hidden");
       els.storyBar.innerHTML = "";
+      if (wasVisible) renderInspector();
       return;
     }
 
@@ -7686,13 +8649,11 @@ window.ATLAS_GLOSSARY = {
     }
     const { entry, variantId } = findNodeAcrossVariants(treeObj, nodeId);
     const n = entry.node;
-    const isPara = isNodeParaphyletic(treeObj, n.id);
-
     setPopoverAnchor(null);
     els.contextPopoverBadges.innerHTML = `
       <span class="badge badge-cat">${escapeHtml(treeObj.shortTitle)}</span>
       ${n.timeLabel ? `<span class="badge badge-time">⏱ ${escapeHtml(n.timeLabel)}</span>` : ""}
-      ${isPara ? `<span class="badge badge-para">⚠ Parafiletikus</span>` : ""}
+      ${paraphylyBadgesHtml(treeObj, n.id)}
     `;
     els.contextPopoverTitle.innerHTML = `${escapeHtml(n.name)}${
       n.hun ? `<div class="context-popover-sub">${escapeHtml(n.hun)}</div>` : ""
@@ -7840,14 +8801,51 @@ window.ATLAS_GLOSSARY = {
     }
   }
 
+  // ---- Fókuszkezelés párbeszédablakokhoz (megnyitáskor befelé, záráskor vissza) ----
+  const dialogReturnFocus = new Map();
+  function rememberOpener(dialogEl) {
+    if (!dialogEl || !dialogEl.classList.contains("hidden")) return;
+    const active = document.activeElement;
+    if (active && active !== document.body) dialogReturnFocus.set(dialogEl, active);
+  }
+  function focusInto(dialogEl, preferred) {
+    window.requestAnimationFrame(() => {
+      const target = preferred || dialogEl.querySelector(".atlas-modal-close, button, input");
+      if (target) target.focus({ preventScroll: true });
+    });
+  }
+  function restoreFocus(dialogEl) {
+    const el = dialogReturnFocus.get(dialogEl);
+    dialogReturnFocus.delete(dialogEl);
+    if (el && document.contains(el) && typeof el.focus === "function") el.focus({ preventScroll: true });
+  }
+  function getOpenDialog() {
+    if (els.glossaryModal && !els.glossaryModal.classList.contains("hidden")) return els.glossaryModal;
+    if (els.glossaryDrawer && !els.glossaryDrawer.classList.contains("hidden")) return els.glossaryDrawer;
+    return null;
+  }
+
   function closeGlossaryModal() {
+    const wasOpen = els.glossaryModal && !els.glossaryModal.classList.contains("hidden");
     if (els.glossaryModal) els.glossaryModal.classList.add("hidden");
     state.modalHistory = [];
     state.currentModalEntry = null;
+    if (wasOpen) {
+      if (els.glossaryDrawer && !els.glossaryDrawer.classList.contains("hidden")) {
+        const restoreEl = dialogReturnFocus.get(els.glossaryModal);
+        dialogReturnFocus.delete(els.glossaryModal);
+        if (restoreEl && els.glossaryDrawer.contains(restoreEl)) restoreEl.focus({ preventScroll: true });
+        else focusInto(els.glossaryDrawer, els.glossarySearchInput);
+      } else {
+        restoreFocus(els.glossaryModal);
+      }
+    }
   }
 
   function closeGlossaryDrawer() {
+    const wasOpen = els.glossaryDrawer && !els.glossaryDrawer.classList.contains("hidden");
     if (els.glossaryDrawer) els.glossaryDrawer.classList.add("hidden");
+    if (wasOpen) restoreFocus(els.glossaryDrawer);
   }
 
   function openGlossaryTerm(termId, opts = {}) {
@@ -7946,7 +8944,7 @@ window.ATLAS_GLOSSARY = {
     const closeFooterBtn = document.getElementById("modal-close-footer-btn");
     if (closeFooterBtn) closeFooterBtn.addEventListener("click", closeGlossaryModal);
 
-    els.glossaryModal.classList.remove("hidden");
+    showGlossaryModal();
   }
 
   function openDiagramGuide(treeId = state.treeId, opts = {}) {
@@ -7993,7 +8991,7 @@ window.ATLAS_GLOSSARY = {
     const closeFooterBtn = document.getElementById("modal-close-footer-btn");
     if (closeFooterBtn) closeFooterBtn.addEventListener("click", closeGlossaryModal);
 
-    els.glossaryModal.classList.remove("hidden");
+    showGlossaryModal();
   }
 
   function openSectionGuide(sectionKey, opts = {}) {
@@ -8032,11 +9030,20 @@ window.ATLAS_GLOSSARY = {
     const closeFooterBtn = document.getElementById("modal-close-footer-btn");
     if (closeFooterBtn) closeFooterBtn.addEventListener("click", closeGlossaryModal);
 
+    showGlossaryModal();
+  }
+
+  function showGlossaryModal() {
+    rememberOpener(els.glossaryModal);
+    const wasHidden = els.glossaryModal.classList.contains("hidden");
     els.glossaryModal.classList.remove("hidden");
+    if (wasHidden) focusInto(els.glossaryModal, els.glossaryModalClose);
+    if (els.glossaryModalBody) els.glossaryModalBody.scrollTop = 0;
   }
 
   function openGlossaryDrawer() {
     if (!els.glossaryDrawer) return;
+    rememberOpener(els.glossaryDrawer);
     if (els.glossaryDrawerTitle) {
       els.glossaryDrawerTitle.textContent = `Fogalomtár A–Z (${(GLOSSARY.TERMS || []).length} fogalom)`;
     }
@@ -8045,13 +9052,14 @@ window.ATLAS_GLOSSARY = {
     if (els.glossarySearchInput) {
       els.glossarySearchInput.value = state.glossaryDrawerQuery;
     }
+    focusInto(els.glossaryDrawer, els.glossarySearchInput);
   }
 
   function renderGlossaryDrawer() {
     if (!els.glossaryDrawerBody || !els.glossaryCatFilters) return;
     const allTerms = (GLOSSARY.TERMS || [])
       .slice()
-      .sort((a, b) => a.term.localeCompare(b.term, "hu"));
+      .sort((a, b) => glossarySortKey(a.term).localeCompare(glossarySortKey(b.term), "hu"));
 
     const counts = new Map();
     allTerms.forEach((t) => counts.set(t.category, (counts.get(t.category) || 0) + 1));
@@ -8088,20 +9096,24 @@ window.ATLAS_GLOSSARY = {
       return;
     }
 
-    els.glossaryDrawerBody.innerHTML = `
-      <div class="glossary-drawer-list">
-        ${filtered
-          .map(
-            (t) => `
+    // Kezdőbetű szerinti csoportosítás (A–Z tájékozódás)
+    let lastLetter = "";
+    const cardsHtml = filtered
+      .map((t) => {
+        const letter = glossarySortKey(t.term).charAt(0).toUpperCase();
+        const header = letter !== lastLetter ? `<div class="glossary-letter" aria-hidden="true">${escapeHtml(letter)}</div>` : "";
+        lastLetter = letter;
+        return `${header}
           <button type="button" class="glossary-card" data-drawer-term="${escapeHtml(t.id)}">
             <span class="badge badge-cat">${escapeHtml(GLOSSARY_CAT_MAP.get(t.category) || "")}</span>
             <span class="glossary-card-title">${escapeHtml(t.term)}</span>
             <span class="glossary-card-short">${escapeHtml(t.short)}</span>
-          </button>
-        `
-          )
-          .join("")}
-      </div>
+          </button>`;
+      })
+      .join("");
+    els.glossaryDrawerBody.innerHTML = `
+      <p class="glossary-count">${filtered.length} fogalom${q ? ` a(z) „${escapeHtml(state.glossaryDrawerQuery)}” keresésre` : ""}</p>
+      <div class="glossary-drawer-list">${cardsHtml}</div>
     `;
 
     els.glossaryDrawerBody.querySelectorAll("[data-drawer-term]").forEach((btn) => {
@@ -8146,10 +9158,39 @@ window.ATLAS_GLOSSARY = {
 
   const SEARCH_INDEX = buildSearchIndex();
 
+  // Fogalomtár-tételek is kereshetők a fejléc keresőjéből
+  const TERM_SEARCH_INDEX = (GLOSSARY.TERMS || []).map((t) => ({
+    termId: t.id,
+    term: t.term,
+    short: t.short || "",
+    haystack: [t.term, ...(t.aliases || []), t.short || ""].join(" ").toLowerCase()
+  }));
+
+  let searchActiveIdx = -1;
+
+  function setSearchActive(idx) {
+    const items = Array.from(els.searchResults.querySelectorAll(".search-item[data-search-kind]"));
+    if (!items.length) return;
+    searchActiveIdx = (idx + items.length) % items.length;
+    items.forEach((it, i) => {
+      const on = i === searchActiveIdx;
+      it.classList.toggle("kbd-active", on);
+      it.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) it.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function closeSearchResults() {
+    els.searchResults.classList.add("hidden");
+    els.searchInput.setAttribute("aria-expanded", "false");
+    searchActiveIdx = -1;
+  }
+
   function handleSearch() {
     const q = els.searchInput.value.trim().toLowerCase();
+    searchActiveIdx = -1;
     if (!q) {
-      els.searchResults.classList.add("hidden");
+      closeSearchResults();
       els.searchResults.innerHTML = "";
       return;
     }
@@ -8161,18 +9202,24 @@ window.ATLAS_GLOSSARY = {
         if (seen.has(key)) continue;
         seen.add(key);
         matches.push(item);
-        if (matches.length >= 14) break;
+        if (matches.length >= 12) break;
       }
     }
-    if (!matches.length) {
+    const termMatches = TERM_SEARCH_INDEX.filter((t) => t.haystack.includes(q))
+      .sort((a, b) => (b.term.toLowerCase().includes(q) ? 1 : 0) - (a.term.toLowerCase().includes(q) ? 1 : 0))
+      .slice(0, 6);
+
+    if (!matches.length && !termMatches.length) {
       els.searchResults.innerHTML = `<div class="search-item" style="color:var(--ink-muted)">Nincs találat: „${escapeHtml(els.searchInput.value)}”</div>`;
       els.searchResults.classList.remove("hidden");
+      els.searchInput.setAttribute("aria-expanded", "true");
       return;
     }
-    els.searchResults.innerHTML = matches
+
+    const nodeHtml = matches
       .map(
         (m) => `
-      <button type="button" class="search-item" data-st="${escapeHtml(m.treeId)}" data-sv="${escapeHtml(m.variantId)}" data-sn="${escapeHtml(m.nodeId)}">
+      <button type="button" class="search-item" role="option" data-search-kind="node" data-st="${escapeHtml(m.treeId)}" data-sv="${escapeHtml(m.variantId)}" data-sn="${escapeHtml(m.nodeId)}">
         <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;">
           <span>${escapeHtml(m.name)}</span>
           <span style="font-size:11px;color:var(--ink-muted);font-weight:600;">${escapeHtml(m.treeTitle)}</span>
@@ -8186,7 +9233,26 @@ window.ATLAS_GLOSSARY = {
     `
       )
       .join("");
+
+    const termHtml = termMatches
+      .map(
+        (t) => `
+      <button type="button" class="search-item" role="option" data-search-kind="term" data-sterm="${escapeHtml(t.termId)}">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;">
+          <span>${escapeHtml(t.term)}</span>
+          <span style="font-size:11px;color:var(--accent);font-weight:600;">📚 Fogalom</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">${escapeHtml(t.short.length > 110 ? t.short.slice(0, 108) + "…" : t.short)}</div>
+      </button>`
+      )
+      .join("");
+
+    els.searchResults.innerHTML = `
+      ${matches.length ? `<div class="search-group-label">Kládok a kladogramokon (${matches.length})</div>${nodeHtml}` : ""}
+      ${termMatches.length ? `<div class="search-group-label">Fogalomtár (${termMatches.length})</div>${termHtml}` : ""}
+    `;
     els.searchResults.classList.remove("hidden");
+    els.searchInput.setAttribute("aria-expanded", "true");
 
     els.searchResults.querySelectorAll("[data-st]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -8194,11 +9260,39 @@ window.ATLAS_GLOSSARY = {
         const vId = btn.getAttribute("data-sv");
         const nId = btn.getAttribute("data-sn");
         if (vId && vId !== "default") state.variantByTree[tId] = vId;
-        els.searchResults.classList.add("hidden");
+        closeSearchResults();
         els.searchInput.blur();
         jumpTo(tId, nId);
       });
     });
+    els.searchResults.querySelectorAll("[data-sterm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeSearchResults();
+        openGlossaryTerm(btn.getAttribute("data-sterm"), { resetHistory: true });
+      });
+    });
+  }
+
+  function handleSearchKeydown(ev) {
+    const open = !els.searchResults.classList.contains("hidden");
+    if (ev.key === "ArrowDown") {
+      if (!open) handleSearch();
+      ev.preventDefault();
+      setSearchActive(searchActiveIdx + 1);
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      setSearchActive(searchActiveIdx - 1);
+    } else if (ev.key === "Enter") {
+      const items = Array.from(els.searchResults.querySelectorAll(".search-item[data-search-kind]"));
+      const target = items[searchActiveIdx >= 0 ? searchActiveIdx : 0];
+      if (open && target) {
+        ev.preventDefault();
+        target.click();
+      }
+    } else if (ev.key === "Escape" && open) {
+      ev.stopPropagation();
+      closeSearchResults();
+    }
   }
 
   function zoomBy(factor, relX = 0.5, relY = 0.5) {
@@ -8248,6 +9342,7 @@ window.ATLAS_GLOSSARY = {
         if (!state.maskNames && !state.maskInnovations) state.maskInnovations = true;
         renderCladogram(false);
         renderInspector();
+        renderTimeline();
       });
     }
     if (els.recallMaskInnos) {
@@ -8256,6 +9351,7 @@ window.ATLAS_GLOSSARY = {
         if (!state.maskNames && !state.maskInnovations) state.maskNames = true;
         renderCladogram(false);
         renderInspector();
+        renderTimeline();
       });
     }
     if (els.recallRevealAll) els.recallRevealAll.addEventListener("click", revealAllRecall);
@@ -8301,6 +9397,29 @@ window.ATLAS_GLOSSARY = {
       });
     }
 
+    // Tab-csapda a nyitott párbeszédablakban
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Tab") return;
+      const dlg = getOpenDialog();
+      if (!dlg) return;
+      const focusables = Array.from(
+        dlg.querySelectorAll('button:not([disabled]), input, [href], [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!dlg.contains(document.activeElement)) {
+        ev.preventDefault();
+        first.focus();
+      } else if (ev.shiftKey && document.activeElement === first) {
+        ev.preventDefault();
+        last.focus();
+      } else if (!ev.shiftKey && document.activeElement === last) {
+        ev.preventDefault();
+        first.focus();
+      }
+    });
+
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {
         if (els.contextPopover && !els.contextPopover.classList.contains("hidden")) {
@@ -8339,29 +9458,118 @@ window.ATLAS_GLOSSARY = {
         closeContextPopover();
       }
       if (!ev.target.closest(".search-wrap")) {
-        els.searchResults.classList.add("hidden");
+        closeSearchResults();
       }
     });
 
-    document.querySelectorAll(".lower-tab").forEach((tab) => {
+    const tabs = Array.from(document.querySelectorAll(".lower-tab"));
+    tabs.forEach((tab, i) => {
       tab.addEventListener("click", () => switchTab(tab.getAttribute("data-tab")));
+      // WAI-ARIA fülek: ←/→ (Home/End) váltás
+      tab.addEventListener("keydown", (ev) => {
+        let next = null;
+        if (ev.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        else if (ev.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (ev.key === "Home") next = tabs[0];
+        else if (ev.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          ev.preventDefault();
+          switchTab(next.getAttribute("data-tab"));
+          next.focus();
+        }
+      });
     });
 
     els.toggleTicks.addEventListener("click", () => {
       state.showTicks = !state.showTicks;
       els.toggleTicks.classList.toggle("active", state.showTicks);
+      els.toggleTicks.setAttribute("aria-pressed", state.showTicks ? "true" : "false");
       renderCladogram(false);
     });
 
     els.toggleParaphyly.addEventListener("click", () => {
       state.showParaphyly = !state.showParaphyly;
       els.toggleParaphyly.classList.toggle("active", state.showParaphyly);
-      renderCladogram(true);
+      els.toggleParaphyly.setAttribute("aria-pressed", state.showParaphyly ? "true" : "false");
+      // A nagyítás/pozíció megmarad; csak a vászon szélessége igazodik a zárójelekhez
+      renderCladogram(false);
+      renderInspector();
     });
+
+    if (els.treeViewBtn) {
+      els.treeViewBtn.addEventListener("click", () => {
+        state.treeView = state.treeView === "list" ? "tree" : "list";
+        state.treeViewUserSet = true;
+        saveState();
+        renderCladogram(true);
+      });
+    }
 
     document.getElementById("zoom-in").addEventListener("click", () => zoomBy(0.8));
     document.getElementById("zoom-out").addEventListener("click", () => zoomBy(1.25));
-    document.getElementById("zoom-fit").addEventListener("click", fitCladogram);
+    document.getElementById("zoom-fit").addEventListener("click", () => {
+      if (isViewFull()) fitReadable(state.selectedNodeId);
+      else fitCladogram();
+    });
+
+    // Szélső nyilak: a látható rész ~60%-ával mozgatják a fát
+    els.svgWrap.querySelectorAll("[data-pan], [data-pan-y]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const dx = Number(btn.getAttribute("data-pan") || 0);
+        const dy = Number(btn.getAttribute("data-pan-y") || 0);
+        const v = state.viewBox;
+        const b = state.baseBox;
+        if (dx) v.x = Math.max(Math.min(v.x + dx * v.w * 0.6, b.w - v.w), Math.min(0, (b.w - v.w) / 2));
+        if (dy) v.y = Math.max(Math.min(v.y + dy * v.h * 0.6, b.h - v.h), Math.min(0, (b.h - v.h) / 2));
+        updateViewBox();
+      });
+      btn.addEventListener("mousedown", (ev) => ev.stopPropagation());
+    });
+
+    // Billentyűzetes navigáció a fán: ← ős, → első alág, ↑/↓ testvérek
+    els.svg.addEventListener("keydown", (ev) => {
+      const g = ev.target.closest && ev.target.closest('[data-kind="node"]');
+      if (!g || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(ev.key)) return;
+      const root = getRootNode();
+      const entry = findNodeEntry(root, g.getAttribute("data-node-id"));
+      if (!entry) return;
+      let targetId = null;
+      if (ev.key === "ArrowLeft" && entry.parent) targetId = entry.parent.id;
+      else if (ev.key === "ArrowRight" && entry.node.children && entry.node.children.length) targetId = entry.node.children[0].id;
+      else if ((ev.key === "ArrowUp" || ev.key === "ArrowDown") && entry.parent) {
+        const sibs = entry.parent.children;
+        const idx = sibs.findIndex((c) => c.id === entry.node.id);
+        const nIdx = idx + (ev.key === "ArrowDown" ? 1 : -1);
+        if (nIdx >= 0 && nIdx < sibs.length) targetId = sibs[nIdx].id;
+      }
+      if (!targetId) return;
+      ev.preventDefault();
+      const nextG = els.svg.querySelector(`[data-node-id="${CSS.escape(targetId)}"][data-kind="node"]`);
+      centerOnNode(targetId, { onlyIfHidden: true });
+      if (nextG) nextG.focus({ preventScroll: true });
+    });
+
+    // Sztori-módban ←/→ lapoz (ha nem szövegmezőben gépelünk)
+    document.addEventListener("keydown", (ev) => {
+      if (!state.storyActive || getOpenDialog()) return;
+      if (ev.target.closest && ev.target.closest("input, textarea, #cladogram-svg, .lower-tab")) return;
+      if (ev.key === "ArrowRight") {
+        const b = document.getElementById("story-next-btn");
+        if (b && !b.disabled) {
+          ev.preventDefault();
+          b.click();
+        }
+      } else if (ev.key === "ArrowLeft") {
+        const b = document.getElementById("story-prev-btn");
+        if (b && !b.disabled) {
+          ev.preventDefault();
+          b.click();
+        }
+      }
+    });
+
+    if (els.treeMapBar) els.treeMapBar.addEventListener("scroll", updateTreeMapFades, { passive: true });
 
     els.svgWrap.addEventListener(
       "wheel",
@@ -8492,16 +9700,47 @@ window.ATLAS_GLOSSARY = {
     });
 
     els.searchInput.addEventListener("input", handleSearch);
+    els.searchInput.addEventListener("keydown", handleSearchKeydown);
+    els.searchInput.addEventListener("focus", () => {
+      if (els.searchInput.value.trim()) handleSearch();
+    });
 
     els.themeToggle.addEventListener("click", () => {
       const rootEl = document.documentElement;
       rootEl.setAttribute("data-theme", rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      updateThemeToggleLabel();
+      saveState();
     });
 
+    // Átméretezéskor (pl. tablet elforgatása) a fa újraillesztése
+    let resizeTimer = null;
+    let lastWidth = window.innerWidth;
     window.addEventListener("resize", () => {
       updateNavHeight();
       renderTouchNodeSheet();
+      updateTreeMapFades();
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (Math.abs(window.innerWidth - lastWidth) < 40) return;
+        lastWidth = window.innerWidth;
+        if (state.treeView === "tree") renderCladogram(true);
+      }, 180);
     });
+  }
+
+  function updateThemeToggleLabel() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    els.themeToggle.setAttribute("aria-label", dark ? "Váltás világos témára" : "Váltás sötét témára");
+    els.themeToggle.setAttribute("title", dark ? "Világos téma" : "Sötét téma");
+  }
+
+  function initTheme() {
+    let theme = STORED.theme;
+    if (theme !== "dark" && theme !== "light") {
+      theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+    updateThemeToggleLabel();
   }
 
   window.openGlossaryTerm = openGlossaryTerm;
@@ -8527,7 +9766,9 @@ window.ATLAS_GLOSSARY = {
     toggleStoryMode
   };
 
+  initTheme();
   bindEvents();
+  switchTab(state.activeTab);
   renderAll(true);
 })();
 
